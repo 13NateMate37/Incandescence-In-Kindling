@@ -172,6 +172,7 @@ if "scores" in st.session_state:
             already_assigned_scores.append(score)
     # Making a copy of the original Stat Array for utilising in operations
     available_scores = st.session_state.scores.copy()
+    available_scores.insert(6, None)
     # Dynamically updating the available scores left 
     for score in already_assigned_scores:
         available_scores.remove(score)
@@ -194,7 +195,8 @@ if (st.session_state.selected_ability is not None and "scores" in st.session_sta
     with selectionColumn: 
         selected_score = st.selectbox(
             "Choose an Ability Score",
-            available_scores
+            available_scores,
+            format_func=lambda score: "-" if score is None else str(score)
         )
     # Visual confirmation to user
     st.write(f"Selected Value: {selected_score}")
@@ -227,4 +229,12 @@ if "scores" in st.session_state:
                 delta= modifierDisplay,
                 delta_arrow= "off"
                 )
+
+all_scores_assigned = all(
+    score is not None for score in st.session_state.new_chracter_sheet.values()
+)
+
+# if st.button("Finalise Ability Scores?", disabled= not all_scores_assigned):
+
+    
 
