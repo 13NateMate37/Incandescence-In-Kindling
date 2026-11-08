@@ -23,8 +23,11 @@ CHARACTER_CLASSES = {
             11: ["Extra Attack 2"],                          
         },
         "Starting Equipment": {
+            # Armour selection
             1: ["Full Plate", "Half Plate", "Studded Leather"],
+            # Main weapon
             2: ["Glaive", "Longsword", "2x Schimitars"],
+            # Secondary weapon
             3: ["Shield", "Longbow", "2x Handaxes"],
         },
     },
@@ -56,7 +59,7 @@ CHARACTER_CLASSES = {
             "Starting Equipment": {
                 1: ["Theive's Cloak", "Studded Leather", "Chain Shirt"],
                 2: ["Rapier", "Shortsword", "Light Crossbow"],
-                3: ["Shield", "Longbow", "2x Daggers"],
+                3: ["Shield", "Shortbow", "2x Daggers"],
             },
         },
 
@@ -83,9 +86,10 @@ CHARACTER_CLASSES = {
                 11: ["Dead to Dust Improvement"],              
             },
             "Starting Equipment": {
-                1: ["Full Plate", "Half Plate", "Studded Leather"],
-                2: ["Glaive", "Longsword", "2x Schimitars"],
-                3: ["Shield", "Longbow", "2x Handaxes"],
+                1: ["Half Plate", "Studded Leather"],
+                2: ["Mace", "Warhammer"],
+                3: ["Shield", "Light Crossbow"],
+                4: ["Casting Focus Symbol"]
             },
         },
 
