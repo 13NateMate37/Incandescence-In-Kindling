@@ -53,3 +53,10 @@ def roll_4d6_Drop_Lowest():
     # Sum the remaining values
     return sum(rolls)
 
+
+def d20_Roll():
+    """
+    Rolls a d20. 
+    """
+    roll = roll_Dice(1,20)
+    return roll

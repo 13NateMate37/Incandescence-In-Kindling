@@ -6,7 +6,8 @@ CHARACTER_CLASSES = {
                          "History", 
                          "Intimidation",
                          "Insight",
-                         "Perception"
+                         "Perception",
+                         "Survival"
                          ],
         "Class Features": {
             1: ["Fighting Style", "Second Wind"],
@@ -19,13 +20,12 @@ CHARACTER_CLASSES = {
             8: ["Ability Score Improvement"],
             9: ["Indomitable"],
             10: ["Additional Subclass Freature"],
-            11: ["Fighting Style", "Second Wind"],                          
+            11: ["Extra Attack 2"],                          
         },
         "Starting Equipment": {
             1: ["Full Plate", "Half Plate", "Studded Leather"],
             2: ["Glaive", "Longsword", "2x Schimitars"],
             3: ["Shield", "Longbow", "2x Handaxes"],
-            4: ["Dungeoneer's Pack", "Explorer's Pack", "Choice of Tool Proficiency"],
         },
     },
 
@@ -54,12 +54,70 @@ CHARACTER_CLASSES = {
                 11: ["Reliable Talent"],                          
             },
             "Starting Equipment": {
-                1: ["Full Plate", "Half Plate", "Studded Leather"],
-                2: ["Glaive", "Longsword", "2x Schimitars"],
-                3: ["Shield", "Longbow", "2x Handaxes"],
-                4: ["Dungeoneer's Pack", "Explorer's Pack"],
+                1: ["Theive's Cloak", "Studded Leather", "Chain Shirt"],
+                2: ["Rapier", "Shortsword", "Light Crossbow"],
+                3: ["Shield", "Longbow", "2x Daggers"],
             },
         },
 
-    
+        "Cleric": {
+            "Hit Die": 8,
+            "Class Skills": ["History",
+                             "Insight", 
+                             "Medicine",
+                             "Perception",
+                             "Persuasion",
+                             "Religion",
+                            ],
+            "Class Features": {
+                1: ["Spellcasting", "Cleric Subclass"],
+                2: ["Channel Divinity: Turn Undead","Channel Divinity: Harness Power"],
+                3: [],
+                4: ["Ability Score Improvement"],
+                5: ["Dead to Dust"],
+                6: ["Channel Divinity Uses +1", "Additional Subclass Feature"],
+                7: [""],
+                8: ["Ability Score Improvement", "Dead to Dust Improvement"],
+                9: [],
+                10: ["Divine Intervention"],
+                11: ["Dead to Dust Improvement"],              
+            },
+            "Starting Equipment": {
+                1: ["Full Plate", "Half Plate", "Studded Leather"],
+                2: ["Glaive", "Longsword", "2x Schimitars"],
+                3: ["Shield", "Longbow", "2x Handaxes"],
+            },
+        },
+
+    "Sorcerer": {
+                "Hit Die": 6,
+                "Class Skills": ["Arcana",
+                                "Deception", 
+                                "Insight",
+                                "Intimidation",
+                                "Persuasion",
+                                "Religion",
+                                ],
+                "Class Features": {
+                    1: ["Spellcasting", "Sorcerer Subclass"],
+                    2: ["Font of Magic"],
+                    3: ["Metamagic"],
+                    4: ["Ability Score Improvement"],
+                    5: ["Dead to Dust"],
+                    6: ["Clerical Prowess Uses +1", "Additional Subclass Feature"],
+                    7: [""],
+                    8: ["Ability Score Improvement", "Dead to Dust Improvement"],
+                    9: [],
+                    10: ["Hymn of Aid"],
+                    11: ["Dead to Dust Improvement"],              
+                },
+                "Starting Equipment": {
+                    1: ["Full Plate", "Half Plate", "Studded Leather"],
+                    2: ["Glaive", "Longsword", "2x Schimitars"],
+                    3: ["Shield", "Longbow", "2x Handaxes"],
+                    4: ["Dungeoneer's Pack", "Explorer's Pack"],
+                },
+            },
 }
+
+
