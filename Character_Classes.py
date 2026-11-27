@@ -1,6 +1,7 @@
 CHARACTER_CLASSES = {
     "Fighter": {
         "Hit Die": 10,
+        "HP at level 1": 10 + "Con Modifier", 
         "Class Skills": ["Acrobatics", 
                          "Athletics", 
                          "History", 
@@ -22,14 +23,13 @@ CHARACTER_CLASSES = {
             10: ["Additional Subclass Freature"],
             11: ["Extra Attack 2"],                          
         },
-        "Starting Equipment": {
-            # Armour selection
-            1: ["Full Plate", "Half Plate", "Studded Leather"],
-            # Main weapon
-            2: ["Glaive", "Longsword", "2x Schimitars"],
-            # Secondary weapon
-            3: ["Shield", "Longbow", "2x Handaxes"],
-        },
+        "Main Equipment": {
+            "Armour Choices": [["Full Plate"],["Half Plate"],["Studded Leather"]],
+            "Primary Weapon Choices": [["Glaive"], ["Longsword"], ["Scimitar", "Scimitar"]],
+            "Secondary Weapon Choices": [["Shield"], ["Longbow"], ["Handaxe", "Handaxe"]],
+            },
+  
+       
     },
 
     "Rogue": {
@@ -57,10 +57,12 @@ CHARACTER_CLASSES = {
                 11: ["Reliable Talent"],                          
             },
             "Starting Equipment": {
-                1: ["Theive's Cloak", "Studded Leather", "Chain Shirt"],
-                2: ["Rapier", "Shortsword", "Light Crossbow"],
-                3: ["Shield", "Shortbow", "2x Daggers"],
-            },
+                "Armour Choices": ["Theive's Cloak", "Studded Leather", "Chain Shirt"],
+                "Primary Weapon Choices": ["Rapier", "Shortsword", "Light Crossbow"],
+                "Secondary Weapon Choices": ["Shield", "Shortbow", "2x Daggers"],
+                "Adventuring Pack": [],
+                "Toolkit Choice": []
+            }, 
         },
 
         "Cleric": {
@@ -75,7 +77,7 @@ CHARACTER_CLASSES = {
             "Class Features": {
                 1: ["Spellcasting", "Cleric Subclass"],
                 2: ["Channel Divinity: Turn Undead","Channel Divinity: Harness Power"],
-                3: [],
+                3: [""],
                 4: ["Ability Score Improvement"],
                 5: ["Dead to Dust"],
                 6: ["Channel Divinity Uses +1", "Additional Subclass Feature"],
@@ -86,10 +88,9 @@ CHARACTER_CLASSES = {
                 11: ["Dead to Dust Improvement"],              
             },
             "Starting Equipment": {
-                1: ["Half Plate", "Studded Leather"],
-                2: ["Mace", "Warhammer"],
-                3: ["Shield", "Light Crossbow"],
-                4: ["Casting Focus Symbol"]
+                "Armour Choices": ["Half Plate", "Studded Leather"],
+                "Primary Weapon Choices": ["Mace", "Warhammer"],
+                "Secondary Weapon Choices": ["Shield", "Light Crossbow"],
             },
         },
 
@@ -116,10 +117,10 @@ CHARACTER_CLASSES = {
                     11: ["Dead to Dust Improvement"],              
                 },
                 "Starting Equipment": {
-                    1: ["Full Plate", "Half Plate", "Studded Leather"],
-                    2: ["Glaive", "Longsword", "2x Schimitars"],
-                    3: ["Shield", "Longbow", "2x Handaxes"],
-                    4: ["Dungeoneer's Pack", "Explorer's Pack"],
+                    "Armour Choices": ["Full Plate", "Half Plate", "Studded Leather"],
+                    "Primary Weapon Choices": ["Glaive", "Longsword", "2x Schimitars"],
+                    "Secondary Weapon Choices": ["Shield", "Longbow", "2x Handaxes"],
+
                 },
             },
 }
