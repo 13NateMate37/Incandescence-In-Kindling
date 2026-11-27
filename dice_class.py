@@ -29,7 +29,8 @@ class Dice:
             randint(1, self.sides) 
             for _ in range(self.die_amount) 
         ]
-        
 
 
-    
+    # Totaler
+    def total(self):
+      return sum(self.roll())
