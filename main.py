@@ -64,6 +64,17 @@ class Game:
                     pygame.quit()
                     sys.exit()
 
+
+                # Checking for left mouse button click             
+                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1: # Means left click
+                    # if the point that was clicked was the new character rectangle
+                    if self.new_character_rect.collidepoint(event.pos):
+                        print("New Character Selected")
+                    # if point that was clicked was the continue rectangle
+                    elif self.continue_rect.collidepoint(event.pos):
+                        print("Continue Selected")
+
+
             # Drawing the screen
             self.screen.fill("black")
             # Step 4, Drawing the title
