@@ -35,4 +35,7 @@ class Character:
         if ability_value is None:
             return None
         return self.calculate_modifier(ability_value)
-    
+
+# character = Character()
+# character.set_ability_score("Strength", 9)
+# print(character.get_ability_mod("Strength"))

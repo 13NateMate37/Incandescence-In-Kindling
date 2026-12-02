@@ -14,6 +14,11 @@ class Game:
         # Setting the window title
         pygame.display.set_caption("Incandescence in Kindling")
 
+        # Loading title image
+        self.title_image = pygame.image.load("Images/Incandescence_title_card.jpg")
+        self.title_image = pygame.transform.scale(self.title_image, (WIDTH, HEIGHT))
+
+
         # Step 1, initalise font by storing an instance of the class
         # in a vairable
         # Creating the project title
@@ -27,8 +32,8 @@ class Game:
         # Step 3, Give it a position with a rectangle
         # giving it a rect
         self.title_rect = self.title_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2)
-        )
+            center=(WIDTH // 2, HEIGHT // 2 - 280)
+        )                                     # Offset
 
         # Step 1, Making the menu font
         self.menu_font = pygame.font.Font(None, 36)
@@ -41,11 +46,11 @@ class Game:
         )
         # Step 3, Making the rectangles
         self.new_character_rect = self.new_character_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 100)
+            center=(WIDTH // 2, HEIGHT // 2 - 50)
         )                                    # Offset
 
         self.continue_rect = self.continue_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 160)
+            center=(WIDTH // 2, HEIGHT // 2 + 10)
         )                                    # Offset
 
         # Initialising a clock
@@ -76,7 +81,7 @@ class Game:
 
 
             # Drawing the screen
-            self.screen.fill("black")
+            self.screen.blit(self.title_image, (0,0))
             # Step 4, Drawing the title
             self.screen.blit(self.title_surface, self.title_rect)
             # Step 4, Drawing, (surface, rect) 
