@@ -7,22 +7,49 @@ class Game:
     # Dunder init method
     def __init__(self):
 
-    # Initialising pygame
-       pygame.init()
-       # Setting the window size, variables stored in settings
-       self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
-       # Setting the window title
-       pygame.display.set_caption("Incandessence in Kindling")
-       # Creating the project title
-       self.title_font = pygame.font.Font(None, 48)
-       self.title_surface = self.title_font.render(
-           "Incandessence in Kindling", True, "White"
-       )
-       self.title_rect = self.title_surface.get_rect(
-           center = (WIDTH // 2, HEIGHT // 2)
-       )
-       # Initialising a clock
-       self.clock = pygame.time.Clock()
+        # Initialising pygame
+        pygame.init()
+        # Setting the window size, variables stored in settings
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        # Setting the window title
+        pygame.display.set_caption("Incandescence in Kindling")
+
+        # Step 1, initalise font by storing an instance of the class
+        # in a vairable
+        # Creating the project title
+        self.title_font = pygame.font.Font(None, 48)
+        # Step 2, 'render' a surface by storing a call of the render()
+        # to a new variable
+        # Generating and storing a render
+        self.title_surface = self.title_font.render(
+            "Incandescence in Kindling", True, "White"
+        )
+        # Step 3, Give it a position with a rectangle
+        # giving it a rect
+        self.title_rect = self.title_surface.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2)
+        )
+
+        # Step 1, Making the menu font
+        self.menu_font = pygame.font.Font(None, 36)
+        # Step 2, Making the surfaces
+        self.new_character_surface = self.menu_font.render(
+            "New Character", True, "white"
+        )
+        self.continue_surface = self.menu_font.render(
+            "Continue", True, "white"
+        )
+        # Step 3, Making the rectangles
+        self.new_character_rect = self.new_character_surface.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 + 100)
+        )                                    # Offset
+
+        self.continue_rect = self.continue_surface.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 + 160)
+        )                                    # Offset
+
+        # Initialising a clock
+        self.clock = pygame.time.Clock()
 
     # Game Loop Method
     def run(self):
@@ -46,6 +73,7 @@ class Game:
             pygame.display.update()
             # Updating the clock, variable stored in settings
             self.clock.tick(FPS)
+
 
 # Pythonic main function call
 if __name__ == '__main__':
