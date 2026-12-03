@@ -1,6 +1,7 @@
 # Imports
 import pygame, sys
 from settings import HEIGHT, WIDTH, FPS
+from screen_Class import TitleScreen, MainMenuScreen 
 
 
 class Game:
@@ -16,11 +17,16 @@ class Game:
         pygame.display.set_caption("Incandescence in Kindling")
 
 
+        # Screens as I currently have them implemented
+        self.TITLE_SCREEN = TitleScreen()
+        self.MAIN_MENU_SCREEN = MainMenuScreen()
+        
+        
         # Comparison/Checker variable 
         self.screen_state = "title"
 
         
-        # Transition Logic
+        # Transition Logic for fades
         self.screen_change = False
         self.new_screen = None
         self.fade_state = "out"
@@ -30,68 +36,20 @@ class Game:
         self.blkbground.fill("black")
 
 
-        # Loading title image
-        self.title_image = pygame.image.load("Images/title_menu.jpg")
-        self.title_image = pygame.transform.scale(self.title_image, (WIDTH, HEIGHT))
-
-
-        self.main_menu_image = pygame.image.load("Images/main_menu.jpg")
-        self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
-
-
-        # Step 1, initalise font by storing an instance of the class
-        # in a vairable
-        # Creating the project title
-        self.title_font = pygame.font.Font(None, 48)
-        # Step 2, 'render' a surface by storing a call of the render()
-        # to a new variable
-        # Generating and storing a render
-        self.title_surface = self.title_font.render(
-            "Incandescence in Kindling", True, "White"
-        )
-        # Step 3, Give it a position with a rectangle
-        # giving it a rect
-        self.title_rect = self.title_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 - 280)
-        )                                     # Offset
-
-        # Title card message to progress to menu
-        self.title_message_font = pygame.font.Font(None, 40)
-        self.title_message_surface = self.title_message_font.render(
-            "Mouse click to continue", True, "white"
-        )
-        self.title_message_rect = self.title_message_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 )
-        )
-
-
-        # Step 1, Making the menu font
-        self.menu_font = pygame.font.Font(None, 36)
-        # Step 2, Making the surfaces
-        self.new_character_surface = self.menu_font.render(
-            "New Character", True, "white"
-        )
-        self.continue_surface = self.menu_font.render(
-            "Continue", True, "white"
-        )
-        # Step 3, Making the rectangles
-        self.new_character_rect = self.new_character_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 - 50)
-        )                                    # Offset
-
-        self.continue_rect = self.continue_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 10)
-        )                                    # Offset
-
-
-
         # Initialising a clock
         self.clock = pygame.time.Clock()
 
 
-    def draw_current_screen():
-        
+    # Method to 'Print' the right screen
+    def draw_current_screen(self):
+        if self.screen_state == "title":
+            self.TITLE_SCREEN.draw(self.screen)
 
+        elif self.screen_state =="main menu":
+            self.MAIN_MENU_SCREEN.draw(self.screen)
+
+
+    # Set up method for fading screens
     def menu_transition(self, target_screen):
         self.screen_change = True
         self.new_screen = target_screen
@@ -99,6 +57,7 @@ class Game:
         self.fade_start_time = pygame.time.get_ticks()
 
 
+    # Processes the calculation for the gradient fade
     def fader(self):
         # Snapshotting the time
         current_time = pygame.time.get_ticks()
@@ -113,8 +72,9 @@ class Game:
         return opactiy_conversion
 
 
+    # Processes the execution of the fade
     def transition_handler(self):
-        if not self.screen_change
+        if not self.screen_change:
              # Transition checker
             if self.screen_change:
                 # Capturing the opacity to use
@@ -143,7 +103,8 @@ class Game:
                     # Kill window
                     pygame.quit()
                     sys.exit()
-
+            
+            
 
                 # Checking for mouse button click      
                 elif event.type == pygame.MOUSEBUTTONDOWN:
@@ -160,20 +121,10 @@ class Game:
                             print("Continue Selected")
 
 
-            # Drawing the title screen
-            if self.screen_state == "title":
-                self.screen.blit(self.title_image, (0,0))
-                self.screen.blit(self.title_surface, self.title_rect)
-                self.screen.blit(self.title_message_surface, self.title_message_rect)
+
+            self.draw_current_screen()
 
 
-            # Drawing the main menu 
-            if self.screen_state == "main menu": 
-                self.screen.blit(self.main_menu_image, (0,0))
-                self.screen.blit(self.new_character_surface, self.new_character_rect)
-                self.screen.blit(self.continue_surface, self.continue_rect)
-
-               
             # Updating the display
             pygame.display.update()
             # Updating the clock, variable stored in settings

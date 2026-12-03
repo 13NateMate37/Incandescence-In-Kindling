@@ -37,3 +37,11 @@ while True:
 
     else:
         print("Please enter Y or N.")
+
+
+For a Pygame fade, convert elapsed time into opacity in two steps:
+divide elapsed_time by fade_length to get progress from 0 to 1, then
+multiply progress by 255 for the overlay opacity. For a 300 ms fade,
+0 ms gives opacity 0, 150 ms gives about 128, and 300 ms gives 255.
+Keep progress capped at 1 so opacity stays within 0-255. Draw the
+overlay after the screen contents and before updating the display.

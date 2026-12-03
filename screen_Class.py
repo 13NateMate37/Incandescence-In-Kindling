@@ -4,8 +4,6 @@ from settings import WIDTH, HEIGHT
 
 class TitleScreen:
     def __init__(self):
-
-
         # The title screen image    
         self.title_screen_image = pygame.image.load("Images/title_menu.jpg")
         self.title_screen_image = pygame.transform.scale(self.title_screen_image, (WIDTH, HEIGHT))
@@ -50,10 +48,8 @@ class TitleScreen:
 
 
 
-class MainMenuSceen:
+class MainMenuScreen:
     def __init__(self):
-
-
         # The main menu image
         self.main_menu_image = pygame.image.load("Images/main_menu.jpg")
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
