@@ -21,21 +21,23 @@ class Game:
 
         
         # Transition Logic
-        self.screen_change_on = False
+        self.screen_change = False
         self.new_screen = None
         self.fade_state = "out"
         self.fade_start_time = 0
         self.fade_length = 300
-
-
+        self.blkbground = pygame.Surface((WIDTH, HEIGHT))
+        self.blkbground.fill("black")
 
 
         # Loading title image
         self.title_image = pygame.image.load("Images/title_menu.jpg")
         self.title_image = pygame.transform.scale(self.title_image, (WIDTH, HEIGHT))
 
+
         self.main_menu_image = pygame.image.load("Images/main_menu.jpg")
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
+
 
         # Step 1, initalise font by storing an instance of the class
         # in a vairable
@@ -87,11 +89,45 @@ class Game:
         self.clock = pygame.time.Clock()
 
 
-    def screen_fade_animation(self, target_screen):
-        self.screen_change_on = True
+    def draw_current_screen():
+        
+
+    def menu_transition(self, target_screen):
+        self.screen_change = True
         self.new_screen = target_screen
         self.fade_state = "out"
         self.fade_start_time = pygame.time.get_ticks()
+
+
+    def fader(self):
+        # Snapshotting the time
+        current_time = pygame.time.get_ticks()
+        # Initial calculation
+        elapsed_time = (current_time - self.fade_start_time)
+        # Getting the moving value of the fade, capped to 1 to 
+        # prevent going over 255
+        moving_value = min(elapsed_time / self.fade_length, 1)
+        # Converting value for opacity use
+        opactiy_conversion = int(moving_value * 255)
+
+        return opactiy_conversion
+
+
+    def transition_handler(self):
+        if not self.screen_change
+             # Transition checker
+            if self.screen_change:
+                # Capturing the opacity to use
+                current_opacity = self.fader()
+                # Changing the opacity
+                self.blkbground.set_alpha(self.fader())
+                
+                
+                if current_opacity >= 255:
+                    self.screen_state = self.new_screen
+                    self.screen_change = False
+
+                self.screen.blit(self.blkbground, (0,0))
 
 
     
@@ -113,7 +149,7 @@ class Game:
                 elif event.type == pygame.MOUSEBUTTONDOWN:
                      # Update the screen state to main menu
                     if self.screen_state == "title":
-                        self.screen_state = "main menu"
+                        self.menu_transition("main menu")
                     # If the screen_state is main menu load the buttons
                     # Click not implemented yet 
                     elif self.screen_state == "main menu":
@@ -136,9 +172,8 @@ class Game:
                 self.screen.blit(self.main_menu_image, (0,0))
                 self.screen.blit(self.new_character_surface, self.new_character_rect)
                 self.screen.blit(self.continue_surface, self.continue_rect)
-                
-           
 
+               
             # Updating the display
             pygame.display.update()
             # Updating the clock, variable stored in settings
