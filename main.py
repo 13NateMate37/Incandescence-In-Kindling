@@ -103,15 +103,20 @@ class Game:
                             print("Continue Selected")
 
 
-            # Drawing the screen
-            self.screen.blit(self.title_image, (0,0))
-
-            if self.screen_state == "title": 
-                self.screen.blit(self.main_menu_image, (0,0))
+            # Drawing the title screen
+            if self.screen_state == "title":
+                self.screen.blit(self.title_image, (0,0))
                 self.screen.blit(self.title_surface, self.title_rect)
                 self.screen.blit(self.title_message_surface, self.title_message_rect)
-            # self.screen.blit(self.new_character_surface, self.new_character_rect)
-            # self.screen.blit(self.continue_surface, self.continue_rect)
+
+
+            # Drawing the main menu 
+            if self.screen_state == "main menu": 
+                self.screen.blit(self.main_menu_image, (0,0))
+                self.screen.blit(self.new_character_surface, self.new_character_rect)
+                self.screen.blit(self.continue_surface, self.continue_rect)
+                
+           
 
             # Updating the display
             pygame.display.update()
