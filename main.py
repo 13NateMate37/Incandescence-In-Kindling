@@ -14,10 +14,16 @@ class Game:
         # Setting the window title
         pygame.display.set_caption("Incandescence in Kindling")
 
+        # Comparison/Checker variable 
+        self.screen_state = "title"
+
+
         # Loading title image
-        self.title_image = pygame.image.load("Images/Incandescence_title_card.jpg")
+        self.title_image = pygame.image.load("Images/title_menu.jpg")
         self.title_image = pygame.transform.scale(self.title_image, (WIDTH, HEIGHT))
 
+        self.main_menu_image = pygame.image.load("Images/main_menu.jpg")
+        self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
 
         # Step 1, initalise font by storing an instance of the class
         # in a vairable
@@ -34,6 +40,16 @@ class Game:
         self.title_rect = self.title_surface.get_rect(
             center=(WIDTH // 2, HEIGHT // 2 - 280)
         )                                     # Offset
+
+        # Title card message to progress to menu
+        self.title_message_font = pygame.font.Font(None, 40)
+        self.title_message_surface = self.title_message_font.render(
+            "Mouse click to continue", True, "white"
+        )
+        self.title_message_rect = self.title_message_surface.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 )
+        )
+
 
         # Step 1, Making the menu font
         self.menu_font = pygame.font.Font(None, 36)
@@ -53,6 +69,8 @@ class Game:
             center=(WIDTH // 2, HEIGHT // 2 + 10)
         )                                    # Offset
 
+
+
         # Initialising a clock
         self.clock = pygame.time.Clock()
 
@@ -70,23 +88,30 @@ class Game:
                     sys.exit()
 
 
-                # Checking for left mouse button click             
-                elif event.type == pygame.MOUSEBUTTONDOWN and event.button == 1: # Means left click
-                    # if the point that was clicked was the new character rectangle
-                    if self.new_character_rect.collidepoint(event.pos):
-                        print("New Character Selected")
-                    # if point that was clicked was the continue rectangle
-                    elif self.continue_rect.collidepoint(event.pos):
-                        print("Continue Selected")
+                # Checking for mouse button click      
+                elif event.type == pygame.MOUSEBUTTONDOWN:
+                     # Update the screen state to main menu
+                    if self.screen_state == "title":
+                        self.screen_state = "main menu"
+                    # If the screen_state is main menu load the buttons
+                    # Click not implemented yet 
+                    elif self.screen_state == "main menu":
+                        if self.new_character_rect.collidepoint(event.pos):
+                            print("New Character Selected")
+                        # if point that was clicked was the continue rectangle
+                        elif self.continue_rect.collidepoint(event.pos):
+                            print("Continue Selected")
 
 
             # Drawing the screen
             self.screen.blit(self.title_image, (0,0))
-            # Step 4, Drawing the title
-            self.screen.blit(self.title_surface, self.title_rect)
-            # Step 4, Drawing, (surface, rect) 
-            self.screen.blit(self.new_character_surface, self.new_character_rect)
-            self.screen.blit(self.continue_surface, self.continue_rect)
+
+            if self.screen_state == "title": 
+                self.screen.blit(self.main_menu_image, (0,0))
+                self.screen.blit(self.title_surface, self.title_rect)
+                self.screen.blit(self.title_message_surface, self.title_message_rect)
+            # self.screen.blit(self.new_character_surface, self.new_character_rect)
+            # self.screen.blit(self.continue_surface, self.continue_rect)
 
             # Updating the display
             pygame.display.update()
