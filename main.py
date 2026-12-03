@@ -72,19 +72,43 @@ class Game:
         return opactiy_conversion
 
 
+    def reverse_fader(self):
+        # Snapshotting the time
+        current_time = pygame.time.get_ticks()
+        # Calculation chain
+        elapsed_time = (current_time - self.fade_start_time)
+        moving_value = min(elapsed_time / self.fade_length, 1)
+        reverse_value = (1 - moving_value)
+
+        # Converting value for opacity use
+        opactiy_conversion = int(reverse_value * 255)
+
+        return opactiy_conversion
+
+
     # Processes the execution of the fade
     def transition_handler(self):
         if self.screen_change:
-            # Capturing the opacity to use
-            current_opacity = self.fader()
-            # Changing the opacity
-            self.BLACK_BACKGROUND.set_alpha(self.fader())              
+            if self.fade_state == "out":
+                # Capturing the opacity to use
+                current_opacity = self.fader()
+                # Changing the opacity
+                self.BLACK_BACKGROUND.set_alpha(current_opacity)              
+
+                # Nested if checking for opacity value
+                if current_opacity >= 255:
+                    self.screen_state = self.new_screen
+                    self.fade_state = "in"
+                    self.fade_start_time = pygame.time.get_ticks()
 
 
-            # Nested if checking for opacity value
-            if current_opacity >= 255:
-                self.screen_state = self.new_screen
-                self.screen_change = False
+            elif self.fade_state == "in":
+                current_opacity = self.reverse_fader()
+                self.BLACK_BACKGROUND.set_alpha(current_opacity)
+
+                if current_opacity <= 0:
+                    self.screen_change = False
+
 
             # Blit'ing the blackbackground
             self.screen.blit(self.BLACK_BACKGROUND, (0,0))
@@ -123,6 +147,7 @@ class Game:
 
             self.draw_current_screen()
             self.transition_handler()
+
 
             # Updating the display
             pygame.display.update()

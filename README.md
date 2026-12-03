@@ -4,6 +4,12 @@ Fancy readme info coming soon.
 
 ## Changelog / Completed
 
+### Screen classes and transitions
+
+- Extracted title-screen and main-menu visuals and drawing into `TitleScreen` and `MainMenuScreen` classes.
+- Added a timed fade-to-black and fade-in transition from the title screen to the main menu.
+- Menu-option click handling still needs to be connected to the rectangles owned by `MainMenuScreen`.
+
 ### Title screen progress
 
 - Added a title screen with a **Mouse click to continue** prompt.
