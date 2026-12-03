@@ -7,6 +7,7 @@ class Game:
     # Dunder init method
     def __init__(self):
 
+
         # Initialising pygame
         pygame.init()
         # Setting the window size, variables stored in settings
@@ -14,8 +15,19 @@ class Game:
         # Setting the window title
         pygame.display.set_caption("Incandescence in Kindling")
 
+
         # Comparison/Checker variable 
         self.screen_state = "title"
+
+        
+        # Transition Logic
+        self.screen_change_on = False
+        self.new_screen = None
+        self.fade_state = "out"
+        self.fade_start_time = 0
+        self.fade_length = 300
+
+
 
 
         # Loading title image
@@ -74,6 +86,15 @@ class Game:
         # Initialising a clock
         self.clock = pygame.time.Clock()
 
+
+    def screen_fade_animation(self, target_screen):
+        self.screen_change_on = True
+        self.new_screen = target_screen
+        self.fade_state = "out"
+        self.fade_start_time = pygame.time.get_ticks()
+
+
+    
     # Game Loop Method
     def run(self):
 
