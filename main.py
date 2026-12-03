@@ -32,8 +32,8 @@ class Game:
         self.fade_state = "out"
         self.fade_start_time = 0
         self.fade_length = 300
-        self.blkbground = pygame.Surface((WIDTH, HEIGHT))
-        self.blkbground.fill("black")
+        self.BLACK_BACKGROUND = pygame.Surface((WIDTH, HEIGHT))
+        self.BLACK_BACKGROUND.fill("black")
 
 
         # Initialising a clock
@@ -74,23 +74,22 @@ class Game:
 
     # Processes the execution of the fade
     def transition_handler(self):
-        if not self.screen_change:
-             # Transition checker
-            if self.screen_change:
-                # Capturing the opacity to use
-                current_opacity = self.fader()
-                # Changing the opacity
-                self.blkbground.set_alpha(self.fader())
-                
-                
-                if current_opacity >= 255:
-                    self.screen_state = self.new_screen
-                    self.screen_change = False
-
-                self.screen.blit(self.blkbground, (0,0))
+        if self.screen_change:
+            # Capturing the opacity to use
+            current_opacity = self.fader()
+            # Changing the opacity
+            self.BLACK_BACKGROUND.set_alpha(self.fader())              
 
 
-    
+            # Nested if checking for opacity value
+            if current_opacity >= 255:
+                self.screen_state = self.new_screen
+                self.screen_change = False
+
+            # Blit'ing the blackbackground
+            self.screen.blit(self.BLACK_BACKGROUND, (0,0))
+
+
     # Game Loop Method
     def run(self):
 
@@ -123,7 +122,7 @@ class Game:
 
 
             self.draw_current_screen()
-
+            self.transition_handler()
 
             # Updating the display
             pygame.display.update()
