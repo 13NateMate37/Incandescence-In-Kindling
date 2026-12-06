@@ -2,6 +2,63 @@
 
 Fancy readme info coming soon.
 
+
+Additional image refernce, img not in use 
+https://science.nasa.gov/wp-content/uploads/2023/04/440596main_STScI-2006-01q-full_full-jpg.webp
+
+https://throughlightandtime.com/lrgb-nebulaother/ 
+
+## Key Formulae
+
+### Centering a rectangle on the screen
+
+```python
+panel_x = (WIDTH - panel_width) // 2
+panel_y = (HEIGHT - panel_height) // 2
+```
+
+Subtract the rectangle's width or height from the corresponding screen
+dimension, then divide by two to find its top-left position when centered.
+`//` uses floor division, giving whole-pixel coordinates. For the 1280×720
+window and a 640×300 panel, this places the panel at `(320, 210)`.
+
+## Current Objectives
+
+### Character creation
+
+1. **Add character-name entry**
+   - In the character-creation screen initialization, add state for the draft name and whether the name field has focus.
+   - Define the input field's position and size, then draw its label, outline, and current text in the screen's draw method.
+   - In the game loop, route mouse clicks to the creation screen while it is active; use the field bounds to update focus.
+   - Route keyboard events to the creation screen only while it is active. Update the draft name when the field has focus, including typing printable characters and deleting with Backspace.
+   - Choose a maximum length that fits the field. Check spaces, empty input, clicking outside the field, and typing while another screen is active.
+   - Keep the name available as the player proceeds, and require a non-blank name at final confirmation.
+
+2. **Choose an ability-score method**
+   - Add controls for **4d6 drop lowest** and **Point Buy** to the character-creation UI.
+   - Track which method is selected and display controls for that method.
+   - Keep method selection, draft scores, and the character name as distinct pieces of creation state.
+
+3. **Implement 4d6 drop-lowest scores and assignment**
+   - Reuse the existing roller in `Stat_Array_Generation.py` to generate six values.
+   - Display the values and the six abilities: Strength, Dexterity, Constitution, Intelligence, Wisdom, and Charisma.
+   - Let the player assign each value to one ability, and show which values and abilities are still unassigned.
+   - Prevent reusing a value or assigning multiple values to the same ability.
+   - Treat this method as complete only after all six assignments are valid.
+
+4. **Implement Point Buy**
+   - Let the player select a campaign budget from the existing options.
+   - Display each ability's current score with controls to increase or decrease it.
+   - Update the budget remaining after each change using the existing Point Buy costs.
+   - Enforce the allowed score range and prevent spending beyond the budget.
+   - Replace terminal-input interaction with Pygame controls and test budget boundaries.
+
+5. **Review and create the character**
+   - Show the name and all six final ability scores before confirmation.
+   - Require a non-blank name and six valid scores; for Point Buy, also validate the budget.
+   - On confirmation, create a `Character` and populate its ability-score dictionary.
+   - Allow the player to go back and revise choices before confirming.
+
 ## Changelog / Completed
 
 ### Screen classes and transitions

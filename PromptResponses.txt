@@ -45,3 +45,25 @@ multiply progress by 255 for the overlay opacity. For a 300 ms fade,
 0 ms gives opacity 0, 150 ms gives about 128, and 300 ms gives 255.
 Keep progress capped at 1 so opacity stays within 0-255. Draw the
 overlay after the screen contents and before updating the display.
+
+
+Q: Can you run me through step by step what each line of code is like? I
+will be getting practice out of having to repeat it to understand it better.
+
+A: In Character_Creation_Screen.__init__, store the panel's dimensions,
+calculate its centered position using the window dimensions, and combine
+those values in a pygame.Rect:
+
+    self.panel_width = 640
+    self.panel_height = 300
+    self.panel_x = (WIDTH - self.panel_width) // 2
+    self.panel_y = (HEIGHT - self.panel_height) // 2
+    self.panel_rect = pygame.Rect(
+        self.panel_x, self.panel_y, self.panel_width, self.panel_height
+    )
+
+panel_width and panel_height are the size in pixels. panel_x and panel_y
+are the top-left coordinates. Subtracting the panel size from the window
+size and dividing by two centers it. pygame.Rect stores its position and
+dimensions together, ready for drawing or click detection. In a 1280x720
+window, these example dimensions place the panel at (320, 210).
