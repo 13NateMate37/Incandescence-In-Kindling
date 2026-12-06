@@ -77,8 +77,8 @@ class MainMenuScreen:
 class Character_Creation_Screen:
     def __init__(self):
         
-        
-        # Background image
+         
+        # CCG1 Background image
         self.image = pygame.image.load("Images/char_creation_menu.png")
         self.image = pygame.transform.scale(self.image, (WIDTH,HEIGHT))
 
@@ -103,10 +103,91 @@ class Character_Creation_Screen:
         )
         # Colouring
         self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
+        
+        
+        # Center panel
+        # Storing the panels width and height in pixels
+        self.panel2_width = 500 
+        self.panel2_height = 680
 
+        # Enter name section
+        # Initialising the empty string
+        self.character_name = ""
+        # State tracker?
+        self.name_field_active = False
+        # Setting up font
+        self.name_font = pygame.font.Font(None, 28)
+        # Rendering text
+        self.enter_name = self.name_font.render(
+            "Enter Character Name:", True, Colours.BLACK
+        )
+        # Making it's rectangle
+        self.enter_name_rect = self.enter_name.get_rect(
+            # Markking the top left's x and y  
+            topleft=(self.panel1_x + 20, self.panel1_y + 30)
+        )
+        self.enter_name_rect = pygame.Rect(
+            self.panel1_x + 20,
+            self.panel1_y + 70,
+            self.panel1_width + 40,
+            44
+        )
+
+
+
+
+
+        # Finds the left edge and centers it horizontally/vertically 
+        self.panel2_x = 341
+        self.panel2_y = (HEIGHT - self.panel1_height) // 2
+        # Making it all 1 object that can be interacted width
+        self.panel2_rect = pygame.Rect(
+            self.panel2_x, self.panel2_y, self.panel2_width, self.panel2_height
+        )
+
+        # Making a surface for detection
+        self.panel2_surf = pygame.Surface(
+            (self.panel2_width, self.panel2_height), pygame.SRCALPHA
+        )
+        # Colouring
+        self.panel2_surf.fill(Colours.TRANSLUCENT_BLACK)
+
+
+
+
+    def handle_mouseclick(self, position):
+        self.name_field_active = self.enter_name_rect.collidepoint(position)
+
+
+    # Take keyboard input
+    def take_input(self, event):
+        # If attribute is False
+        if not self.name_field_active:
+            # Do nothing
+            return
+        # If event is backspace
+        if event.key == pygame.K_BACKSPACE:
+            # Remove the last index of the list
+            self.character_name = self.character_name[:-1]
+        # If the event is any unicode printable character
+        elif event.unicode.isprintable() and len(self.character_name) < 20:
+            # Append that character to the list attribute
+            self.character_name += event.unicode
 
 
     # Drawing it
     def draw(self, screen):
+        # Background image
         screen.blit(self.image, (0,0))
+        # Left most panel
         screen.blit(self.panel1_surf, self.panel1_rect)
+        # Center panel
+        screen.blit(self.panel2_surf, self.panel2_rect)
+        # Enter name field
+        screen.blit(self.enter_name, self.enter_name_rect)
+        field_colour = Colours.PARCHMENT if self.name_field_active else Colours.WHITE
+        pygame.draw.rect(screen, field_colour, self.enter_name_rect, 2)
+        name_surface = self.name_font.render(self.character_name, True, Colours.BLACK)
+        # Calculating the Y to veritically center it
+        enter_name_y = self.enter_name_rect.y + (self.enter_name_rect.height - name_surface.get_height()) // 2
+        screen.blit(name_surface, (self.enter_name_rect.x + 8, enter_name_y))
