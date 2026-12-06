@@ -61,6 +61,12 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 
 ## Changelog / Completed
 
+### Character-creation panel layout
+
+- At the user's request, made an AI-assisted cleanup because using each panel's `pygame.Rect` as the source for its position and size seemed cleaner.
+- Panel surfaces now use their rectangle sizes, and the name label and input field are positioned relative to the left panel.
+- The center panel's horizontal position is derived from the left panel, and its vertical position uses its own height; the current layout is preserved.
+
 ### Screen classes and transitions
 
 - Extracted title-screen and main-menu visuals and drawing into `TitleScreen` and `MainMenuScreen` classes.

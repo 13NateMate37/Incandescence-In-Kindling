@@ -78,78 +78,54 @@ class Character_Creation_Screen:
     def __init__(self):
         
          
-        # CCG1 Background image
+        # Character-creation background
         self.image = pygame.image.load("Images/char_creation_menu.png")
         self.image = pygame.transform.scale(self.image, (WIDTH,HEIGHT))
 
 
-        # Left most black panel overlay
-        # Storing the panels width and height in pixels
+        # Left panel overlay
         self.panel1_width = 300 
         self.panel1_height = 680
-
-
-        # Finds the left edge and centers it horizontally/vertically 
-        self.panel1_x = 20
-        self.panel1_y = (HEIGHT - self.panel1_height) // 2
-        # Making it all 1 object that can be interacted width
         self.panel1_rect = pygame.Rect(
-            self.panel1_x, self.panel1_y, self.panel1_width, self.panel1_height
+            20,
+            (HEIGHT - self.panel1_height) // 2,
+            self.panel1_width,
+            self.panel1_height,
         )
-
-        # Making a surface for detection
-        self.panel1_surf = pygame.Surface(
-            (self.panel1_width, self.panel1_height), pygame.SRCALPHA
-        )
-        # Colouring
+        self.panel1_surf = pygame.Surface(self.panel1_rect.size, pygame.SRCALPHA)
         self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
         
         
 
-        # Enter name section
-        # Initialising the empty string
+        # Name entry
         self.character_name = ""
-        # State tracker?
         self.name_field_active = False
-        # Setting up font
         self.name_font = pygame.font.SysFont("Book Antiqua", 24)
-        # Rendering text
         self.enter_name = self.name_font.render(
             "Enter Character Name:", True, Colours.PARCHMENT
         )
-        # Making it's rectangle
         self.enter_name_rect = self.enter_name.get_rect(
-            # Markking the top left's x and y  
-            topleft=(self.panel1_x + 15, self.panel1_y + 8)
+            topleft=(self.panel1_rect.x + 15, self.panel1_rect.y + 8)
         )
         self.input_window_rect = pygame.Rect(
-            self.panel1_x +7,
-            self.panel1_y + 40 ,
-            self.panel1_width - 14,
-            30
+            self.panel1_rect.x + 7,
+            self.panel1_rect.y + 40,
+            self.panel1_rect.width - 14,
+            30,
         )
         
         
         
-        # Center black panel overlay
-        # Storing the panels width and height in pixels
+        # Center panel overlay
         self.panel2_width = 500 
         self.panel2_height = 680
-
-
-        # Finds the left edge and centers it horizontally/vertically 
-        self.panel2_x = 341
-        self.panel2_y = (HEIGHT - self.panel1_height) // 2
-        # Making it all 1 object that can be interacted width
         self.panel2_rect = pygame.Rect(
-            self.panel2_x, self.panel2_y, self.panel2_width, self.panel2_height
+            self.panel1_rect.right + 21,
+            (HEIGHT - self.panel2_height) // 2,
+            self.panel2_width,
+            self.panel2_height,
         )
-
-        # Making a surface for detection
-        self.panel2_surf = pygame.Surface(
-            (self.panel2_width, self.panel2_height), pygame.SRCALPHA
-        )
-        # Colouring
+        self.panel2_surf = pygame.Surface(self.panel2_rect.size, pygame.SRCALPHA)
         self.panel2_surf.fill(Colours.TRANSLUCENT_BLACK)
 
 
