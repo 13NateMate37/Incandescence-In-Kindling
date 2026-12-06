@@ -10,7 +10,7 @@ class TitleScreen:
 
 
        # Title screen message font
-        self.title_font = pygame.font.Font(None, 48)
+        self.title_font = pygame.font.SysFont("papyrus", 48)
         # Generating and storing a render
         self.title_surface = self.title_font.render(
             "Incandescence in Kindling", True, "White"
@@ -22,7 +22,7 @@ class TitleScreen:
 
 
         # Click to continue message
-        self.continue_message_font = pygame.font.Font(None, 40)
+        self.continue_message_font = pygame.font.SysFont("Harrington", 40)
         # Render sruface for click to continue
         self.continue_message_surface = self.continue_message_font.render(
             "Click to continue", True, "white"
@@ -48,7 +48,7 @@ class MainMenuScreen:
         self.main_menu_image = pygame.image.load("Images/main_menu.png")
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
         # Main mneu message font 
-        self.menu_text_font = pygame.font.Font(None, 36)
+        self.menu_text_font = pygame.font.SysFont("Harrington", 36)
         # Making the surfaces
         self.new_character_surface = self.menu_text_font.render(
             "New Character", True, "white"
@@ -83,7 +83,7 @@ class Character_Creation_Screen:
         self.image = pygame.transform.scale(self.image, (WIDTH,HEIGHT))
 
 
-        # Left most panel
+        # Left most black panel overlay
         # Storing the panels width and height in pixels
         self.panel1_width = 300 
         self.panel1_height = 680
@@ -105,10 +105,6 @@ class Character_Creation_Screen:
         self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
         
         
-        # Center panel
-        # Storing the panels width and height in pixels
-        self.panel2_width = 500 
-        self.panel2_height = 680
 
         # Enter name section
         # Initialising the empty string
@@ -116,25 +112,29 @@ class Character_Creation_Screen:
         # State tracker?
         self.name_field_active = False
         # Setting up font
-        self.name_font = pygame.font.Font(None, 28)
+        self.name_font = pygame.font.SysFont("Book Antiqua", 24)
         # Rendering text
         self.enter_name = self.name_font.render(
-            "Enter Character Name:", True, Colours.BLACK
+            "Enter Character Name:", True, Colours.PARCHMENT
         )
         # Making it's rectangle
         self.enter_name_rect = self.enter_name.get_rect(
             # Markking the top left's x and y  
-            topleft=(self.panel1_x + 20, self.panel1_y + 30)
+            topleft=(self.panel1_x + 15, self.panel1_y + 8)
         )
-        self.enter_name_rect = pygame.Rect(
-            self.panel1_x + 20,
-            self.panel1_y + 70,
-            self.panel1_width + 40,
-            44
+        self.input_window_rect = pygame.Rect(
+            self.panel1_x +7,
+            self.panel1_y + 40 ,
+            self.panel1_width - 14,
+            30
         )
-
-
-
+        
+        
+        
+        # Center black panel overlay
+        # Storing the panels width and height in pixels
+        self.panel2_width = 500 
+        self.panel2_height = 680
 
 
         # Finds the left edge and centers it horizontally/vertically 
@@ -156,7 +156,7 @@ class Character_Creation_Screen:
 
 
     def handle_mouseclick(self, position):
-        self.name_field_active = self.enter_name_rect.collidepoint(position)
+        self.name_field_active = self.input_window_rect.collidepoint(position)
 
 
     # Take keyboard input
@@ -170,24 +170,34 @@ class Character_Creation_Screen:
             # Remove the last index of the list
             self.character_name = self.character_name[:-1]
         # If the event is any unicode printable character
-        elif event.unicode.isprintable() and len(self.character_name) < 20:
+        elif event.unicode.isprintable() and len(self.character_name) < 25:
             # Append that character to the list attribute
             self.character_name += event.unicode
 
 
     # Drawing it
     def draw(self, screen):
+        
+        
         # Background image
         screen.blit(self.image, (0,0))
+        
+        
         # Left most panel
         screen.blit(self.panel1_surf, self.panel1_rect)
-        # Center panel
-        screen.blit(self.panel2_surf, self.panel2_rect)
+        
         # Enter name field
         screen.blit(self.enter_name, self.enter_name_rect)
-        field_colour = Colours.PARCHMENT if self.name_field_active else Colours.WHITE
-        pygame.draw.rect(screen, field_colour, self.enter_name_rect, 2)
+        field_colour = Colours.WHITE if self.name_field_active else Colours.PARCHMENT
+        pygame.draw.rect(screen, field_colour, self.input_window_rect, border_radius=8)
         name_surface = self.name_font.render(self.character_name, True, Colours.BLACK)
         # Calculating the Y to veritically center it
-        enter_name_y = self.enter_name_rect.y + (self.enter_name_rect.height - name_surface.get_height()) // 2
-        screen.blit(name_surface, (self.enter_name_rect.x + 8, enter_name_y))
+        enter_name_y = self.input_window_rect.y + (self.input_window_rect.height - name_surface.get_height()) // 2
+        screen.blit(name_surface, (self.enter_name_rect.x, enter_name_y))
+
+
+        # Center panel
+        screen.blit(self.panel2_surf, self.panel2_rect)
+
+
+
