@@ -67,3 +67,25 @@ are the top-left coordinates. Subtracting the panel size from the window
 size and dividing by two centers it. pygame.Rect stores its position and
 dimensions together, ready for drawing or click detection. In a 1280x720
 window, these example dimensions place the panel at (320, 210).
+
+
+Q: Can I make the panel's edges smooth?
+
+A: If you mean rounded corners, yes. Create the panel surface with
+pygame.SRCALPHA, then draw a rounded rectangle onto it instead of filling the
+whole surface:
+
+    self.panel3_surf = pygame.Surface(
+        self.panel3_rect.size, pygame.SRCALPHA
+    )
+    pygame.draw.rect(
+        self.panel3_surf,
+        Colours.TRANSLUCENT_BLACK,
+        self.panel3_surf.get_rect(),
+        border_radius=12,
+    )
+
+pygame.SRCALPHA lets the surface keep transparent pixels. Drawing the rounded
+rectangle leaves its corners transparent, so the background shows through.
+The value 12 controls the corner radius in pixels. Blit the surface using
+self.panel3_rect to display it.
