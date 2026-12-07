@@ -5,7 +5,7 @@ from settings import WIDTH, HEIGHT, Colours
 class TitleScreen:
     def __init__(self):
         # The title screen image    
-        self.image = pygame.image.load("Images/title_menu.png")
+        self.image = pygame.image.load("Images/title_menu.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (WIDTH, HEIGHT))
 
 
@@ -45,7 +45,7 @@ class TitleScreen:
 class MainMenuScreen:
     def __init__(self):
         # The main menu image
-        self.main_menu_image = pygame.image.load("Images/main_menu.png")
+        self.main_menu_image = pygame.image.load("Images/main_menu.png").convert_alpha()
         self.main_menu_image = pygame.transform.scale(self.main_menu_image, (WIDTH, HEIGHT))
         # Main mneu message font 
         self.menu_text_font = pygame.font.SysFont("Harrington", 36)
@@ -79,7 +79,7 @@ class Character_Creation_Screen:
         
          
         # Character-creation background
-        self.image = pygame.image.load("Images/char_creation_menu.png")
+        self.image = pygame.image.load("Images/char_creation_menu.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (WIDTH,HEIGHT))
 
 
@@ -129,6 +129,43 @@ class Character_Creation_Screen:
         self.panel2_surf.fill(Colours.TRANSLUCENT_BLACK)
 
 
+        # Right most panel Character sheet overlay
+        # Set the width and height,
+        # I have realised i could just be puttting these values
+        # straight into  .Rect() but i've currently learned that way,
+        # plus the one point of the namesd variables is clearer, and i've rather words 
+        # than numbers
+        self.panel3_width = 398
+        self.panel3_height = 680
+        
+        
+        # Make a rectangle for the Surface to read
+        self.panel3_rect = pygame.Rect(
+            self.panel2_rect.right + 21,
+            (HEIGHT - self.panel3_height) // 2,
+            self.panel3_width,
+            self.panel3_height
+        )
+        # Making a Surafce object
+        self.panel3_surf = pygame.Surface(
+            # Giving the surf the same dimensions as the rect
+            self.panel3_rect.size, 
+            # Supporting per pixal transparency
+            pygame.SRCALPHA)
+
+        
+        # Recommened this draw method as aposed to the same above because 
+        # i wanted rounded corners
+        pygame.draw.rect(
+            # Takes a surface first
+            self.panel3_surf,
+            # Then a colour
+            Colours.PARCHMENT,
+            # Then a rect
+            self.panel3_surf.get_rect(),
+            # Specifying boarder radius
+            border_radius = 12
+        )
 
 
     def handle_mouseclick(self, position):
@@ -177,3 +214,6 @@ class Character_Creation_Screen:
 
 
 
+
+        # Right panel
+        screen.blit(self.panel3_surf, self.panel3_rect)

@@ -1,11 +1,11 @@
 # Imports
 import pygame, sys
 from settings import HEIGHT, WIDTH, FPS
-from screen_Class import TitleScreen, MainMenuScreen 
+from scripts.screen_Class import TitleScreen, MainMenuScreen, Character_Creation_Screen
 
 
 class Game:
-    # Dunder init method
+    # Initialising the self attributes
     def __init__(self):
 
 
@@ -20,6 +20,7 @@ class Game:
         # Screens as I currently have them implemented
         self.TITLE_SCREEN = TitleScreen()
         self.MAIN_MENU_SCREEN = MainMenuScreen()
+        self.CHARACTER_CREATION = Character_Creation_Screen()
         
         
         # Comparison/Checker variable 
@@ -48,6 +49,8 @@ class Game:
         elif self.screen_state =="main menu":
             self.MAIN_MENU_SCREEN.draw(self.screen)
 
+        elif self.screen_state == "character creation":
+            self.CHARACTER_CREATION.draw(self.screen)
 
     # Set up method for fading screens
     def menu_transition(self, target_screen):
@@ -88,25 +91,33 @@ class Game:
 
     # Processes the execution of the fade
     def transition_handler(self):
+        # When screen change bcomes true
         if self.screen_change:
+            # and fade state is out
             if self.fade_state == "out":
-                # Capturing the opacity to use
+                # Capture pacity value
                 current_opacity = self.fader()
                 # Changing the opacity
                 self.BLACK_BACKGROUND.set_alpha(current_opacity)              
 
                 # Nested if checking for opacity value
+                # When opacity is 255
                 if current_opacity >= 255:
+                    # Change screen state to the value of new screen 
                     self.screen_state = self.new_screen
+                    # Change fade state to in
                     self.fade_state = "in"
+                    # Trigger the fade moving??
                     self.fade_start_time = pygame.time.get_ticks()
 
-
+            # unless fade state is "in"
             elif self.fade_state == "in":
+                # Process a reverse transition movement
                 current_opacity = self.reverse_fader()
                 self.BLACK_BACKGROUND.set_alpha(current_opacity)
 
                 if current_opacity <= 0:
+                    # Breaks the loop 
                     self.screen_change = False
 
 
@@ -129,20 +140,36 @@ class Game:
             
             
 
-                # Checking for mouse button click      
+                # If a Mouseclick event is detected,       
                 elif event.type == pygame.MOUSEBUTTONDOWN:
-                     # Update the screen state to main menu
+                     # If it's the title screen 
                     if self.screen_state == "title":
+                        # Trigger screen transition (fade in fade out 'effect')
+                        # to main menu screen
+                        # Need to rename to screen transition/ sceen fader
                         self.menu_transition("main menu")
-                    # If the screen_state is main menu load the buttons
-                    # Click not implemented yet 
+
+
+                    # If it's the main menu
                     elif self.screen_state == "main menu":
-                        if self.new_character_rect.collidepoint(event.pos):
-                            print("New Character Selected")
+                        # and the click collides with the new character text rectangle
+                        if self.MAIN_MENU_SCREEN.new_character_rect.collidepoint(event.pos):
+                            # Trigger screen transition (fade in fade out 'effect')
+                            # to character creation screen
+                            self.menu_transition("character creation")
                         # if point that was clicked was the continue rectangle
-                        elif self.continue_rect.collidepoint(event.pos):
+                        elif self.MAIN_MENU_SCREEN.continue_rect.collidepoint(event.pos):
                             print("Continue Selected")
 
+                    # Pass the input to screens own evetn handler
+                    elif self.screen_state == "character creation":
+                        self.CHARACTER_CREATION.handle_mouseclick(event.pos)
+
+       
+                
+                # pass the input to the screens event handler
+                elif event.type == pygame.KEYDOWN and self.screen_state == "character creation":
+                    self.CHARACTER_CREATION.take_input(event)
 
 
             self.draw_current_screen()
