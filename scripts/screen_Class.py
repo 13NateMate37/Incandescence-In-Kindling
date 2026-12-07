@@ -135,7 +135,7 @@ class Character_Creation_Screen:
         # straight into  .Rect() but i've currently learned that way,
         # plus the one point of the namesd variables is clearer, and i've rather words 
         # than numbers
-        self.panel3_width = 398
+        self.panel3_width = 445
         self.panel3_height = 680
         
         
