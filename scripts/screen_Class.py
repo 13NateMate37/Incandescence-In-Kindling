@@ -87,7 +87,7 @@ class Character_Creation_Screen:
         self.panel1_width = 300 
         self.panel1_height = 680
         self.panel1_rect = pygame.Rect(
-            20,
+            5,
             (HEIGHT - self.panel1_height) // 2,
             self.panel1_width,
             self.panel1_height,
@@ -120,7 +120,7 @@ class Character_Creation_Screen:
         self.panel2_width = 500 
         self.panel2_height = 680
         self.panel2_rect = pygame.Rect(
-            self.panel1_rect.right + 21,
+            self.panel1_rect.right + 10,
             (HEIGHT - self.panel2_height) // 2,
             self.panel2_width,
             self.panel2_height,
@@ -141,7 +141,7 @@ class Character_Creation_Screen:
         
         # Make a rectangle for the Surface to read
         self.panel3_rect = pygame.Rect(
-            self.panel2_rect.right + 21,
+            self.panel2_rect.right + 10,
             (HEIGHT - self.panel3_height) // 2,
             self.panel3_width,
             self.panel3_height
