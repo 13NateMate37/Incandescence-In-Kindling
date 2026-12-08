@@ -83,6 +83,14 @@ class Character_Creation_Screen:
         self.image = pygame.transform.scale(self.image, (WIDTH,HEIGHT))
 
 
+        # Making surface for the UI panels fade in  
+        self.panel0_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+        self.panel0_surf_state = "hidden"
+        self.fade_length = 300
+        self.fade_start_time = None
+    
+
+
         # Left panel overlay
         self.panel1_width = 300 
         self.panel1_height = 680
@@ -94,17 +102,16 @@ class Character_Creation_Screen:
         )
         self.panel1_surf = pygame.Surface(self.panel1_rect.size, pygame.SRCALPHA)
         self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
-        
-        
 
+        
         # Name entry
         self.character_name = ""
         self.name_field_active = False
-        self.name_font = pygame.font.SysFont("Book Antiqua", 24)
-        self.enter_name = self.name_font.render(
+        self.header_font = pygame.font.SysFont("Book Antiqua", 24)
+        self.enter_name_prompt = self.header_font.render(
             "Enter Character Name:", True, Colours.PARCHMENT
         )
-        self.enter_name_rect = self.enter_name.get_rect(
+        self.enter_name_prompt_rect = self.enter_name_prompt.get_rect(
             topleft=(self.panel1_rect.x + 15, self.panel1_rect.y + 8)
         )
         self.input_window_rect = pygame.Rect(
@@ -167,9 +174,38 @@ class Character_Creation_Screen:
             border_radius = 12
         )
 
+        self.char_lvl = 1
+        self.char_race = ""
+        self.char_class_name = ""
 
+
+
+    def start_panel0_fade(self):
+        self.panel0_surf_state = "fading"
+        self.fade_start_time = pygame.time.get_ticks()
+
+
+
+    # Process the fade
+    def get_fade_alpha(self):
+        # Gives a 0 to keep the opacity value 0 
+        if self.fade_start_time is None:
+            return 0
+        # A calculation of the captured time - the start time 
+        # Getting the current time in milliseconds,  
+        # Subtracting the recorded start time gives how long, 
+        # the fade has been running.
+        elapsed_time = pygame.time.get_ticks() - self.fade_start_time
+        # The above value is divided by 300 ran through min 
+        # Getting a moving value each frame the method is called 
+        progress = min(elapsed_time / self.fade_length, 1)
+        # progress is translated to an opacity readable value and returned 
+        return int(progress * 255)
+    
+        
     def handle_mouseclick(self, position):
         self.name_field_active = self.input_window_rect.collidepoint(position)
+
 
 
     # Take keyboard input
@@ -183,37 +219,60 @@ class Character_Creation_Screen:
             # Remove the last index of the list
             self.character_name = self.character_name[:-1]
         # If the event is any unicode printable character
-        elif event.unicode.isprintable() and len(self.character_name) < 25:
+        elif event.unicode.isprintable() and len(self.character_name) < 20:
             # Append that character to the list attribute
             self.character_name += event.unicode
 
 
     # Drawing it
     def draw(self, screen):
-        
-        
+        # Pre fading panel0
+        self.panel0_surf.fill((0, 0, 0, 0))
         # Background image
         screen.blit(self.image, (0,0))
         
+
         
         # Left most panel
-        screen.blit(self.panel1_surf, self.panel1_rect)
+        self.panel0_surf.blit(self.panel1_surf, self.panel1_rect)
         
         # Enter name field
-        screen.blit(self.enter_name, self.enter_name_rect)
-        field_colour = Colours.WHITE if self.name_field_active else Colours.PARCHMENT
-        pygame.draw.rect(screen, field_colour, self.input_window_rect, border_radius=8)
-        name_surface = self.name_font.render(self.character_name, True, Colours.BLACK)
+        # Places the "Enter Character Name" on panel0, using ↓ for positioning
+        self.panel0_surf.blit(self.enter_name_prompt, self.enter_name_prompt_rect)
+        # Making the entry fields colour
+        entry_field_colour = Colours.WHITE if self.name_field_active else Colours.PARCHMENT
+        # Drawing the entry field onto the panel0's surface, using the above set colour
+        # using the input window rectangle, curving the boarder
+        pygame.draw.rect(self.panel0_surf, entry_field_colour, self.input_window_rect, border_radius=8)
+        
+
+        # Printing the entered text in the entry field
+        render_name = self.header_font.render(self.character_name, True, Colours.BLACK)
         # Calculating the Y to veritically center it
-        enter_name_y = self.input_window_rect.y + (self.input_window_rect.height - name_surface.get_height()) // 2
-        screen.blit(name_surface, (self.enter_name_rect.x, enter_name_y))
+        enter_name_prompt_y = self.input_window_rect.y + (self.input_window_rect.height - render_name.get_height()) // 2
+        # Bliting to panel0
+        self.panel0_surf.blit(render_name, (self.enter_name_prompt_rect.x, enter_name_prompt_y))
+
 
 
         # Center panel
-        screen.blit(self.panel2_surf, self.panel2_rect)
 
+        # bliting to panel0
+        self.panel0_surf.blit(self.panel2_surf, self.panel2_rect)
 
 
 
         # Right panel
-        screen.blit(self.panel3_surf, self.panel3_rect)
+
+        # Bliting to panel 0
+        self.panel0_surf.blit(self.panel3_surf, self.panel3_rect)
+        self.panel0_surf.blit(
+            render_name,
+            (self.panel3_rect.x + 10, self.panel3_rect.y + 10),
+        )
+
+        
+        
+        self.panel0_surf.set_alpha(self.get_fade_alpha())
+        screen.blit(self.panel0_surf, (0,0))
+

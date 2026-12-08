@@ -53,7 +53,7 @@ class Game:
             self.CHARACTER_CREATION.draw(self.screen)
 
     # Set up method for fading screens
-    def menu_transition(self, target_screen):
+    def start_fade(self, target_screen):
         self.screen_change = True
         self.new_screen = target_screen
         self.fade_state = "out"
@@ -117,6 +117,10 @@ class Game:
                 self.BLACK_BACKGROUND.set_alpha(current_opacity)
 
                 if current_opacity <= 0:
+                    # Character creation menu ui fade
+                    if self.new_screen == "character creation":
+                        self.CHARACTER_CREATION.start_panel0_fade()
+                   
                     # Breaks the loop 
                     self.screen_change = False
 
@@ -147,7 +151,7 @@ class Game:
                         # Trigger screen transition (fade in fade out 'effect')
                         # to main menu screen
                         # Need to rename to screen transition/ sceen fader
-                        self.menu_transition("main menu")
+                        self.start_fade("main menu")
 
 
                     # If it's the main menu
@@ -156,7 +160,7 @@ class Game:
                         if self.MAIN_MENU_SCREEN.new_character_rect.collidepoint(event.pos):
                             # Trigger screen transition (fade in fade out 'effect')
                             # to character creation screen
-                            self.menu_transition("character creation")
+                            self.start_fade("character creation")
                         # if point that was clicked was the continue rectangle
                         elif self.MAIN_MENU_SCREEN.continue_rect.collidepoint(event.pos):
                             print("Continue Selected")
