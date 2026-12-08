@@ -27,11 +27,6 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 ### Character creation
 
 1. **Add character-name entry**
-   - In the character-creation screen initialization, add state for the draft name and whether the name field has focus.
-   - Define the input field's position and size, then draw its label, outline, and current text in the screen's draw method.
-   - In the game loop, route mouse clicks to the creation screen while it is active; use the field bounds to update focus.
-   - Route keyboard events to the creation screen only while it is active. Update the draft name when the field has focus, including typing printable characters and deleting with Backspace.
-   - Choose a maximum length that fits the field. Check spaces, empty input, clicking outside the field, and typing while another screen is active.
    - Keep the name available as the player proceeds, and require a non-blank name at final confirmation.
 
 2. **Choose an ability-score method**
@@ -62,6 +57,12 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 ## Changelog / Completed
 
 ### Character-creation panel layout
+
+- In the character-creation screen initialization, add state for the draft name and whether the name field has focus.
+- Define the input field's position and size, then draw its label, outline, and current text in the screen's draw method.
+- In the game loop, route mouse clicks to the creation screen while it is active; use the field bounds to update focus.
+- Route keyboard events to the creation screen only while it is active. Update the draft name when the field has focus, including typing printable characters and deleting with Backspace.
+- Choose a maximum length that fits the field. Check spaces, empty input, clicking outside the field, and typing while another screen is active.
 
 - At the user's request, made an AI-assisted cleanup because using each panel's `pygame.Rect` as the source for its position and size seemed cleaner.
 - Panel surfaces now use their rectangle sizes, and the name label and input field are positioned relative to the left panel.
