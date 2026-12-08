@@ -70,9 +70,10 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 
 ### Screen classes and transitions
 
-- Extracted title-screen and main-menu visuals and drawing into `TitleScreen` and `MainMenuScreen` classes.
+- Organized `TitleScreen`, `MainMenuScreen`, and `Character_Creation_Screen` into separate modules in `scripts/screens/`.
+- Re-exported the screen classes from the `screens` package and updated the game entry point to import them there.
 - Added a timed fade-to-black and fade-in transition from the title screen to the main menu.
-- Menu-option click handling still needs to be connected to the rectangles owned by `MainMenuScreen`.
+- Added a panel overlay fade on the character-creation screen that begins after its background transition finishes.
 
 ### Title screen progress
 
