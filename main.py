@@ -1,7 +1,11 @@
 # Imports
 import pygame, sys
 from settings import HEIGHT, WIDTH, FPS
-from scripts.screen_Class import TitleScreen, MainMenuScreen, Character_Creation_Screen
+from scripts.screens import (
+    Character_Creation_Screen,
+    MainMenuScreen,
+    TitleScreen,
+)
 
 
 class Game:
