@@ -11,16 +11,17 @@ class TitleScreen:
         # Title screen message font
         self.title_font = pygame.font.SysFont("papyrus", 48)
         # Generating and storing a render
-        self.title_surface = self.title_font.render(
+        self.title = self.title_font.render(
             "Incandescence in Kindling", True, "White"
         )
         # Generating a rect for the render
-        self.title_rect = self.title_surface.get_rect(
+        self.title_rect = self.title.get_rect(
             center=(WIDTH // 2, HEIGHT // 2 - 280)
         )
-
+        # Trigger value
         self.title_fade_starter = None
-        self.title_fade_length = 1000
+        # Time it takes to fade
+        self.title_fade_length = 2000
 
 
 
@@ -29,16 +30,24 @@ class TitleScreen:
         # Render sruface for click to continue
         self.continue_message_surface = self.continue_message_font.render(
             "Click to continue", True, "white"
-        )
+        ) 
         # Rect for the surface
         self.continue_message_rect = self.continue_message_surface.get_rect(
             center=(WIDTH // 2, HEIGHT // 2)
         )
 
+        # Trigger value
+        self.continue_fade_starter = None        
+        # Time it takes to fade
+        self.continue_cycle_length = 1800
 
+        
+
+    # Set the title fader a numeric value
     def start_title_fade(self):
         if self.title_fade_starter is None:
             self.title_fade_starter = pygame.time.get_ticks()
+
 
     # Process the fade
     def get_fade_alpha(self, start_time, duration):
@@ -57,19 +66,55 @@ class TitleScreen:
         # progress is translated to an opacity readable value and returned
         return int(progress * 255)
 
+
+    # An animation like effect
+    def get_pulse_alpha(self, start_time, cycle_length):
+        if start_time is None:
+            return 0
+        # Set a changing variable
+        elapsed_time = pygame.time.get_ticks() - start_time
+        # Progress calculation
+        progress = (elapsed_time % cycle_length) / cycle_length
+        # Setting up a moving calculation 
+        alpha_value = 2 * progress if progress < 0.5 else 2 * (1 - progress)
+        # Returning the value
+        return int(alpha_value * 255)
+
+
     # Drawing method
     def draw(self, screen):
         screen.blit(self.image, (0, 0))
 
-        # Storing a vlaue that makes the text fully transparent
-        text_alpha = self.get_fade_alpha(
+
+        # Calculate the title text's current opacity (0 = transparent, 255 = opaque)        
+        title_alpha = self.get_fade_alpha(
             self.title_fade_starter,
             self.title_fade_length
         )
 
-        # Applying that to the surfaces 
-        self.title_surface.set_alpha(text_alpha)
-        self.continue_message_surface.set_alpha(text_alpha)
+        if ( # if title fade starter has a value and continue fade starter is None
+             # and the get_tickc value minus the title fade starter value is 
+             # greater than or equal to the title fade length,,
+            self.title_fade_starter is not None
+            and self.continue_fade_starter is None
+            and pygame.time.get_ticks() - self.title_fade_starter >= self.title_fade_length
+            ):
+            #,, the continue fade starter value is the sum of the title fade values 
+            self.continue_fade_starter = ( 
+                self.title_fade_starter + self.title_fade_length
+            )
 
-        screen.blit(self.title_surface, self.title_rect)
+
+        # Running the variable through the pulse animation 
+        continue_alpha = self.get_pulse_alpha(
+            self.continue_fade_starter,
+            self.continue_cycle_length,
+        )
+        
+        
+        # Applying the alpha variables to the surfaces 
+        self.title.set_alpha(title_alpha)
+        self.continue_message_surface.set_alpha(continue_alpha)
+        
+        screen.blit(self.title, self.title_rect)
         screen.blit(self.continue_message_surface, self.continue_message_rect)

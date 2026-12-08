@@ -8,40 +8,87 @@ class Character_Creation_Screen:
         self.image = pygame.image.load("Images/char_creation_menu.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (WIDTH, HEIGHT))
 
+
         # Making surface for the UI panels fade in
         self.panel0_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
         self.panel0_surf_state = "hidden"
         self.fade_length = 300
         self.fade_start_time = None
 
+
         # Left panel overlay
         self.panel1_width = 300
-        self.panel1_height = 680
+        self.panel1_height = 640
+        
         self.panel1_rect = pygame.Rect(
-            5,
-            (HEIGHT - self.panel1_height) // 2,
+            5, # rects topleft x
+            (HEIGHT - 680) // 2, # rects lefttop y. ITs equal to 20
             self.panel1_width,
             self.panel1_height,
         )
         self.panel1_surf = pygame.Surface(self.panel1_rect.size, pygame.SRCALPHA)
         self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
 
+
         # Name entry
+
+        # Blank Character name
         self.character_name = ""
+        # Toggle for controlling keyboard input to it 
         self.name_field_active = False
+        # Setting a font object  
         self.header_font = pygame.font.SysFont("Book Antiqua", 24)
+        # renders the text using the font and taking 
+        # the text, anti alias'd and the texts colour as values
         self.enter_name_prompt = self.header_font.render(
             "Enter Character Name:", True, Colours.PARCHMENT
         )
+        # Setting the input windows dimensions and position
         self.enter_name_prompt_rect = self.enter_name_prompt.get_rect(
             topleft=(self.panel1_rect.x + 15, self.panel1_rect.y + 8)
         )
+        # Setting the size of the input window rect
         self.input_window_rect = pygame.Rect(
             self.panel1_rect.x + 7,
             self.panel1_rect.y + 40,
             self.panel1_rect.width - 14,
             30,
         )
+
+
+        # Return to menu button 
+        self.return_button_rect = pygame.Rect(
+            self.panel1_rect.x, # X coordinate for top left conrer
+            self.panel1_rect.bottom + 5, # Y coordinate for top left corner
+            self.panel1_rect.width, # Its width
+            35 # It's height
+        ) 
+        # Making it's surface
+        self.return_button_surf = pygame.Surface(
+            self.return_button_rect.size,
+            pygame.SRCALPHA
+            )
+        # Alter the rects shape
+        pygame.draw.rect(
+            self.return_button_surf, # Target surface
+            Colours.TRANSLUCENT_BLACK, # Colour
+            self.return_button_surf.get_rect(), # Target Rect
+            border_radius=8 # Rounds the edges 
+        )
+        # The buttons text
+        # Store a font object in an attribute
+        self.ui_font = pygame.font.SysFont("Harrington", 20)
+        # Rendering text using the font object 
+        self.return_text = self.ui_font.render(
+            "Return to menu", True, Colours.WHITE
+        )
+        # Making the renders rect
+        self.return_text_rect = self.return_text.get_rect(
+            # It's center is equal to the buttons' surfaces' rects' center
+            center=self.return_button_surf.get_rect().center
+        )
+
+
 
         # Center panel overlay
         self.panel2_width = 500
@@ -141,10 +188,15 @@ class Character_Creation_Screen:
         # Background image
         screen.blit(self.image, (0, 0))
 
+        
         # Left most panel
+
+        # Bliting the left panel to panel0
         self.panel0_surf.blit(self.panel1_surf, self.panel1_rect)
 
+
         # Enter name field
+
         # Places the "Enter Character Name" on panel0, using ↓ for positioning
         self.panel0_surf.blit(self.enter_name_prompt, self.enter_name_prompt_rect)
         # Making the entry fields colour
@@ -159,17 +211,20 @@ class Character_Creation_Screen:
             self.input_window_rect,
             border_radius=8,
         )
-
         # Printing the entered text in the entry field
         render_name = self.header_font.render(self.character_name, True, Colours.BLACK)
         # Calculating the Y to veritically center it
         enter_name_prompt_y = self.input_window_rect.y + (
             self.input_window_rect.height - render_name.get_height()
         ) // 2
-        # Bliting to panel0
+        # Bliting it all to panel0
         self.panel0_surf.blit(
             render_name, (self.enter_name_prompt_rect.x, enter_name_prompt_y)
         )
+        
+        # Bliting the return button
+        self.return_button_surf.blit(self.return_text, self.return_text_rect)
+        self.panel0_surf.blit(self.return_button_surf, self.return_button_rect)
 
         # Center panel
         # bliting to panel0

@@ -21,10 +21,11 @@ class MainMenuScreen:
         # Making the rectangles
         self.new_character_rect = self.new_character_surface.get_rect(
             center=(WIDTH // 2, HEIGHT // 2 - 50)
-        )  # Offset
+        )  
         self.continue_rect = self.continue_surface.get_rect(
             center=(WIDTH // 2, HEIGHT // 2 + 10)
-        )  # Offset
+        )  
+
 
     # Drawing method
     def draw(self, screen):
