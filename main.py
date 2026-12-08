@@ -38,8 +38,8 @@ class Game:
         # Gets the running game time in milliseconds
         self.fade_start_time = pygame.time.get_ticks()
         # How many milliseconds it will take the fade
-        self.fade_length = 300
-        
+        self.fade_length = 1000
+
         self.fade_overlay = pygame.Surface((WIDTH, HEIGHT))
         self.fade_overlay.fill("black")
         # Initialising a clock
@@ -49,7 +49,15 @@ class Game:
     # Method to 'Print' the right screen
     def draw_current_screen(self):
         if self.current_screen == "title":
+            if (
+                self.new_screen is None
+                and self.fade_state == "in"
+                and self.reverse_fader() <= 127
+                ):
+                self.TITLE_SCREEN.start_title_fade()
+
             self.TITLE_SCREEN.draw(self.screen)
+        
 
         elif self.current_screen =="main menu":
             self.MAIN_MENU_SCREEN.draw(self.screen)
@@ -62,6 +70,7 @@ class Game:
         self.screen_change = True
         self.new_screen = target_screen
         self.fade_state = "out"
+        self.fade_length = 300
         self.fade_start_time = pygame.time.get_ticks()
 
 
