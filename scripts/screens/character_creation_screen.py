@@ -147,6 +147,10 @@ class Character_Creation_Screen:
         self.panel0_surf_state = "fading"
         self.fade_start_time = pygame.time.get_ticks()
 
+    def reset_panel0_fade(self):
+        self.panel0_surf_state = "hidden"
+        self.fade_start_time = None
+
     # Process the fade
     def get_fade_alpha(self):
         # Gives a 0 to keep the opacity value 0
@@ -163,8 +167,14 @@ class Character_Creation_Screen:
         # progress is translated to an opacity readable value and returned
         return int(progress * 255)
 
+
+
     def handle_mouseclick(self, position):
         self.name_field_active = self.input_window_rect.collidepoint(position)
+
+        # Returns true or false if the click was on the return buttons rectangle
+        return self.return_button_rect.collidepoint(position)
+
 
     # Take keyboard input
     def take_input(self, event):

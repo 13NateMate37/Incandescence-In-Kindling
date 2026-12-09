@@ -120,6 +120,9 @@ class Game:
                 if current_opacity >= 255:
                     # Change screen state to the value of new screen 
                     self.current_screen = self.new_screen
+                    if self.new_screen == "character creation":
+                        self.CHARACTER_CREATION.reset_panel0_fade()
+                    
                     # Change fade state to in
                     self.fade_state = "in"
                     # Trigger the fade moving??
@@ -134,7 +137,6 @@ class Game:
 
 
                 if current_opacity <= 0:
-                    # Character creation menu ui fade
                     if self.new_screen == "character creation":
                         self.CHARACTER_CREATION.start_panel0_fade()
                    
@@ -182,9 +184,13 @@ class Game:
                         elif self.MAIN_MENU_SCREEN.continue_rect.collidepoint(event.pos):
                             print("Continue Selected")
 
-                    # Pass the input to screens own evetn handler
+                    # if the screen is character creation
                     elif self.current_screen == "character creation":
-                        self.CHARACTER_CREATION.handle_mouseclick(event.pos)
+                        # Pass the input to character creation screen click handler
+                        if self.CHARACTER_CREATION.handle_mouseclick(event.pos):
+                            # If the handler returns true on the return button rect
+                            # the fader is instigated to main menu
+                            self.start_fade("main menu")
 
        
                 

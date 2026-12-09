@@ -56,6 +56,11 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 
 ## Changelog / Completed
 
+### Character-creation fade on re-entry
+
+- Reset the character-creation panel fade whenever that screen is entered, then start its visible fade after the overall transition reveals the background.
+- This was prompted by the panel fade not replaying visibly when returning to character creation; starting its timer while the global overlay was fully black concealed the animation, because Copilot starting its scope breeching suggestions again rather than being straight forward.
+
 ### Character-creation panel layout
 
 - In the character-creation screen initialization, add state for the draft name and whether the name field has focus.
@@ -73,7 +78,6 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 - Organized `TitleScreen`, `MainMenuScreen`, and `Character_Creation_Screen` into separate modules in `scripts/screens/`.
 - Re-exported the screen classes from the `screens` package and updated the game entry point to import them there.
 - Added a timed fade-to-black and fade-in transition from the title screen to the main menu.
-- Added a panel overlay fade on the character-creation screen that begins after its background transition finishes.
 
 ### Title screen progress
 
