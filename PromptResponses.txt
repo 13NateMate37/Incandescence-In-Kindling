@@ -89,3 +89,73 @@ pygame.SRCALPHA lets the surface keep transparent pixels. Drawing the rounded
 rectangle leaves its corners transparent, so the background shows through.
 The value 12 controls the corner radius in pixels. Blit the surface using
 self.panel3_rect to display it.
+
+
+Q: Provide me a new .py called Proposed_CC_Screen that is a copy of
+character_creation_screen.py, but with the suggested manners of cleanup.
+
+A: Created Proposed_CC_Screen.py as a copy with the initialization and
+character-sheet setup reorganized. The original behavior was preserved:
+
+- Split setup into focused _setup_* methods.
+- Repeated character-sheet header creation was consolidated with
+  _make_sheet_header().
+- Ability-score labels were grouped in a loop.
+- Public methods and Pygame rendering behavior were retained.
+
+
+Q: Can you go through and provide comments on how the changes to the structure
+of the Proposed_CC_Screen file work compared to how the original worked?
+
+A: The original Character_Creation_Screen kept almost all setup directly inside
+__init__. The proposed file still initializes state in __init__, but delegates
+work to named setup methods:
+
+    def __init__(self):
+        self.character_name = ""
+        self._setup_fonts()
+        self._setup_panels()
+        self._setup_name_entry()
+        self._setup_character_sheet()
+
+_setup_fonts contains font creation. _setup_panels contains panel rectangles
+and surfaces. _setup_name_entry creates the name prompt and input rectangle.
+_setup_return_button creates the return button. _setup_character_sheet handles
+the character-sheet layout.
+
+The _make_sheet_header helper replaces repeated header setup. It renders text,
+creates a rect and transparent surface, attaches attributes such as
+name_header, name_header_rect, and name_header_surf, and returns the rect:
+
+    def _make_sheet_header(self, name, text, topleft):
+        surface = self.sheet_headerfont.render(text, True, Colours.BLACK)
+        rect = surface.get_rect(topleft=topleft)
+        label_surf = pygame.Surface(rect.size, pygame.SRCALPHA)
+
+        setattr(self, f"{name}_header", surface)
+        setattr(self, f"{name}_header_rect", rect)
+        setattr(self, f"{name}_header_surf", label_surf)
+
+        return rect
+
+The ability-score labels and header drawing use loops instead of one nearly
+identical block per label. The draw method still handles rendering. Overall,
+the change is organization: setup is divided into smaller responsibilities,
+repeated header work is centralized, and repeated drawing is consolidated.
+
+
+Q: Why underscores in the method names?
+
+A: A leading underscore marks a method as an internal helper rather than part
+of the class's public interface. For example:
+
+    def _setup_fonts(self):
+    def _setup_panels(self):
+    def _make_sheet_header(self, name, text, topleft):
+
+These are ordinary methods. The underscore is a naming convention that tells
+other programmers, "Use this mainly inside the class." Public methods in the
+same file have names without a leading underscore, such as draw and take_input.
+Double underscores in __init__ are reserved special-method naming syntax:
+__init__ means Python calls this method automatically when an instance is
+created.
