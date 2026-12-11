@@ -56,6 +56,21 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 
 ## Changelog / Completed
 
+### Screen refactoring and naming conventions
+
+- Reviewed separation of concerns and moved Pygame setup into `_setup_*()` helpers where practical:
+  `_setup_image()`, `_setup_fonts()`, `_setup_menu_buttons()`, `_setup_title_msgs()`, and `_setup_character_sheet()`.
+- Kept `__init__` as short setup orchestration and left `draw()` responsible for rendering.
+- Used `pygame.Rect` objects as the source of UI position and size, including relative placement from nearby rectangles.
+- Kept surfaces and rectangles as separate objects: surfaces hold rendered pixels or transparency, while rectangles hold position and size.
+- Used `setattr()` and `getattr()` for repetitive character-sheet header attributes, while preserving explicit setup for the small main-menu layout.
+- Reviewed tuple unpacking, `for` loops, `zip()`, f-strings, `setattr()`, `getattr()`, and dynamic attribute names.
+- Clarified Python naming conventions: lowercase snake_case modules, PascalCase classes, snake_case methods and attributes, and uppercase snake_case constants.
+- Moved fixed title-animation durations into class constants and kept changing timestamps as instance attributes.
+- Separated the `start_title_fade()` method from the `title_fade_start_time` attribute so they cannot overwrite one another.
+- Updated title fade timing references to use `title_fade_start_time`, `TITLE_FADE_LENGTH`, `continue_fade_start_time`, and `MSG_FADE_CYCLE`.
+- Confirmed that setup helpers must be called from `__init__` and that methods which assign instance attributes do not need to return values.
+
 ### Character-creation fade on re-entry
 
 - Reset the character-creation panel fade whenever that screen is entered, then start its visible fade after the overall transition reveals the background.
