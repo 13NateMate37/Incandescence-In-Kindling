@@ -4,12 +4,17 @@ from settings import HEIGHT, WIDTH, Colours
 
 class MainMenuScreen:
     def __init__(self):
+
+        self._setup_image()
+        self._setup_fonts()
+        self._setup_menu_buttons()
+        
+
+    def _setup_image(self):
         # The main menu image
         self.image = pygame.image.load("Images/main_menu.png").convert_alpha()
-        self.image = pygame.transform.scale(
-            self.image, (WIDTH, HEIGHT)
-        )
-        
+        self.image = pygame.transform.scale(self.image, (WIDTH, HEIGHT))
+
 
     def _setup_fonts(self):
         self.menu_text_font = pygame.font.SysFont("Harrington", 36)
@@ -19,18 +24,17 @@ class MainMenuScreen:
         # Surface then Rectangle
         # Making the surfaces
         self.new_character_surface = self.menu_text_font.render(
-        "New Character", True, Colours.WHITE
-        )
+        "New Character", True, Colours.WHITE)
+
         self.continue_surface = self.menu_text_font.render(
-            "Continue", True, Colours.WHITE
-        )
+            "Continue", True, Colours.WHITE)
+        
         # Making the rectangles
         self.new_character_rect = self.new_character_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 - 50)
-        )  
+            center=(WIDTH // 2, HEIGHT // 2 - 50))
+          
         self.continue_rect = self.continue_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 + 10)
-        )  
+            center=(WIDTH // 2, HEIGHT // 2 + 10))  
 
 
         # the dynamic method, typed for practice
