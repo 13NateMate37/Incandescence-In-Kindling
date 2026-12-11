@@ -1,52 +1,54 @@
 import pygame
-from settings import HEIGHT, WIDTH
+from settings import HEIGHT, WIDTH, Colours
 
 
 class TitleScreen:
+    TITLE_FADE_LENGTH = 2000
+    MSG_FADE_CYCLE = 1800
+
     def __init__(self):
+        self.title_fade_start_time = None
+        self.continue_fade_start_time = None
+        self._setup_image()
+        self._setup_fonts()
+        self._setup_title_msgs()
+
+
+    def _setup_image(self):
         # The title screen image
         self.image = pygame.image.load("Images/title_menu.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (WIDTH, HEIGHT))
 
+
+    def _setup_fonts(self):
         # Title screen message font
         self.title_font = pygame.font.SysFont("papyrus", 48)
-        # Generating and storing a render
-        self.title = self.title_font.render(
-            "Incandescence in Kindling", True, "White"
-        )
-        # Generating a rect for the render
-        self.title_rect = self.title.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2 - 280)
-        )
-        # Trigger value
-        self.title_fade_starter = None
-        # Time it takes to fade
-        self.title_fade_length = 2000
-
-
-
         # Click to continue message
         self.continue_message_font = pygame.font.SysFont("Harrington", 40)
-        # Render sruface for click to continue
-        self.continue_message_surface = self.continue_message_font.render(
-            "Click to continue", True, "white"
-        ) 
-        # Rect for the surface
-        self.continue_message_rect = self.continue_message_surface.get_rect(
-            center=(WIDTH // 2, HEIGHT // 2)
-        )
 
-        # Trigger value
-        self.continue_fade_starter = None        
-        # Time it takes to fade
-        self.continue_cycle_length = 1800
 
+    def _setup_title_msgs(self):
+        # Title text
+        self.title = self.title_font.render(
+            "Incandescence in Kindling", True, Colours.WHITE)
         
+        # Contiue msg
+        self.continue_message_surface = self.continue_message_font.render(
+            "Click to continue", True, Colours.WHITE) 
+
+        # Title rect
+        self.title_rect = self.title.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2 - 280)) 
+
+        # Msg rect
+        self.continue_message_rect = self.continue_message_surface.get_rect(
+            center=(WIDTH // 2, HEIGHT // 2))
+
 
     # Set the title fader a numeric value
     def start_title_fade(self):
-        if self.title_fade_starter is None:
-            self.title_fade_starter = pygame.time.get_ticks()
+        if self.title_fade_start_time is None:
+            self.title_fade_start_time = pygame.time.get_ticks()
 
 
     # Process the fade
@@ -88,27 +90,27 @@ class TitleScreen:
 
         # Calculate the title text's current opacity (0 = transparent, 255 = opaque)        
         title_alpha = self.get_fade_alpha(
-            self.title_fade_starter,
-            self.title_fade_length
+            self.title_fade_start_time,
+            self.TITLE_FADE_LENGTH
         )
 
         if ( # if title fade starter has a value and continue fade starter is None
              # and the get_tickc value minus the title fade starter value is 
              # greater than or equal to the title fade length,,
-            self.title_fade_starter is not None
-            and self.continue_fade_starter is None
-            and pygame.time.get_ticks() - self.title_fade_starter >= self.title_fade_length
+            self.title_fade_start_time is not None
+            and self.continue_fade_start_time is None
+            and pygame.time.get_ticks() - self.title_fade_start_time >= self.TITLE_FADE_LENGTH
             ):
             #,, the continue fade starter value is the sum of the title fade values 
-            self.continue_fade_starter = ( 
-                self.title_fade_starter + self.title_fade_length
+            self.continue_fade_start_time = ( 
+                self.title_fade_start_time + self.TITLE_FADE_LENGTH
             )
 
 
         # Running the variable through the pulse animation 
         continue_alpha = self.get_pulse_alpha(
-            self.continue_fade_starter,
-            self.continue_cycle_length,
+            self.continue_fade_start_time,
+            self.MSG_FADE_CYCLE,
         )
         
         
