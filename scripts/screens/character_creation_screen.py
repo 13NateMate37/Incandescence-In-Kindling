@@ -31,7 +31,12 @@ class Character_Creation_Screen:
         self._setup_panels()
         self._setup_name_entry()
         self._setup_stat_generation_button()
-        self._setup_PkRace_button()
+        self._setup_PickYourRace_button()
+        self._setup_ChooseAClass_button()
+        self._setup_SpendSkillRanks_button()
+        self._setup_StartingFeats_button()
+        self._setup_PersonalityNTraits_button()
+        self._setup_SelectSpells_button()
         self._setup_return_button()
         self._setup_character_sheet()
 
@@ -44,15 +49,16 @@ class Character_Creation_Screen:
 
 
 
-
-
-        
+ 
     def _setup_fonts(self):
         # Fonts are shared resources: multiple labels reuse these objects.
         self.header_font = pygame.font.SysFont("High Tower Text", 24)
         self.ui_font = pygame.font.SysFont("Harrington", 20)
         self.sheet_headerfont = pygame.font.SysFont("Harrington", 14)
         self.sheet_infofont = pygame.font.SysFont("High Tower Text", 18)
+
+
+
 
     def _setup_panels(self):
         # A Rect stores both dimensions and position for a panel.
@@ -98,6 +104,9 @@ class Character_Creation_Screen:
             border_radius=12,
         )
 
+
+
+
     def _setup_name_entry(self):
         # Static prompt setup; the player's changing text is rendered in draw().
         # Creating a render object with inserted values
@@ -128,6 +137,7 @@ class Character_Creation_Screen:
 
 
 
+
     def _setup_stat_generation_button(self):
         # First create the render
         # Attribute_name is equal to render()
@@ -149,7 +159,8 @@ class Character_Creation_Screen:
 
 
 
-    def _setup_PkRace_button(self):
+
+    def _setup_PickYourRace_button(self):
         # First create the render
         # Attribute_name is equal to render()
         self.ui_txt_PkRace = self.header_font.render(
@@ -167,7 +178,85 @@ class Character_Creation_Screen:
             # Feeding a center value of the corrosponding btn rect
             center =  self.ui_btn_PkRace_rect.center)
             # Remember to call in init after 
+
+
+
+
+    def _setup_ChooseAClass_button(self):
+        # First create the render
+        # Attribute_name is equal to render()
+        self.ui_txt_ChsClss = self.header_font.render(
+            "Choose A Class", True, Colours.BLACK)
+        # Now make the button area, which is an Attribute_rect 
+        # made with pygame.Rect, giving x, y, w, h 
+        self.ui_btn_ChsClss_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x, # Root as far left as 
+            self.ui_btn_PkRace_rect.bottom + 8, # Root as far down as  
+            self.ui_btn_EntCharName_rect.width, # As wide as 
+            self.ui_btn_EntCharName_rect.height) # As long as 
+        # Giving the render object a rectangle
+        # appending corrosponding render attribute with .get_rect()
+        self.ui_txt_ChsClss_rect = self.ui_txt_ChsClss.get_rect(
+            # Feeding a center value of the corrosponding btn rect
+            center =  self.ui_btn_ChsClss_rect.center)
+            # Remember to call in init after
+            # You keep forgetting to call it in init mate
         
+
+
+
+    def _setup_SpendSkillRanks_button(self):
+        self.ui_txt_SpendSkillRanks = self.header_font.render(
+            "Spend Skill Ranks", True, Colours.BLACK)
+        self.ui_btn_SpendSkillRanks_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x,
+            self.ui_btn_ChsClss_rect.bottom + 8,
+            self.ui_btn_EntCharName_rect.width,
+            self.ui_btn_EntCharName_rect.height)
+        self.ui_txt_SpendSkillRanks_rect = self.ui_txt_SpendSkillRanks.get_rect(
+            center=self.ui_btn_SpendSkillRanks_rect.center)
+
+
+
+
+    def _setup_StartingFeats_button(self):
+        self.ui_txt_StartingFeats = self.header_font.render(
+            "Starting Feats", True, Colours.BLACK)
+        self.ui_btn_StartingFeats_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x,
+            self.ui_btn_SpendSkillRanks_rect.bottom + 8,
+            self.ui_btn_EntCharName_rect.width,
+            self.ui_btn_EntCharName_rect.height)
+        self.ui_txt_StartingFeats_rect = self.ui_txt_StartingFeats.get_rect(
+            center=self.ui_btn_StartingFeats_rect.center)
+
+
+
+
+    def _setup_PersonalityNTraits_button(self):
+        self.ui_txt_PersonalityNTraits = self.header_font.render(
+            "Personality & Traits", True, Colours.BLACK)
+        self.ui_btn_PersonalityNTraits_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x,
+            self.ui_btn_StartingFeats_rect.bottom + 8,
+            self.ui_btn_EntCharName_rect.width,
+            self.ui_btn_EntCharName_rect.height)
+        self.ui_txt_PersonalityNTraits_rect = self.ui_txt_PersonalityNTraits.get_rect(
+            center=self.ui_btn_PersonalityNTraits_rect.center)
+
+
+
+
+    def _setup_SelectSpells_button(self):
+        self.ui_txt_SelectSpells = self.header_font.render(
+            "Select Spells", True, Colours.BLACK)
+        self.ui_btn_SelectSpells_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x,
+            self.ui_btn_PersonalityNTraits_rect.bottom + 8,
+            self.ui_btn_EntCharName_rect.width,
+            self.ui_btn_EntCharName_rect.height)
+        self.ui_txt_SelectSpells_rect = self.ui_txt_SelectSpells.get_rect(
+            center=self.ui_btn_SelectSpells_rect.center)
 
 
 
@@ -485,25 +574,81 @@ class Character_Creation_Screen:
         # Giving it's last timestamp a new value 
         self.last_ms_stamp_name_entry = new_timestamp
 
+
+
         # Making a moving window for name input
         moving_name_inputF = self.name_inputF_rect.copy()
         moving_name_inputF.y = animated_y
+
 
         # Moving button for Stat Generation
         moving_ui_btn_StatGen_rect = self.ui_btn_StatGen_rect.copy()
         moving_ui_btn_StatGen_rect.y = moving_name_inputF.bottom + 8
 
+
         # Moving text for Stat Genereation
         moving_ui_txt_StatGen_rect = self.ui_txt_StatGen_rect.copy()
         moving_ui_txt_StatGen_rect.center = moving_ui_btn_StatGen_rect.center
+
         
         # Moving button for Picking Character Race
         moving_ui_btn_PkRace_rect = self.ui_btn_PkRace_rect.copy()
         moving_ui_btn_PkRace_rect.y = moving_ui_btn_StatGen_rect.bottom + 8
 
+
         # Moving text for Picking Character Race
         moving_ui_txt_PkRace_rect = self.ui_txt_PkRace_rect.copy()
         moving_ui_txt_PkRace_rect.center = moving_ui_btn_PkRace_rect.center
+
+        
+        # Moving button for Choose a Class
+        moving_ui_btn_ChsClss_rect = self.ui_btn_ChsClss_rect.copy()
+        moving_ui_btn_ChsClss_rect.y = moving_ui_btn_PkRace_rect.bottom + 8
+
+
+        # Moving text for Choose a Class
+        moving_ui_txt_ChsClss_rect = self.ui_txt_ChsClss_rect.copy()
+        moving_ui_txt_ChsClss_rect.center = moving_ui_btn_ChsClss_rect.center
+
+
+        # Moving button for Spend Skill Ranks
+        moving_ui_btn_SpendSkillRanks_rect = self.ui_btn_SpendSkillRanks_rect.copy()
+        moving_ui_btn_SpendSkillRanks_rect.y = moving_ui_btn_ChsClss_rect.bottom + 8
+
+
+        # Moving text for Spend Skill Ranks
+        moving_ui_txt_SpendSkillRanks_rect = self.ui_txt_SpendSkillRanks_rect.copy()
+        moving_ui_txt_SpendSkillRanks_rect.center = moving_ui_btn_SpendSkillRanks_rect.center
+
+
+        # Moving button for Starting Feats
+        moving_ui_btn_StartingFeats_rect = self.ui_btn_StartingFeats_rect.copy()
+        moving_ui_btn_StartingFeats_rect.y = moving_ui_btn_SpendSkillRanks_rect.bottom + 8
+
+
+        # Moving text for Starting Feats
+        moving_ui_txt_StartingFeats_rect = self.ui_txt_StartingFeats_rect.copy()
+        moving_ui_txt_StartingFeats_rect.center = moving_ui_btn_StartingFeats_rect.center
+
+
+        # Moving button for Personality and Traits
+        moving_ui_btn_PersonalityNTraits_rect = self.ui_btn_PersonalityNTraits_rect.copy()
+        moving_ui_btn_PersonalityNTraits_rect.y = moving_ui_btn_StartingFeats_rect.bottom + 8
+
+
+        # Moving text for Personality and Traits
+        moving_ui_txt_PersonalityNTraits_rect = self.ui_txt_PersonalityNTraits_rect.copy()
+        moving_ui_txt_PersonalityNTraits_rect.center = moving_ui_btn_PersonalityNTraits_rect.center
+
+
+        # Moving button for Select Spells
+        moving_ui_btn_SelectSpells_rect = self.ui_btn_SelectSpells_rect.copy()
+        moving_ui_btn_SelectSpells_rect.y = moving_ui_btn_PersonalityNTraits_rect.bottom + 8
+
+
+        # Moving text for Select Spells
+        moving_ui_txt_SelectSpells_rect = self.ui_txt_SelectSpells_rect.copy()
+        moving_ui_txt_SelectSpells_rect.center = moving_ui_btn_SelectSpells_rect.center
 
 
         
@@ -579,6 +724,7 @@ class Character_Creation_Screen:
 
 
 
+
         # Drawing the Stat Generation button
         pygame.draw.rect(
             self.trans_panel_surf, # Surface you're drawing too
@@ -601,6 +747,7 @@ class Character_Creation_Screen:
 
 
 
+
         # Drawing the Pick Race button
         pygame.draw.rect(
             self.trans_panel_surf, # Surface you're drawing too
@@ -620,6 +767,105 @@ class Character_Creation_Screen:
         self.trans_panel_surf.blit(
             self.ui_txt_PkRace, # Surface youre bliting
             moving_ui_txt_PkRace_rect) # target position
+
+
+
+
+        # Drawing the Choose a Class button
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.PARCHMENT, # Its colour
+            moving_ui_btn_ChsClss_rect, # position on screen
+            border_radius=8)
+        
+        # The buttons border
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.BROWN, # Its colour
+            moving_ui_btn_ChsClss_rect, # position on screen
+            width=2, # Making it just an outline
+            border_radius=8)
+
+        # Applying the ui txt
+        self.trans_panel_surf.blit(
+            self.ui_txt_ChsClss, # Surface youre bliting
+            moving_ui_txt_ChsClss_rect) # target position
+
+
+
+
+        # Drawing the Spend Skill Ranks button
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.PARCHMENT,
+            moving_ui_btn_SpendSkillRanks_rect,
+            border_radius=8)
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.BROWN,
+            moving_ui_btn_SpendSkillRanks_rect,
+            width=2,
+            border_radius=8)
+        self.trans_panel_surf.blit(
+            self.ui_txt_SpendSkillRanks,
+            moving_ui_txt_SpendSkillRanks_rect)
+
+
+
+
+        # Drawing the Starting Feats button
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.PARCHMENT,
+            moving_ui_btn_StartingFeats_rect,
+            border_radius=8)
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.BROWN,
+            moving_ui_btn_StartingFeats_rect,
+            width=2,
+            border_radius=8)
+        self.trans_panel_surf.blit(
+            self.ui_txt_StartingFeats,
+            moving_ui_txt_StartingFeats_rect)
+
+
+
+
+        # Drawing the Personality and Traits button
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.PARCHMENT,
+            moving_ui_btn_PersonalityNTraits_rect,
+            border_radius=8)
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.BROWN,
+            moving_ui_btn_PersonalityNTraits_rect,
+            width=2,
+            border_radius=8)
+        self.trans_panel_surf.blit(
+            self.ui_txt_PersonalityNTraits,
+            moving_ui_txt_PersonalityNTraits_rect)
+
+
+
+
+        # Drawing the Select Spells button
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.PARCHMENT,
+            moving_ui_btn_SelectSpells_rect,
+            border_radius=8)
+        pygame.draw.rect(
+            self.trans_panel_surf,
+            Colours.BROWN,
+            moving_ui_btn_SelectSpells_rect,
+            width=2,
+            border_radius=8)
+        self.trans_panel_surf.blit(
+            self.ui_txt_SelectSpells,
+            moving_ui_txt_SelectSpells_rect)
 
 
 
