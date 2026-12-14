@@ -10,10 +10,10 @@ class Character_Creation_Screen:
         self.image = pygame.image.load("Images/char_creation_menu.png").convert_alpha()
         self.image = pygame.transform.scale(self.image, (WIDTH, HEIGHT))
 
-        # panel0 collects the interface and receives the fade alpha.
+        # trans_panel collects the interface and receives the fade alpha.
         # SRCALPHA allows it to store partial transparency for fading.
-        self.panel0_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
-        self.panel0_surf_state = "hidden"
+        self.trans_panel_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
+        self.trans_panel_surf_state = "hidden"
         self.fade_length = 300
         self.fade_start_time = None
 
@@ -30,6 +30,7 @@ class Character_Creation_Screen:
         self._setup_fonts()
         self._setup_panels()
         self._setup_name_entry()
+        self._setup_stat_generation_button()
         self._setup_return_button()
         self._setup_character_sheet()
 
@@ -55,44 +56,44 @@ class Character_Creation_Screen:
     def _setup_panels(self):
         # A Rect stores both dimensions and position for a panel.
         # Rect.right and Rect.bottom are also useful for placing nearby UI.
-        self.panel1_width = 300
-        self.panel1_height = 640
-        self.panel1_rect = pygame.Rect(
+        self.left_panel_width = 300
+        self.left_panel_height = 640
+        self.left_panel_rect = pygame.Rect(
             5,
             (HEIGHT - 680) // 2,
-            self.panel1_width,
-            self.panel1_height,
+            self.left_panel_width,
+            self.left_panel_height,
         )
-        self.panel1_surf = pygame.Surface(self.panel1_rect.size, pygame.SRCALPHA)
-        self.panel1_surf.fill(Colours.TRANSLUCENT_BLACK)
+        self.left_panel_surf = pygame.Surface(self.left_panel_rect.size, pygame.SRCALPHA)
+        self.left_panel_surf.fill(Colours.TRANSLUCENT_BLACK)
 
-        self.panel2_width = 500
-        self.panel2_height = 680
-        self.panel2_rect = pygame.Rect(
-            self.panel1_rect.right + 10,
-            (HEIGHT - self.panel2_height) // 2,
-            self.panel2_width,
-            self.panel2_height,
+        self.center_panel_width = 500
+        self.center_panel_height = 680
+        self.center_panel_rect = pygame.Rect(
+            self.left_panel_rect.right + 10,
+            (HEIGHT - self.center_panel_height) // 2,
+            self.center_panel_width,
+            self.center_panel_height,
         )
-        self.panel2_surf = pygame.Surface(self.panel2_rect.size, pygame.SRCALPHA)
-        self.panel2_surf.fill(Colours.TRANSLUCENT_BLACK)
+        self.center_panel_surf = pygame.Surface(self.center_panel_rect.size, pygame.SRCALPHA)
+        self.center_panel_surf.fill(Colours.TRANSLUCENT_BLACK)
 
-        self.panel3_width = 445
-        self.panel3_height = 680
-        self.panel3_rect = pygame.Rect(
-            self.panel2_rect.right + 10,
-            (HEIGHT - self.panel3_height) // 2,
-            self.panel3_width,
-            self.panel3_height,
+        self.sheet_panel_width = 445
+        self.sheet_panel_height = 680
+        self.sheet_panel_rect = pygame.Rect(
+            self.center_panel_rect.right + 10,
+            (HEIGHT - self.sheet_panel_height) // 2,
+            self.sheet_panel_width,
+            self.sheet_panel_height,
         )
-        self.panel3_surf = pygame.Surface(
-            self.panel3_rect.size,
+        self.sheet_panel_surf = pygame.Surface(
+            self.sheet_panel_rect.size,
             pygame.SRCALPHA,
         )
         pygame.draw.rect(
-            self.panel3_surf,
+            self.sheet_panel_surf,
             Colours.PARCHMENT,
-            self.panel3_surf.get_rect(),
+            self.sheet_panel_surf.get_rect(),
             border_radius=12,
         )
 
@@ -104,11 +105,12 @@ class Character_Creation_Screen:
             True,
             Colours.BLACK,
         )
+
         # Making the buttons areas
         self.ui_btn_EntCharName_rect = pygame.Rect(
-            self.panel1_rect.x + 7,
-            self.panel1_rect.y + 8,
-            self.panel1_rect.width - 14,
+            self.left_panel_rect.x + 7,
+            self.left_panel_rect.y + 8,
+            self.left_panel_rect.width - 14,
             35,
         )
         # Marking the text position
@@ -123,13 +125,38 @@ class Character_Creation_Screen:
             self.ui_btn_EntCharName_rect.width,
             self.ui_btn_EntCharName_rect.height)
 
+
+
+    def _setup_stat_generation_button(self):
+        # First create the render
+        # Attribute_name is equal to render()
+        self.ui_txt_StatGen = self.header_font.render(
+            "Stat Generation", True, Colours.BLACK)
+        # Now make the button area, which is an Attribute_rect 
+        # made with pygame.Rect, giving x, y, w, h 
+        self.ui_btn_StatGen_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x, # Root as far left as 
+            self.ui_btn_EntCharName_rect.bottom + 8, # Root as far down as  
+            self.ui_btn_EntCharName_rect.width, # As wide as 
+            self.ui_btn_EntCharName_rect.height) # As long as 
+        # Giving the render object a rectangle
+        # appending corrosponding render attribute with .get_rect()
+        self.ui_txt_StatGen_rect = self.ui_txt_StatGen.get_rect(
+            # Feeding a center value of the corrosponding btn rect
+            center =  self.ui_btn_StatGen_rect.center)
+            # Remember to call in init after 
+        
+
+
+
+
     def _setup_return_button(self):
         # The button's Rect controls screen position; the text Rect controls
         # its position relative to the button surface.
         self.return_button_rect = pygame.Rect(
-            self.panel1_rect.x,
-            self.panel1_rect.bottom + 5,
-            self.panel1_rect.width,
+            self.left_panel_rect.x,
+            self.left_panel_rect.bottom + 5,
+            self.left_panel_rect.width,
             35,
         )
         self.return_button_surf = pygame.Surface(
@@ -179,7 +206,7 @@ class Character_Creation_Screen:
         self.name_header_rect = self._make_sheet_header(
             "name",
             "Character Name:",
-            (self.panel3_rect.x + 10, self.panel3_rect.y + 10),
+            (self.sheet_panel_rect.x + 10, self.sheet_panel_rect.y + 10),
         )
 
         self.lvl_header_rect = self._make_sheet_header(
@@ -254,7 +281,7 @@ class Character_Creation_Screen:
             self._make_sheet_header(
                 name,
                 text,
-                (self.panel3_rect.x + 40 + index * 65, y),
+                (self.sheet_panel_rect.x + 40 + index * 65, y),
             )
 
         # zip pairs names with labels by list position. "hp" receives "HP:",
@@ -300,7 +327,7 @@ class Character_Creation_Screen:
         cmb_header_rect = self._make_sheet_header(
             "cmb",
             "CMB:", 
-            (self.panel3_rect.x + 10, self.panel3_rect.bottom -120))
+            (self.sheet_panel_rect.x + 10, self.sheet_panel_rect.bottom -120))
         
         self._make_sheet_header(
             "cmd",
@@ -309,16 +336,16 @@ class Character_Creation_Screen:
 
 
         
-    def start_panel0_fade(self):
+    def start_trans_panel_fade(self):
         # Change the fade state and record the first elapsed-time reference.
-        self.panel0_surf_state = "fading"
+        self.trans_panel_surf_state = "fading"
         self.fade_start_time = pygame.time.get_ticks()
 
 
 
-    def reset_panel0_fade(self):
+    def reset_trans_panel_fade(self):
         # Restoring hidden state makes get_fade_alpha() return transparent.
-        self.panel0_surf_state = "hidden"
+        self.trans_panel_surf_state = "hidden"
         self.fade_start_time = None
 
 
@@ -398,41 +425,61 @@ class Character_Creation_Screen:
 
 
     def draw(self, screen):
+        """
+        The following displays the background image, and surface used to control 
+        ui transparency as a clear surface 
+        """
         # Clear only the interface surface before rebuilding this frame.
-        self.panel0_surf.fill((0, 0, 0, 0))
+        self.trans_panel_surf.fill((0, 0, 0, 0))
         screen.blit(self.image, (0, 0))
 
+
+        """
+        The following displays the left ui panel onto the trans panel 
+        """
         # Bliting the first panel and enter name prompt
-        self.panel0_surf.blit(self.panel1_surf, self.panel1_rect)
+        self.trans_panel_surf.blit(self.left_panel_surf, self.left_panel_rect)
 
 
+
+        """
+        The following is for the Enter Character Name Button and it's components 
+        """
         # Storing a condition for the colour in a variable
         inputF_colour = (Colours.WHITE if self.name_field_active else Colours.PARCHMENT)
 
-
-
         # Setting up the animation effect
-        # Very likely getting refactored 
+        # Very likely getting refactored
+        # 3 Varaibles are assigned the output values of rect_animation 
         new_progress, new_timestamp, animated_y = self.rect_animation(
-            self.name_entry_open,
-            self.name_entry_progress,
-            self.last_ms_stamp_name_entry,
-            self.ui_btn_EntCharName_rect.y,
-            self.name_inputF_rect.y)
-        
+            self.name_entry_open, # is_open
+            self.name_entry_progress, # millisecond value 
+            self.last_ms_stamp_name_entry, # last timestamp for it
+            self.ui_btn_EntCharName_rect.y, # Where it starts
+            self.name_inputF_rect.y) # Where its going
+
+        # Giving name_entry_progress a new value
         self.name_entry_progress = new_progress
+        # Giving it's last timestamp a new value 
         self.last_ms_stamp_name_entry = new_timestamp
 
+        # Making a moving window for name input
         moving_name_inputF = self.name_inputF_rect.copy()
         moving_name_inputF.y = animated_y
-        
+
+        # Moving button for Stat Generation
+        moving_ui_btn_StatGen_rect = self.ui_btn_StatGen_rect.copy()
+        moving_ui_btn_StatGen_rect.y = moving_name_inputF.bottom + 8
+
+        # Moving text for Stat Genereation
+        moving_ui_txt_StatGen_rect = self.ui_txt_StatGen_rect.copy()
+        moving_ui_txt_StatGen_rect.center = moving_ui_btn_StatGen_rect.center
         
         # Creating a text surface of the user input to be displayed
         typed_name = self.header_font.render(
             self.character_name,
             True,
             Colours.BLACK)
-
         
         # if name_entry_progress is greater than 0 or
         # character name stripped of blankspace is True
@@ -440,14 +487,14 @@ class Character_Creation_Screen:
         if self.name_entry_progress > 0 or self.character_name.strip():
             # Draw a rect
             pygame.draw.rect(
-            self.panel0_surf, # Target surface for drawing 
+            self.trans_panel_surf, # Target surface for drawing 
             inputF_colour, # Colour 
             moving_name_inputF, # Target rectangle, for positioning
             border_radius=8) # Rounded corners
 
             # Giving the rect an outline
             pygame.draw.rect(
-                self.panel0_surf,
+                self.trans_panel_surf,
                 Colours.BROWN,
                 moving_name_inputF,
                 width=2,
@@ -456,7 +503,7 @@ class Character_Creation_Screen:
 
         # If the character name with space stripped out isn't bank
         if not self.character_name.strip():
-            # UI prompt is fullu opaque
+            # UI prompt is fully opaque
             EntCharName_alpha = 255
         # charcter name being empty 
         else:                     
@@ -467,7 +514,7 @@ class Character_Creation_Screen:
 
             # Drawing the button rect around "Enter Character Name"
             pygame.draw.rect(
-                self.panel0_surf,
+                self.trans_panel_surf,
                 Colours.PARCHMENT,
                 self.ui_btn_EntCharName_rect,
                 border_radius= 8
@@ -475,35 +522,58 @@ class Character_Creation_Screen:
 
             # Givingthe button an outline
             pygame.draw.rect(
-                self.panel0_surf,
+                self.trans_panel_surf,
                 Colours.BROWN,
                 self.ui_btn_EntCharName_rect,
                 width=2,
                 border_radius=8)
 
             
-            # Bliting "Enter Character Name" to the drawn surfaces
-            self.panel0_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
+            # Bliting "Enter Character Name" to the trans panel
+            self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
 
-
-        # Subtract the text height from the field height, then halve the
-        # remainder. That calculated top coordinate vertically centers the text.
+        # making a variable that stores a calculation result
+        # the moving input field's y value plus,
         name_inputF_txt_y = moving_name_inputF.y + (
+            # , the moving input fields length minus the render objects length,
             moving_name_inputF.height - typed_name.get_height()
-        ) // 2 + 3
-        self.panel0_surf.blit(
+        ) // 2 + 3 # , floor divided by 2, plus 3 
+
+        # drawing the user entered name,
+        self.trans_panel_surf.blit(
             typed_name,
+            # where this x,y pair calculate
             (moving_name_inputF.x + 20, name_inputF_txt_y))
 
 
 
+        # Drawing the Stat Generation button
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.PARCHMENT, # Its colour
+            moving_ui_btn_StatGen_rect, # position on screen
+            border_radius=8)
         
-        # Creating an additional render of the same under different font'
-        name_on_sheet = self.sheet_infofont.render(
-            self.character_name,
-            True,
-            Colours.BLACK,
-        )
+        # The buttons border
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.BROWN, # Its colour
+            moving_ui_btn_StatGen_rect, # position on screen
+            width=2, # Making it just an outline
+            border_radius=8)
+
+        # Applying the ui txt
+        self.trans_panel_surf.blit(
+            self.ui_txt_StatGen, # Surface youre bliting
+            moving_ui_txt_StatGen_rect) # target position
+
+
+
+        
+
+
+        
+   
 
 
 
@@ -512,7 +582,12 @@ class Character_Creation_Screen:
 
 
 
-
+     # Creating an additional render of the same under different font'
+        name_on_sheet = self.sheet_infofont.render(
+            self.character_name,
+            True,
+            Colours.BLACK,
+        )
 
 
 
@@ -525,7 +600,7 @@ class Character_Creation_Screen:
         self.return_button_surf.blit(self.return_text, self.return_text_rect)
 
         # Bliting the return buttons visual surface at the rectangle position
-        self.panel0_surf.blit(self.return_button_surf, self.return_button_rect)
+        self.trans_panel_surf.blit(self.return_button_surf, self.return_button_rect)
 
 
 
@@ -533,7 +608,7 @@ class Character_Creation_Screen:
 
 
 
-        self.panel0_surf.blit(self.panel2_surf, self.panel2_rect)
+        self.trans_panel_surf.blit(self.center_panel_surf, self.center_panel_rect)
 
 
 
@@ -541,7 +616,7 @@ class Character_Creation_Screen:
 
 
 
-        self.panel0_surf.blit(self.panel3_surf, self.panel3_rect)
+        self.trans_panel_surf.blit(self.sheet_panel_surf, self.sheet_panel_rect)
 
 
         # For each of these values
@@ -567,7 +642,7 @@ class Character_Creation_Screen:
             # attribute name, allowing one loop to serve all similar headers.
             header = getattr(self, f"{header_name}_header")
             rect = getattr(self, f"{header_name}_header_rect")
-            self.panel0_surf.blit(header, rect)
+            self.trans_panel_surf.blit(header, rect)
 
         # Values sit 20 pixels below their labels; size also shifts right by
         # 10 pixels, while every tuple can contain a different offset.
@@ -580,7 +655,7 @@ class Character_Creation_Screen:
             (self.alignment_header_rect, 0),
         )
         for header_rect, x_offset in header_rect_offsets:
-            self.panel0_surf.blit(
+            self.trans_panel_surf.blit(
                 name_on_sheet,
                 (header_rect.x + x_offset, header_rect.y + 20),
             )
@@ -608,7 +683,7 @@ class Character_Creation_Screen:
                 28
             )
             # Width 1 gets you just the outline
-            pygame.draw.rect(self.panel0_surf, Colours.BLACK, box_rect, width=1)
+            pygame.draw.rect(self.trans_panel_surf, Colours.BLACK, box_rect, width=1)
 
             # This variable is being set by using ability name as a key to an instance
             # of the characters ability score value
@@ -620,22 +695,22 @@ class Character_Creation_Screen:
                 score_text, True, Colours.BLACK
             )
             # Blitting the render
-            self.panel0_surf.blit(
+            self.trans_panel_surf.blit(
                 score_surface,
                 score_surface.get_rect(
                     center=box_rect.center))
 
 
 
-        self.panel0_surf.blit(
+        self.trans_panel_surf.blit(
             self.lvl,
             (self.lvl_header_rect.x + 36, self.lvl_header_rect.y),
 
         )
-        # self.panel0_surf.blit(
+        # self.trans_panel_surf.blit(
         #     self.xpfieldtest,
         #     (self.xpfieldtest_rect.x, self.xpfieldtest_rect.y),
         # )
 
-        self.panel0_surf.set_alpha(self.get_fade_alpha())
-        screen.blit(self.panel0_surf, (0, 0))
+        self.trans_panel_surf.set_alpha(self.get_fade_alpha())
+        screen.blit(self.trans_panel_surf, (0, 0))
