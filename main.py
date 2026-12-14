@@ -121,7 +121,7 @@ class Game:
                     # Change screen state to the value of new screen 
                     self.current_screen = self.new_screen
                     if self.new_screen == "character creation":
-                        self.CHARACTER_CREATION.reset_panel0_fade()
+                        self.CHARACTER_CREATION.reset_trans_panel_fade()
                     
                     # Change fade state to in
                     self.fade_state = "in"
@@ -138,7 +138,7 @@ class Game:
 
                 if current_opacity <= 0:
                     if self.new_screen == "character creation":
-                        self.CHARACTER_CREATION.start_panel0_fade()
+                        self.CHARACTER_CREATION.start_trans_panel_fade()
                    
                     # Breaks the loop 
                     self.screen_change = False
