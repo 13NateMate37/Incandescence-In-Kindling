@@ -4,7 +4,7 @@ from scripts.character_sheet import Character
 from settings import Colours, HEIGHT, WIDTH
 
 
-class Proposed_CC_Screen:
+class Character_Creation_Screen:
     def __init__(self):
         # Load static images once instead of repeatedly inside draw().
         self.image = pygame.image.load("Images/char_creation_menu.png").convert_alpha()
@@ -22,6 +22,7 @@ class Proposed_CC_Screen:
         self.name_field_active = False
         self.race = ""
         self.class_name = ""
+        self.character_level = 1
 
         # __init__ describes the setup order; implementation is divided below.
         # This is "separation of concerns": construction is organized by
@@ -32,6 +33,18 @@ class Proposed_CC_Screen:
         self._setup_return_button()
         self._setup_character_sheet()
 
+        # 'Is the field for the player to enter their character name' open
+        self.name_entry_open = False
+        # Attribute to store a millisecond value for animating 
+        self.name_entry_progress = 0.0
+        # Snapshot the
+        self.last_ms_stamp_name_entry = pygame.time.get_ticks()
+
+
+
+
+
+        
     def _setup_fonts(self):
         # Fonts are shared resources: multiple labels reuse these objects.
         self.header_font = pygame.font.SysFont("High Tower Text", 24)
@@ -85,20 +98,30 @@ class Proposed_CC_Screen:
 
     def _setup_name_entry(self):
         # Static prompt setup; the player's changing text is rendered in draw().
-        self.enter_name_prompt = self.header_font.render(
+        # Creating a render object with inserted values
+        self.ui_txt_EntCharName = self.header_font.render(
             "Enter Character Name:",
             True,
-            Colours.PARCHMENT,
+            Colours.BLACK,
         )
-        self.enter_name_prompt_rect = self.enter_name_prompt.get_rect(
-            topleft=(self.panel1_rect.x + 15, self.panel1_rect.y + 8)
-        )
-        self.input_window_rect = pygame.Rect(
+        # Making the buttons areas
+        self.ui_btn_EntCharName_rect = pygame.Rect(
             self.panel1_rect.x + 7,
-            self.panel1_rect.y + 40,
+            self.panel1_rect.y + 8,
             self.panel1_rect.width - 14,
-            30,
+            35,
         )
+        # Marking the text position
+        self.ui_txt_EntCharName_rect = self.ui_txt_EntCharName.get_rect(
+            center=self.ui_btn_EntCharName_rect.center)
+
+        
+        # Marking a rect for the inut window
+        self.name_inputF_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x,
+            self.ui_btn_EntCharName_rect.bottom + 8,
+            self.ui_btn_EntCharName_rect.width,
+            self.ui_btn_EntCharName_rect.height)
 
     def _setup_return_button(self):
         # The button's Rect controls screen position; the text Rect controls
@@ -119,7 +142,7 @@ class Proposed_CC_Screen:
             self.return_button_surf.get_rect(),
             border_radius=8,
         )
-        self.return_text = self.ui_font (
+        self.return_text = self.ui_font.render(
             "Return to menu",
             True,
             Colours.WHITE,
@@ -175,18 +198,18 @@ class Proposed_CC_Screen:
             "XP:",
             (self.lvl_header_rect.x + 50, self.lvl_header_rect.y),
         )
-        self.xpfieldtest = self.sheet_infofont.render(
-            "3,600,000",
-            True,
-            Colours.BLACK,
-        )
-        self.xpfieldtest_rect = self.xpfieldtest.get_rect(
-            topleft=(self.xp_header_rect.x + 30, self.xp_header_rect.y)
-        )
-        self.xpfieldtest_surf = pygame.Surface(
-            self.xpfieldtest_rect.size,
-            pygame.SRCALPHA,
-        )
+        # self.xpfieldtest = self.sheet_infofont.render(
+        #     "",
+        #     True,
+        #     Colours.BLACK,
+        # )
+        # self.xpfieldtest_rect = self.xpfieldtest.get_rect(
+        #     topleft=(self.xp_header_rect.x + 30, self.xp_header_rect.y)
+        # )
+        # self.xpfieldtest_surf = pygame.Surface(
+        #     self.xpfieldtest_rect.size,
+        #     pygame.SRCALPHA,
+        # )
 
         self.race_header_rect = self._make_sheet_header(
             "race",
@@ -216,8 +239,8 @@ class Proposed_CC_Screen:
 
         # The tuple supplies short names and text. Each item still receives an
         # explicitly calculated position in the loop.
-        ability_y = self.class_header_rect.y + 200
-        ability_positions = (
+        ability_y = self.class_header_rect.y + 90
+        ability_score_pos = (
             ("str", "STR:", ability_y),
             ("dex", "DEX:", ability_y),
             ("con", "CON:", ability_y),
@@ -227,11 +250,11 @@ class Proposed_CC_Screen:
         )
         # Tuple unpacking separates one tuple into named variables. This line
         # turns ("str", "STR:", ability_y) into name, text, and y respectively.
-        for name, text, y in ability_positions:
+        for index, (name, text, y) in enumerate(ability_score_pos):
             self._make_sheet_header(
                 name,
                 text,
-                (self.panel3_rect.x + 10, y),
+                (self.panel3_rect.x + 40 + index * 65, y),
             )
 
         # zip pairs names with labels by list position. "hp" receives "HP:",
@@ -285,17 +308,20 @@ class Proposed_CC_Screen:
             (cmb_header_rect.right + 50, cmb_header_rect.y))
 
 
-
         
     def start_panel0_fade(self):
         # Change the fade state and record the first elapsed-time reference.
         self.panel0_surf_state = "fading"
         self.fade_start_time = pygame.time.get_ticks()
 
+
+
     def reset_panel0_fade(self):
         # Restoring hidden state makes get_fade_alpha() return transparent.
         self.panel0_surf_state = "hidden"
         self.fade_start_time = None
+
+
 
     def get_fade_alpha(self):
         # Convert elapsed milliseconds into a progress value from 0 to 1,
@@ -308,11 +334,54 @@ class Proposed_CC_Screen:
         progress = min(elapsed_time / self.fade_length, 1)
         return int(progress * 255)
 
+
+    def rect_animation(self, is_open, progress, prev_tstamp, start_y, end_y):
+        # Snapshot the time
+        current_tstamp = pygame.time.get_ticks()
+
+        # Calc'ing the time between
+        elapsed_ms = current_tstamp - prev_tstamp
+
+        # Translating the elapsed_ms value into an incrementer
+        step = elapsed_ms / 250 
+
+        if is_open:
+            # Capping the incrementer to 1 or 0 
+            progress = min(1.0, progress + step)
+        else:
+            progress = max(0.0, progress - step)
+
+        # How to calculate current position
+        # using y because i want things to slide down or up
+        # Where it is, is equal to the provided starting location,
+        # plus the end location y - start location y, multiplied
+        # by the progeress value, which is from 0 - 1                           
+        current_y = start_y + (end_y - start_y) * progress
+
+        return progress, current_tstamp, round(current_y)
+
+      
+
     def handle_mouseclick(self, position):
-        # Active state changes only the field appearance and whether typing is
-        # accepted; the return-button result is returned to the caller.
-        self.name_field_active = self.input_window_rect.collidepoint(position)
+        # If mouseclick was on the enter name rect,
+        if self.ui_btn_EntCharName_rect.collidepoint(position):
+            # value is swapped from T/F
+            self.name_entry_open = not self.name_entry_open
+            # value is set to False
+            self.name_field_active = False
+        # If mouseclick was on the rect and name entry open is true 
+        elif self.name_entry_open and self.name_inputF_rect.collidepoint(position):
+            # vlaue is set to True
+            self.name_field_active = True
+        else:
+            # Keep both values false
+            self.name_entry_open = False
+            self.name_field_active= False
+        
         return self.return_button_rect.collidepoint(position)
+    
+
+    
 
     def take_input(self, event):
         # Ignore all keyboard events unless the name field was clicked.
@@ -324,50 +393,158 @@ class Proposed_CC_Screen:
         elif event.unicode.isprintable() and len(self.character_name) < 20:
             self.character_name += event.unicode
 
+
+
+
+
     def draw(self, screen):
         # Clear only the interface surface before rebuilding this frame.
         self.panel0_surf.fill((0, 0, 0, 0))
         screen.blit(self.image, (0, 0))
 
+        # Bliting the first panel and enter name prompt
         self.panel0_surf.blit(self.panel1_surf, self.panel1_rect)
-        self.panel0_surf.blit(self.enter_name_prompt, self.enter_name_prompt_rect)
 
-        entry_field_colour = (
-            Colours.WHITE if self.name_field_active else Colours.PARCHMENT
-        )
-        pygame.draw.rect(
-            self.panel0_surf,
-            entry_field_colour,
-            self.input_window_rect,
-            border_radius=8,
-        )
 
-        render_name = self.header_font.render(
+        # Storing a condition for the colour in a variable
+        inputF_colour = (Colours.WHITE if self.name_field_active else Colours.PARCHMENT)
+
+
+
+        # Setting up the animation effect
+        # Very likely getting refactored 
+        new_progress, new_timestamp, animated_y = self.rect_animation(
+            self.name_entry_open,
+            self.name_entry_progress,
+            self.last_ms_stamp_name_entry,
+            self.ui_btn_EntCharName_rect.y,
+            self.name_inputF_rect.y)
+        
+        self.name_entry_progress = new_progress
+        self.last_ms_stamp_name_entry = new_timestamp
+
+        moving_name_inputF = self.name_inputF_rect.copy()
+        moving_name_inputF.y = animated_y
+        
+        
+        # Creating a text surface of the user input to be displayed
+        typed_name = self.header_font.render(
             self.character_name,
             True,
-            Colours.BLACK,
-        )
+            Colours.BLACK)
+
+        
+        # if name_entry_progress is greater than 0 or
+        # character name stripped of blankspace is True
+        # Meaning its becoming visible
+        if self.name_entry_progress > 0 or self.character_name.strip():
+            # Draw a rect
+            pygame.draw.rect(
+            self.panel0_surf, # Target surface for drawing 
+            inputF_colour, # Colour 
+            moving_name_inputF, # Target rectangle, for positioning
+            border_radius=8) # Rounded corners
+
+            # Giving the rect an outline
+            pygame.draw.rect(
+                self.panel0_surf,
+                Colours.BROWN,
+                moving_name_inputF,
+                width=2,
+                border_radius=8)
+
+
+        # If the character name with space stripped out isn't bank
+        if not self.character_name.strip():
+            # UI prompt is fullu opaque
+            EntCharName_alpha = 255
+        # charcter name being empty 
+        else:                     
+            EntCharName_alpha = int(self.name_entry_progress * 255)
+
+        # Draw EntCharName components if they're not full translucent
+        if EntCharName_alpha > 0:
+
+            # Drawing the button rect around "Enter Character Name"
+            pygame.draw.rect(
+                self.panel0_surf,
+                Colours.PARCHMENT,
+                self.ui_btn_EntCharName_rect,
+                border_radius= 8
+            )
+
+            # Givingthe button an outline
+            pygame.draw.rect(
+                self.panel0_surf,
+                Colours.BROWN,
+                self.ui_btn_EntCharName_rect,
+                width=2,
+                border_radius=8)
+
+            
+            # Bliting "Enter Character Name" to the drawn surfaces
+            self.panel0_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
+
+
+        # Subtract the text height from the field height, then halve the
+        # remainder. That calculated top coordinate vertically centers the text.
+        name_inputF_txt_y = moving_name_inputF.y + (
+            moving_name_inputF.height - typed_name.get_height()
+        ) // 2 + 3
+        self.panel0_surf.blit(
+            typed_name,
+            (moving_name_inputF.x + 20, name_inputF_txt_y))
+
+
+
+        
+        # Creating an additional render of the same under different font'
         name_on_sheet = self.sheet_infofont.render(
             self.character_name,
             True,
             Colours.BLACK,
         )
-        # Subtract the text height from the field height, then halve the
-        # remainder. That calculated top coordinate vertically centers the text.
-        enter_name_prompt_y = self.input_window_rect.y + (
-            self.input_window_rect.height - render_name.get_height()
-        ) // 2
-        self.panel0_surf.blit(
-            render_name,
-            (self.enter_name_prompt_rect.x, enter_name_prompt_y),
-        )
 
+
+
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+        # Bliting the Return to Menu text to the corrospsonding surface
         self.return_button_surf.blit(self.return_text, self.return_text_rect)
+
+        # Bliting the return buttons visual surface at the rectangle position
         self.panel0_surf.blit(self.return_button_surf, self.return_button_rect)
 
+
+
+
+
+
+
         self.panel0_surf.blit(self.panel2_surf, self.panel2_rect)
+
+
+
+
+
+
+
         self.panel0_surf.blit(self.panel3_surf, self.panel3_rect)
 
+
+        # For each of these values
         for header_name in (
             "name",
             "lvl",
@@ -377,6 +554,12 @@ class Proposed_CC_Screen:
             "alignment",
             "deity",
             "size",
+            "str",
+            "dex",
+            "con",
+            "int",
+            "wis",
+            "cha",
         ):
             # getattr reads attributes dynamically: "name" becomes
             # self.name_header and "name_header_rect".
@@ -388,7 +571,7 @@ class Proposed_CC_Screen:
 
         # Values sit 20 pixels below their labels; size also shifts right by
         # 10 pixels, while every tuple can contain a different offset.
-        value_positions = (
+        header_rect_offsets = (
             (self.name_header_rect, 0),
             (self.race_header_rect, 0),
             (self.class_header_rect, 0),
@@ -396,20 +579,63 @@ class Proposed_CC_Screen:
             (self.deity_header_rect, 0),
             (self.alignment_header_rect, 0),
         )
-        for header_rect, x_offset in value_positions:
+        for header_rect, x_offset in header_rect_offsets:
             self.panel0_surf.blit(
                 name_on_sheet,
                 (header_rect.x + x_offset, header_rect.y + 20),
             )
 
+
+        # This for loop is loop is using temporary variable names to 
+        # iterate over the provided tuple
+        for short_name, ability_name in (
+            ("str", "Strength"),
+            ("dex", "Dexterity"),
+            ("con", "Constitution"),
+            ("int", "Intelligence"),
+            ("wis", "Wisdom"),
+            ("cha", "Charisma")):
+            # This local variable's values are being set by getting the values of the 
+            # header rects generated above of the same name 
+            # (It must exist for getattr to get a value)
+            header_rect = getattr(self, f"{short_name}_header_rect")
+            # The boarders rect, dynamically fed as the for loop feeds
+            # short name to header_rect
+            box_rect = pygame.Rect(
+                header_rect.x - 8,
+                header_rect.bottom + 4,
+                44,
+                28
+            )
+            # Width 1 gets you just the outline
+            pygame.draw.rect(self.panel0_surf, Colours.BLACK, box_rect, width=1)
+
+            # This variable is being set by using ability name as a key to an instance
+            # of the characters ability score value
+            score = self.NEW_CHARACTER.ability_scores[ability_name]
+            # Base value for a None detection, other text of the valur of score
+            score_text = "--" if score is None else str(score)
+            # Making a render object
+            score_surface = self.sheet_infofont.render(
+                score_text, True, Colours.BLACK
+            )
+            # Blitting the render
+            self.panel0_surf.blit(
+                score_surface,
+                score_surface.get_rect(
+                    center=box_rect.center))
+
+
+
         self.panel0_surf.blit(
             self.lvl,
             (self.lvl_header_rect.x + 36, self.lvl_header_rect.y),
+
         )
-        self.panel0_surf.blit(
-            self.xpfieldtest,
-            (self.xpfieldtest_rect.x, self.xpfieldtest_rect.y),
-        )
+        # self.panel0_surf.blit(
+        #     self.xpfieldtest,
+        #     (self.xpfieldtest_rect.x, self.xpfieldtest_rect.y),
+        # )
 
         self.panel0_surf.set_alpha(self.get_fade_alpha())
         screen.blit(self.panel0_surf, (0, 0))
