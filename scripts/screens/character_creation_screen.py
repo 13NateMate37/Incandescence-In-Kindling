@@ -31,6 +31,7 @@ class Character_Creation_Screen:
         self._setup_panels()
         self._setup_name_entry()
         self._setup_stat_generation_button()
+        self._setup_PkRace_button()
         self._setup_return_button()
         self._setup_character_sheet()
 
@@ -101,7 +102,7 @@ class Character_Creation_Screen:
         # Static prompt setup; the player's changing text is rendered in draw().
         # Creating a render object with inserted values
         self.ui_txt_EntCharName = self.header_font.render(
-            "Enter Character Name:",
+            "Enter Character Name",
             True,
             Colours.BLACK,
         )
@@ -144,6 +145,27 @@ class Character_Creation_Screen:
         self.ui_txt_StatGen_rect = self.ui_txt_StatGen.get_rect(
             # Feeding a center value of the corrosponding btn rect
             center =  self.ui_btn_StatGen_rect.center)
+            # Remember to call in init after 
+
+
+
+    def _setup_PkRace_button(self):
+        # First create the render
+        # Attribute_name is equal to render()
+        self.ui_txt_PkRace = self.header_font.render(
+            "Pick Your Race", True, Colours.BLACK)
+        # Now make the button area, which is an Attribute_rect 
+        # made with pygame.Rect, giving x, y, w, h 
+        self.ui_btn_PkRace_rect = pygame.Rect(
+            self.ui_btn_EntCharName_rect.x, # Root as far left as 
+            self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as  
+            self.ui_btn_EntCharName_rect.width, # As wide as 
+            self.ui_btn_EntCharName_rect.height) # As long as 
+        # Giving the render object a rectangle
+        # appending corrosponding render attribute with .get_rect()
+        self.ui_txt_PkRace_rect = self.ui_txt_PkRace.get_rect(
+            # Feeding a center value of the corrosponding btn rect
+            center =  self.ui_btn_PkRace_rect.center)
             # Remember to call in init after 
         
 
@@ -475,6 +497,16 @@ class Character_Creation_Screen:
         moving_ui_txt_StatGen_rect = self.ui_txt_StatGen_rect.copy()
         moving_ui_txt_StatGen_rect.center = moving_ui_btn_StatGen_rect.center
         
+        # Moving button for Picking Character Race
+        moving_ui_btn_PkRace_rect = self.ui_btn_PkRace_rect.copy()
+        moving_ui_btn_PkRace_rect.y = moving_ui_btn_StatGen_rect.bottom + 8
+
+        # Moving text for Picking Character Race
+        moving_ui_txt_PkRace_rect = self.ui_txt_PkRace_rect.copy()
+        moving_ui_txt_PkRace_rect.center = moving_ui_btn_PkRace_rect.center
+
+
+        
         # Creating a text surface of the user input to be displayed
         typed_name = self.header_font.render(
             self.character_name,
@@ -566,6 +598,28 @@ class Character_Creation_Screen:
         self.trans_panel_surf.blit(
             self.ui_txt_StatGen, # Surface youre bliting
             moving_ui_txt_StatGen_rect) # target position
+
+
+
+        # Drawing the Pick Race button
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.PARCHMENT, # Its colour
+            moving_ui_btn_PkRace_rect, # position on screen
+            border_radius=8)
+        
+        # The buttons border
+        pygame.draw.rect(
+            self.trans_panel_surf, # Surface you're drawing too
+            Colours.BROWN, # Its colour
+            moving_ui_btn_PkRace_rect, # position on screen
+            width=2, # Making it just an outline
+            border_radius=8)
+
+        # Applying the ui txt
+        self.trans_panel_surf.blit(
+            self.ui_txt_PkRace, # Surface youre bliting
+            moving_ui_txt_PkRace_rect) # target position
 
 
 
