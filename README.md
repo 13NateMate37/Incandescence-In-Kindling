@@ -1,8 +1,18 @@
 # Incandescence In Kindling
 
-Fancy readme info coming soon.
+My evloved outlet for writing my own ttrpg narative and expanding my programming skills. This project is a work in progress, and I am learning as I go.
 
+I am currently using VScodes inbuilt CoPilot AI as a teaching assistant as I try to actually learn. A large part of the current progress is due to it but I am trying to digest and learn the logic of it as I go. 
 
+Initially starting as a fun way to practice streamlit, I am drifting away from the root of needing to learn streamlit and choosing to cultivate the more raw Python skills I was taught.
+
+Eventually I'll link it back round to what I went to university for, but for now I am just trying to learn and have fun with it while making a serious point of learning. 
+
+Life sure has a funny way bringing things around, 
+
+while wishing you could've figured things out sooner, you can only move forward and learn from the past. 
+
+## Reference images
 Additional image refernce, img not in use 
 https://science.nasa.gov/wp-content/uploads/2023/04/440596main_STScI-2006-01q-full_full-jpg.webp
 
@@ -25,9 +35,6 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 ## Current Objectives
 
 ### Character creation
-
-1. **Add character-name entry**
-   - Keep the name available as the player proceeds, and require a non-blank name at final confirmation.
 
 2. **Choose an ability-score method**
    - Add controls for **4d6 drop lowest** and **Point Buy** to the character-creation UI.
@@ -55,6 +62,12 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
    - Allow the player to go back and revise choices before confirming.
 
 ## Changelog / Completed
+
+### Character-creation progression buttons
+
+- Added setup and drawing for the character-creation buttons built so far: Enter Character Name, Stat Generation, Pick Your Race, Choose A Class, Spend Skill Ranks, Starting Feats, Personality & Traits, and Select Spells.
+- Introduced progress-based animation for the name-entry field and the buttons below it, so they move with the expanding and retracting field.
+- Gained a better understanding of the iterative development workflow: separating UI setup, state, positioning, and drawing, then testing each step.
 
 ### Screen refactoring and naming conventions
 
