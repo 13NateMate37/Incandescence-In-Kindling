@@ -485,25 +485,25 @@ class Character_Creation_Screen:
 
 
 
-    def button_helper(self, surf, rect):
+    def button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
 
         # Makes the button body
-        btn_body = pygame.draw.rect(
+        pygame.draw.rect(
             surf, # Surface you're drawing too
-            Colours.PARCHMENT, # Its colour
+            fill_colour, # Its colour
             rect, # position on screen
             border_radius=8)
         
      
                 
-        btn_bdr = pygame.draw.rect(
+        pygame.draw.rect(
             surf, # Surface you're drawing too
             Colours.BROWN, # Its colour
             rect, # position on screen
             width=2, # Making it just an outline
             border_radius=8)
            
-        return btn_body, btn_bdr
+
 
 
 
@@ -727,19 +727,11 @@ class Character_Creation_Screen:
         # Meaning its becoming visible
         if self.name_entry_progress > 0 or self.character_name.strip():
             # Draw a rect
-            pygame.draw.rect(
-            self.trans_panel_surf, # Target surface for drawing 
-            inputF_colour, # Colour 
-            moving_name_inputF, # Target rectangle, for positioning
-            border_radius=8) # Rounded corners
-
-            # Giving the rect an outline
-            pygame.draw.rect(
+            self.button_helper(
                 self.trans_panel_surf,
-                Colours.BROWN,
                 moving_name_inputF,
-                width=2,
-                border_radius=8)
+                inputF_colour,
+            )
 
 
         # If the character name with space stripped out isn't bank
@@ -754,24 +746,14 @@ class Character_Creation_Screen:
         if EntCharName_alpha > 0:
 
             # Drawing the button rect around "Enter Character Name"
-            pygame.draw.rect(
-                self.trans_panel_surf,
-                Colours.PARCHMENT,
-                self.ui_btn_EntCharName_rect,
-                border_radius= 8
-            )
-
-            # Givingthe button an outline
-            pygame.draw.rect(
-                self.trans_panel_surf,
-                Colours.BROWN,
-                self.ui_btn_EntCharName_rect,
-                width=2,
-                border_radius=8)
-
-            
+            self.button_helper(self.trans_panel_surf,
+                               self.ui_btn_EntCharName_rect,)
+  
             # Bliting "Enter Character Name" to the trans panel
             self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
+
+
+
 
         # making a variable that stores a calculation result
         # the moving input field's y value plus,
@@ -790,20 +772,8 @@ class Character_Creation_Screen:
 
 
         # Drawing the Stat Generation button
-        pygame.draw.rect(
-            self.trans_panel_surf, # Surface you're drawing too
-            Colours.PARCHMENT, # Its colour
-            moving_ui_btn_StatGen_rect, # position on screen
-            border_radius=8)
-        
-        # The buttons border
-        pygame.draw.rect(
-            self.trans_panel_surf, # Surface you're drawing too
-            Colours.BROWN, # Its colour
-            moving_ui_btn_StatGen_rect, # position on screen
-            width=2, # Making it just an outline
-            border_radius=8)
-
+        self.button_helper(self.trans_panel_surf,
+                            moving_ui_btn_StatGen_rect) 
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_StatGen, # Surface youre bliting
@@ -813,19 +783,10 @@ class Character_Creation_Screen:
 
 
         # Drawing the Pick Race button
-        pygame.draw.rect(
+        self.button_helper(
             self.trans_panel_surf, # Surface you're drawing too
-            Colours.PARCHMENT, # Its colour
-            moving_ui_btn_PkRace_rect, # position on screen
-            border_radius=8)
-        
-        # The buttons border
-        pygame.draw.rect(
-            self.trans_panel_surf, # Surface you're drawing too
-            Colours.BROWN, # Its colour
-            moving_ui_btn_PkRace_rect, # position on screen
-            width=2, # Making it just an outline
-            border_radius=8)
+            moving_ui_btn_PkRace_rect) # position on screen
+            
 
         # Applying the ui txt
         self.trans_panel_surf.blit(
@@ -836,19 +797,9 @@ class Character_Creation_Screen:
 
 
         # Drawing the Choose a Class button
-        pygame.draw.rect(
-            self.trans_panel_surf, # Surface you're drawing too
-            Colours.PARCHMENT, # Its colour
-            moving_ui_btn_ChsClss_rect, # position on screen
-            border_radius=8)
-        
-        # The buttons border
-        pygame.draw.rect(
-            self.trans_panel_surf, # Surface you're drawing too
-            Colours.BROWN, # Its colour
-            moving_ui_btn_ChsClss_rect, # position on screen
-            width=2, # Making it just an outline
-            border_radius=8)
+        self.button_helper(self.trans_panel_surf, # Surface you're drawing too
+                            moving_ui_btn_ChsClss_rect)      
+
 
         # Applying the ui txt
         self.trans_panel_surf.blit(
@@ -859,17 +810,7 @@ class Character_Creation_Screen:
 
 
         # Drawing the Spend SP button
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.PARCHMENT,
-            moving_ui_btn_SpendSP_rect,
-            border_radius=8)
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.BROWN,
-            moving_ui_btn_SpendSP_rect,
-            width=2,
-            border_radius=8)
+        self.button_helper(self.trans_panel_surf, moving_ui_btn_SpendSP_rect)
         self.trans_panel_surf.blit(
             self.ui_txt_SpendSP,
             moving_ui_txt_SpendSP_rect)
@@ -878,17 +819,7 @@ class Character_Creation_Screen:
 
 
         # Drawing the Starting Feats button
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.PARCHMENT,
-            moving_ui_btn_StartingFeats_rect,
-            border_radius=8)
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.BROWN,
-            moving_ui_btn_StartingFeats_rect,
-            width=2,
-            border_radius=8)
+        self.button_helper(self.trans_panel_surf, moving_ui_btn_StartingFeats_rect)
         self.trans_panel_surf.blit(
             self.ui_txt_StartingFeats,
             moving_ui_txt_StartingFeats_rect)
@@ -897,17 +828,10 @@ class Character_Creation_Screen:
 
 
         # Drawing the Personality and Traits button
-        pygame.draw.rect(
+        self.button_helper(
             self.trans_panel_surf,
-            Colours.PARCHMENT,
             moving_ui_btn_PersonalityNTraits_rect,
-            border_radius=8)
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.BROWN,
-            moving_ui_btn_PersonalityNTraits_rect,
-            width=2,
-            border_radius=8)
+        )
         self.trans_panel_surf.blit(
             self.ui_txt_PersonalityNTraits,
             moving_ui_txt_PersonalityNTraits_rect)
@@ -916,17 +840,7 @@ class Character_Creation_Screen:
 
 
         # Drawing the Select Spells button
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.PARCHMENT,
-            moving_ui_btn_SelectSpells_rect,
-            border_radius=8)
-        pygame.draw.rect(
-            self.trans_panel_surf,
-            Colours.BROWN,
-            moving_ui_btn_SelectSpells_rect,
-            width=2,
-            border_radius=8)
+        self.button_helper(self.trans_panel_surf, moving_ui_btn_SelectSpells_rect)
         self.trans_panel_surf.blit(
             self.ui_txt_SelectSpells,
             moving_ui_txt_SelectSpells_rect)
