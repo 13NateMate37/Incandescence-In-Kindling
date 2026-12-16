@@ -483,6 +483,31 @@ class Character_Creation_Screen:
             (cmb_header_rect.right + 50, cmb_header_rect.y))
 
 
+
+
+    def button_helper(self, surf, colour, rect):
+
+        # Makes the button body
+        btn_body = pygame.draw.rect(
+            surf, # Surface you're drawing too
+            colour, # Its colour
+            rect, # position on screen
+            border_radius=8)
+        
+     
+                
+        btn_bdr = pygame.draw.rect(
+            surf, # Surface you're drawing too
+            colour, # Its colour
+            rect, # position on screen
+            width=2, # Making it just an outline
+            border_radius=8)
+           
+        return btn_body, btn_bdr
+
+
+
+
         
     def start_trans_panel_fade(self):
         # Change the fade state and record the first elapsed-time reference.
