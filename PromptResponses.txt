@@ -159,3 +159,24 @@ same file have names without a leading underscore, such as draw and take_input.
 Double underscores in __init__ are reserved special-method naming syntax:
 __init__ means Python calls this method automatically when an instance is
 created.
+
+
+Q: Can you finish the implementation of my button_helper() please
+    (Refering to replacing the repeated button creation with the new helper for that)
+
+A: -Begins to edit the helper and I stop it, tell it that's not what i meant-
+
+A: I thought button_helper() should only draw the button’s parchment fill and brown 
+outline. Since its callers draw the label separately and ignore the return value, 
+I removed the temporary variables and return.
+
+I wasn’t trying to add label rendering or dropdown behavior. I should have checked 
+what you intended before changing it.
+
+
+Q: re edit to show me what you mean
+
+A: -reprovides changes-
+
+I learn here because im using draw(), I dont need to assign them to values 
+for returning
