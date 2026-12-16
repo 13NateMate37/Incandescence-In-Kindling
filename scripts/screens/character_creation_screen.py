@@ -485,12 +485,12 @@ class Character_Creation_Screen:
 
 
 
-    def button_helper(self, surf, colour, rect):
+    def button_helper(self, surf, rect):
 
         # Makes the button body
         btn_body = pygame.draw.rect(
             surf, # Surface you're drawing too
-            colour, # Its colour
+            Colours.PARCHMENT, # Its colour
             rect, # position on screen
             border_radius=8)
         
@@ -498,7 +498,7 @@ class Character_Creation_Screen:
                 
         btn_bdr = pygame.draw.rect(
             surf, # Surface you're drawing too
-            colour, # Its colour
+            Colours.BROWN, # Its colour
             rect, # position on screen
             width=2, # Making it just an outline
             border_radius=8)
