@@ -8,7 +8,7 @@ Initially starting as a fun way to practice streamlit, I am drifting away from t
 
 Eventually I'll link it back round to what I went to university for, but for now I am just trying to learn and have fun with it while making a serious point of learning. 
 
-Life sure has a funny way bringing things around, 
+Life sure has a funny way of bringing things around, 
 
 while wishing you could've figured things out sooner, you can only move forward and learn from the past. 
 
@@ -62,6 +62,13 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
    - Allow the player to go back and revise choices before confirming.
 
 ## Changelog / Completed
+
+### Character-creation information panel
+
+- Added a center-panel message dictionary for the welcome, name, Stat Generation, Standard Array, Point Buy, race, and class information.
+- Made `draw()` display the message selected by the current message key; clicking Name or Stat Generation updates that key.
+- Kept name-entry visibility separate from keyboard focus: clicking elsewhere closes the field and removes its input focus.
+- Remaining work: connect the other option buttons to their messages and render multi-line messages as separate lines.
 
 ### Character-creation progression buttons
 

@@ -29,6 +29,7 @@ class Character_Creation_Screen:
         # responsibility, while each helper owns only the work for that area.
         self._setup_fonts()
         self._setup_panels()
+        self._setup_center_panel_info_msgs()
         self._setup_name_entry_button()
         self._setup_stat_generation_buttons()
         self._setup_PickYourRace_button()
@@ -39,6 +40,8 @@ class Character_Creation_Screen:
         self._setup_SelectSpells_button()
         self._setup_return_button()
         self._setup_character_sheet()
+
+        self.StatGenHitBox = self.ui_btn_StatGen_rect.copy()
 
         # 'Is the field for the player to enter their character name' open
         self.name_entry_open = False
@@ -51,6 +54,7 @@ class Character_Creation_Screen:
 
         # Initalise closed
         self.statGen_open = False
+
 
 
  
@@ -164,12 +168,12 @@ class Character_Creation_Screen:
 
         # Sub button 1 rendered surface 
         self.ui_txt_StdArray = self.header_font.render(
-            "Standard Array", True, Colours.BLACK)
+            "Standard", True, Colours.BLACK)
         # Sub button 1 rect
         self.ui_btn_StdArray_rect = pygame.Rect(
             self.ui_btn_StatGen_rect.x, # Root, as far left as 
             self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as 
-            310,
+            141,
             35)
         self.ui_txt_StdArray_rect = self.ui_txt_StdArray.get_rect(
             center = self.ui_btn_StdArray_rect.center)
@@ -181,8 +185,8 @@ class Character_Creation_Screen:
         # Sub button 2 rect
         self.ui_btn_PntBy_rect = pygame.Rect(
             self.ui_btn_StdArray_rect.x + 4, # Root, as far left as 
-            self.ui_btn_StdArray_rect.bottom + 8, # Root as far down as 
-            310,
+            self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as 
+            141,
             35)
         self.ui_txt_PntBy_rect = self.ui_txt_PntBy.get_rect(
             center = self.ui_btn_PntBy_rect.center) 
@@ -190,18 +194,11 @@ class Character_Creation_Screen:
         
         
 
-
-
-        
-
-
-
-
     def _setup_PickYourRace_button(self):
         # First create the render
         # Attribute_name is equal to render()
         self.ui_txt_PkRace = self.header_font.render(
-            "Pick Your Race", True, Colours.BLACK)
+            "Choose Race", True, Colours.BLACK)
         # Now make the button area, which is an Attribute_rect 
         # made with pygame.Rect, giving x, y, w, h 
         self.ui_btn_PkRace_rect = pygame.Rect(
@@ -223,7 +220,7 @@ class Character_Creation_Screen:
         # First create the render
         # Attribute_name is equal to render()
         self.ui_txt_ChsClss = self.header_font.render(
-            "Choose A Class", True, Colours.BLACK)
+            "Choose Class", True, Colours.BLACK)
         # Now make the button area, which is an Attribute_rect 
         # made with pygame.Rect, giving x, y, w, h 
         self.ui_btn_ChsClss_rect = pygame.Rect(
@@ -244,7 +241,7 @@ class Character_Creation_Screen:
 
     def _setup_SpendSP_button(self):
         self.ui_txt_SpendSP = self.header_font.render(
-            "Spend SP", True, Colours.BLACK)
+            "Spend Skill Points", True, Colours.BLACK)
         self.ui_btn_SpendSP_rect = pygame.Rect(
             self.ui_btn_EntCharName_rect.x,
             self.ui_btn_ChsClss_rect.bottom + 8,
@@ -326,6 +323,57 @@ class Character_Creation_Screen:
             center=self.return_button_surf.get_rect().center
         )
 
+
+
+
+    # Presetting the center panels UI txt
+    def _setup_center_panel_info_msgs(self):
+
+
+        # Storing values in dictionary for method of access and display 
+        self.center_panel_info_msgs = {
+            "welcome": self.header_font.render(
+                "Welcome to creating a new charater.\n Click an option to begin making your choices",
+                True,
+                Colours.WHITE),
+        
+            "name": self.header_font.render(
+                    "Name your vessel.\n (scribe in the lowered field)",
+                    True,
+                    Colours.WHITE),
+        
+            "stats": self.header_font.render(
+                "Forge your structure.",
+                True,
+                Colours.WHITE),
+
+            "array_Std": self.header_font.render(
+                "Standard Array\nThis option will generate each score by rolling 4 d6's,\ndropping the lowest result and summing the total.\nYou then assign them how you like to your Abilities",
+                True,
+                Colours.WHITE),
+
+        
+            "array_PntBy": self.header_font.render(
+                "Point Buy\n This option sets each score to 10 and provides you with a\npool of points to spend increasing them. The higher\nthe increase the greater it's cost",
+                True,
+                Colours.WHITE),
+
+        
+            "race": self.header_font.render(
+                "Sculpt your form .\n (choose your ancestry)",
+                True,
+                Colours.WHITE
+            ),
+
+            "class": self.header_font.render(
+                "Shape the chasis .\n (choose your ancestry)",
+                True,
+                Colours.WHITE)}
+
+        self.central_msg_key = "welcome"
+
+
+
     def _make_sheet_header(self, name, text, topleft):
         # One call performs the repeated header operations.
         # surface is the rendered pixels, rect is its position and size,
@@ -347,6 +395,9 @@ class Character_Creation_Screen:
         # Relative placement keeps the layout connected when panel coordinates
         # or text positions change.
         return rect
+
+
+
 
     def _setup_character_sheet(self):
         # Calls below choose unique text and positions; the helper creates the
@@ -506,9 +557,18 @@ class Character_Creation_Screen:
 
 
 
+    def _position_button(self, button_rect, text_rect, topleft):
+        moving_button_rect = button_rect.copy()
+        moving_button_rect.topleft = topleft
+
+        moving_text_rect = text_rect.copy()
+        moving_text_rect.center = moving_button_rect.center
+
+        return moving_button_rect, moving_text_rect
 
 
-        
+
+
     def start_trans_panel_fade(self):
         # Change the fade state and record the first elapsed-time reference.
         self.trans_panel_surf_state = "fading"
@@ -516,10 +576,12 @@ class Character_Creation_Screen:
 
 
 
+
     def reset_trans_panel_fade(self):
         # Restoring hidden state makes get_fade_alpha() return transparent.
         self.trans_panel_surf_state = "hidden"
         self.fade_start_time = None
+
 
 
 
@@ -533,6 +595,8 @@ class Character_Creation_Screen:
         # min() prevents progress and alpha from rising past their maximum.
         progress = min(elapsed_time / self.fade_length, 1)
         return int(progress * 255)
+
+
 
 
     def rect_animation(self, is_open, progress, prev_tstamp, start_y, end_y):
@@ -562,22 +626,33 @@ class Character_Creation_Screen:
 
       
 
+
     def handle_mouseclick(self, position):
-        # If mouseclick was on the enter name rect,
-        if self.ui_btn_EntCharName_rect.collidepoint(position):
-            # value is swapped from T/F
-            self.name_entry_open = not self.name_entry_open
-            # value is set to False
-            self.name_field_active = False
-        # If mouseclick was on the rect and name entry open is true 
-        elif self.name_entry_open and self.name_inputF_rect.collidepoint(position):
-            # vlaue is set to True
-            self.name_field_active = True
-        else:
-            # Keep both values false
+        if self.StatGenHitBox.collidepoint(position):
+            self.statGen_open = not self.statGen_open
             self.name_entry_open = False
-            self.name_field_active= False
-        
+            self.name_field_active = False
+            self.central_msg_key = (
+                "stats" if self.statGen_open else "welcome"
+            )
+
+        elif self.ui_btn_EntCharName_rect.collidepoint(position):
+            self.name_entry_open = not self.name_entry_open
+            self.statGen_open = False
+            self.name_field_active = False
+            self.central_msg_key = (
+                "name" if self.name_entry_open else "welcome"
+            )
+
+        elif self.name_entry_open and self.name_inputF_rect.collidepoint(position):
+            self.name_field_active = True
+            self.central_msg_key = "name"
+
+        else:
+            self.name_entry_open = False
+            self.name_field_active = False
+            self.statGen_open = False
+
         return self.return_button_rect.collidepoint(position)
     
 
@@ -592,7 +667,6 @@ class Character_Creation_Screen:
             self.character_name = self.character_name[:-1]
         elif event.unicode.isprintable() and len(self.character_name) < 20:
             self.character_name += event.unicode
-
 
 
 
@@ -644,75 +718,77 @@ class Character_Creation_Screen:
 
 
         # Moving button for Stat Generation
-        moving_ui_btn_StatGen_rect = self.ui_btn_StatGen_rect.copy()
-        moving_ui_btn_StatGen_rect.y = moving_name_inputF.bottom + 8
+        moving_ui_btn_StatGen_rect, moving_ui_txt_StatGen_rect = self._position_button(
+            self.ui_btn_StatGen_rect,
+            self.ui_txt_StatGen_rect,
+            (self.ui_btn_StatGen_rect.x, moving_name_inputF.bottom + 8))
+
+        self.StatGenHitBox = moving_ui_btn_StatGen_rect.copy()
 
 
-        # Moving text for Stat Genereation
-        moving_ui_txt_StatGen_rect = self.ui_txt_StatGen_rect.copy()
-        moving_ui_txt_StatGen_rect.center = moving_ui_btn_StatGen_rect.center
+        moving_ui_btn_StdArray_rect, moving_ui_txt_StdArray_rect = self._position_button(
+            self.ui_btn_StdArray_rect,
+            self.ui_txt_StdArray_rect,
+            (moving_ui_btn_StatGen_rect.x, moving_ui_btn_StatGen_rect.bottom + 8),
+        )
 
-
+        moving_ui_btn_PntBy_rect, moving_ui_txt_PntBy_rect = self._position_button(
+            self.ui_btn_PntBy_rect,
+            self.ui_txt_PntBy_rect,
+            (moving_ui_btn_StdArray_rect.right + 4, moving_ui_btn_StdArray_rect.y),
+        )
 
         
-        # Moving button for Picking Character Race
-        moving_ui_btn_PkRace_rect = self.ui_btn_PkRace_rect.copy()
-        moving_ui_btn_PkRace_rect.y = moving_ui_btn_StatGen_rect.bottom + 8
-
-
-        # Moving text for Picking Character Race
-        moving_ui_txt_PkRace_rect = self.ui_txt_PkRace_rect.copy()
-        moving_ui_txt_PkRace_rect.center = moving_ui_btn_PkRace_rect.center
+        # Move Race below the stat-generation options when they are open.
+        race_button_y = moving_ui_btn_StatGen_rect.bottom + 8
+        if self.statGen_open:
+            race_button_y = moving_ui_btn_StdArray_rect.bottom + 8
+        
+        moving_ui_btn_PkRace_rect, moving_ui_txt_PkRace_rect = self._position_button(
+            self.ui_btn_PkRace_rect,
+            self.ui_txt_PkRace_rect,
+            (moving_ui_btn_StatGen_rect.x, race_button_y),
+        )
 
         
         # Moving button for Choose a Class
-        moving_ui_btn_ChsClss_rect = self.ui_btn_ChsClss_rect.copy()
-        moving_ui_btn_ChsClss_rect.y = moving_ui_btn_PkRace_rect.bottom + 8
-
-
-        # Moving text for Choose a Class
-        moving_ui_txt_ChsClss_rect = self.ui_txt_ChsClss_rect.copy()
-        moving_ui_txt_ChsClss_rect.center = moving_ui_btn_ChsClss_rect.center
+        moving_ui_btn_ChsClss_rect, moving_ui_txt_ChsClss_rect = self._position_button(
+            self.ui_btn_ChsClss_rect,
+            self.ui_txt_ChsClss_rect,
+            (moving_ui_btn_PkRace_rect.x, moving_ui_btn_PkRace_rect.bottom + 8),
+        )
 
 
         # Moving button for Spend SP
-        moving_ui_btn_SpendSP_rect = self.ui_btn_SpendSP_rect.copy()
-        moving_ui_btn_SpendSP_rect.y = moving_ui_btn_ChsClss_rect.bottom + 8
-
-
-        # Moving text for Spend SP
-        moving_ui_txt_SpendSP_rect = self.ui_txt_SpendSP_rect.copy()
-        moving_ui_txt_SpendSP_rect.center = moving_ui_btn_SpendSP_rect.center
+        moving_ui_btn_SpendSP_rect, moving_ui_txt_SpendSP_rect = self._position_button(
+            self.ui_btn_SpendSP_rect,
+            self.ui_txt_SpendSP_rect,
+            (moving_ui_btn_ChsClss_rect.x, moving_ui_btn_ChsClss_rect.bottom + 8),
+        )
 
 
         # Moving button for Starting Feats
-        moving_ui_btn_StartingFeats_rect = self.ui_btn_StartingFeats_rect.copy()
-        moving_ui_btn_StartingFeats_rect.y = moving_ui_btn_SpendSP_rect.bottom + 8
-
-
-        # Moving text for Starting Feats
-        moving_ui_txt_StartingFeats_rect = self.ui_txt_StartingFeats_rect.copy()
-        moving_ui_txt_StartingFeats_rect.center = moving_ui_btn_StartingFeats_rect.center
+        moving_ui_btn_StartingFeats_rect, moving_ui_txt_StartingFeats_rect = self._position_button(
+            self.ui_btn_StartingFeats_rect,
+            self.ui_txt_StartingFeats_rect,
+            (moving_ui_btn_SpendSP_rect.x, moving_ui_btn_SpendSP_rect.bottom + 8),
+        )
 
 
         # Moving button for Personality and Traits
-        moving_ui_btn_PersonalityNTraits_rect = self.ui_btn_PersonalityNTraits_rect.copy()
-        moving_ui_btn_PersonalityNTraits_rect.y = moving_ui_btn_StartingFeats_rect.bottom + 8
-
-
-        # Moving text for Personality and Traits
-        moving_ui_txt_PersonalityNTraits_rect = self.ui_txt_PersonalityNTraits_rect.copy()
-        moving_ui_txt_PersonalityNTraits_rect.center = moving_ui_btn_PersonalityNTraits_rect.center
+        moving_ui_btn_PersonalityNTraits_rect, moving_ui_txt_PersonalityNTraits_rect = self._position_button(
+            self.ui_btn_PersonalityNTraits_rect,
+            self.ui_txt_PersonalityNTraits_rect,
+            (moving_ui_btn_StartingFeats_rect.x, moving_ui_btn_StartingFeats_rect.bottom + 8),
+        )
 
 
         # Moving button for Select Spells
-        moving_ui_btn_SelectSpells_rect = self.ui_btn_SelectSpells_rect.copy()
-        moving_ui_btn_SelectSpells_rect.y = moving_ui_btn_PersonalityNTraits_rect.bottom + 8
-
-
-        # Moving text for Select Spells
-        moving_ui_txt_SelectSpells_rect = self.ui_txt_SelectSpells_rect.copy()
-        moving_ui_txt_SelectSpells_rect.center = moving_ui_btn_SelectSpells_rect.center
+        moving_ui_btn_SelectSpells_rect, moving_ui_txt_SelectSpells_rect = self._position_button(
+            self.ui_btn_SelectSpells_rect,
+            self.ui_txt_SelectSpells_rect,
+            (moving_ui_btn_PersonalityNTraits_rect.x, moving_ui_btn_PersonalityNTraits_rect.bottom + 8),
+        )
 
 
         
@@ -772,15 +848,34 @@ class Character_Creation_Screen:
 
 
         # Drawing the Stat Generation button
-        self.button_helper(self.trans_panel_surf,
-                            moving_ui_btn_StatGen_rect) 
+        self.button_helper(
+            self.trans_panel_surf,
+            moving_ui_btn_StatGen_rect) 
+        
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_StatGen, # Surface youre bliting
             moving_ui_txt_StatGen_rect) # target position
 
 
+        if self.statGen_open:
+            self.button_helper(
+                self.trans_panel_surf,
+                moving_ui_btn_StdArray_rect)
 
+            self.trans_panel_surf.blit(
+                self.ui_txt_StdArray,
+                moving_ui_txt_StdArray_rect
+            )
+            
+            self.button_helper(
+                self.trans_panel_surf,
+                moving_ui_btn_PntBy_rect)
+            
+            self.trans_panel_surf.blit(
+                self.ui_txt_PntBy,
+                moving_ui_txt_PntBy_rect
+            )
 
         # Drawing the Pick Race button
         self.button_helper(
@@ -847,31 +942,13 @@ class Character_Creation_Screen:
 
 
 
-        
 
-
-        
-   
-
-
-
-       
-
-
-
-
-     # Creating an additional render of the same under different font'
+        # Creating an additional render of the same under different font'
         name_on_sheet = self.sheet_infofont.render(
             self.character_name,
             True,
             Colours.BLACK,
         )
-
-
-
-
-
-
 
 
         # Bliting the Return to Menu text to the corrospsonding surface
@@ -887,6 +964,13 @@ class Character_Creation_Screen:
 
 
         self.trans_panel_surf.blit(self.center_panel_surf, self.center_panel_rect)
+
+
+        # UI msg
+        msg = self.center_panel_info_msgs[self.central_msg_key]
+        self.trans_panel_surf.blit(msg,
+                                   (self.center_panel_rect.x + 10,
+                                    self.center_panel_rect.y + 10))
 
 
 
@@ -977,7 +1061,6 @@ class Character_Creation_Screen:
                 score_surface,
                 score_surface.get_rect(
                     center=box_rect.center))
-
 
 
         self.trans_panel_surf.blit(

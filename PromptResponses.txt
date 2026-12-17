@@ -180,3 +180,44 @@ A: -reprovides changes-
 
 I learn here because im using draw(), I dont need to assign them to values 
 for returning
+
+
+Q: How should I layer the click logic for the center-panel messages?
+
+A: Use one if/elif chain to identify the clicked control. Put that control's
+state changes and its message-key update in the same branch. An elif chain
+stops at its first matching branch, so don't check the same button again later.
+
+For the name and Stat Generation buttons:
+
+    def handle_mouseclick(self, position):
+        if self.StatGenHitBox.collidepoint(position):
+            self.statGen_open = not self.statGen_open
+            self.name_entry_open = False
+            self.name_field_active = False
+            self.central_msg_key = (
+                "stats" if self.statGen_open else "welcome"
+            )
+
+        elif self.ui_btn_EntCharName_rect.collidepoint(position):
+            self.name_entry_open = not self.name_entry_open
+            self.statGen_open = False
+            self.name_field_active = False
+            self.central_msg_key = (
+                "name" if self.name_entry_open else "welcome"
+            )
+
+        elif self.name_entry_open and self.name_inputF_rect.collidepoint(position):
+            self.name_field_active = True
+            self.central_msg_key = "name"
+
+        else:
+            self.name_entry_open = False
+            self.name_field_active = False
+
+        return self.return_button_rect.collidepoint(position)
+
+The dictionary key must match the value assigned to central_msg_key exactly,
+including capitalization. For example, use "stats" in both places rather
+than "Stats" in the dictionary and "stats" in the click handler. Add another
+elif branch for each additional button, and set its matching message key there.
