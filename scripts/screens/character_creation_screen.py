@@ -351,7 +351,7 @@ class Character_Creation_Screen:
                 Colours.WHITE),
         
             "stats": self.header_font.render(
-                "Forge your structure.",
+                "Forge your structure.\n(hover over for more info)\n(click to proceed)",
                 True,
                 Colours.WHITE),
 
@@ -362,7 +362,7 @@ class Character_Creation_Screen:
 
         
             "array_PntBy": self.header_font.render(
-                "Point Buy\n\nThis option sets each score to 10 and provides\nyou with apool of points to spend increasing them.\n\nThe higher the increase the greater it's cost",
+                "Point Buy\n\nThis option sets each score to 10 and provides\nyou with a pool of points to spend increasing\nthem.\n\nThe higher the increase the greater it's cost",
                 True,
                 Colours.WHITE),
 
@@ -1045,13 +1045,35 @@ class Character_Creation_Screen:
         self.trans_panel_surf.blit(self.center_panel_surf, self.center_panel_rect)
 
 
-        # UI msg
-        msg = self.center_panel_info_msgs[self.central_msg_key]
-        self.trans_panel_surf.blit(msg,
-                                   (self.center_panel_rect.x + 10,
-                                    self.center_panel_rect.y + 10))
+        # UI msgs
 
+        # intermediate controls, storing a set of coordinates
+        # This is for keeping the message around while displaying 
+        #  another msg whilst hovering over the other buttons
+        message_x = self.center_panel_rect.x + 10
+        message_y = self.center_panel_rect.y + 10
 
+        # Accessing the msg dictioniory using another variable
+        base_key = "stats" if self.statGen_open else self.central_msg_key
+        base_msg = self.center_panel_info_msgs[base_key]
+        self.trans_panel_surf.blit(base_msg, (message_x, message_y))
+
+        hover_key = None
+        if self.statGen_open:
+            mouse_position = pygame.mouse.get_pos()
+
+            if self.hitbox_StdArray.collidepoint(mouse_position):
+                hover_key = "array_Std"
+
+            elif self.hitbox_PntBy.collidepoint(mouse_position):
+                hover_key = "array_PntBy"
+
+        if hover_key is not None:
+            hover_msg = self.center_panel_info_msgs[hover_key]
+            self.trans_panel_surf.blit(
+                hover_msg,
+                (message_x, message_y 
+                + base_msg.get_height() + 8))
 
 
 
