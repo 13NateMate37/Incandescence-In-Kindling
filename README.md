@@ -65,10 +65,11 @@ window and a 640×300 panel, this places the panel at `(320, 210)`.
 
 ### Character-creation information panel
 
-- Added a center-panel message dictionary for the welcome, name, Stat Generation, Standard Array, Point Buy, race, and class information.
-- Made `draw()` display the message selected by the current message key; clicking Name or Stat Generation updates that key.
-- Kept name-entry visibility separate from keyboard focus: clicking elsewhere closes the field and removes its input focus.
-- Remaining work: connect the other option buttons to their messages and render multi-line messages as separate lines.
+- Added center-panel messages for the welcome screen, name entry, Stat Generation, Standard Array, Point Buy, race, class, skill points, feats, personality, and spells.
+- Updated the click handler to select the matching message for each option, toggle the name-entry and Stat Generation controls, and return to the welcome message after clicking elsewhere.
+- Stored hitboxes for the moving buttons so their click areas follow their animated positions; Standard Array and Point Buy are only selectable while their menu is open.
+- Kept name-entry visibility separate from keyboard focus.
+- Remaining work: render messages containing newline characters as multiple lines; `pygame.font.render()` renders one line at a time.
 
 ### Character-creation progression buttons
 

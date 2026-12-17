@@ -41,7 +41,15 @@ class Character_Creation_Screen:
         self._setup_return_button()
         self._setup_character_sheet()
 
-        self.StatGenHitBox = self.ui_btn_StatGen_rect.copy()
+
+        # Hitbox section
+        self.hitbox_StatGen = self.ui_btn_StatGen_rect.copy()
+        self.hitbox_PkRace = self.ui_btn_PkRace_rect.copy()
+        self.hitbox_CHsClss = self.ui_btn_ChsClss_rect.copy()
+        self.hitbox_SpendSP = self.ui_btn_SpendSP_rect.copy()
+        self.hitbox_Feats = self.ui_btn_StartingFeats_rect.copy()
+        self.hitbox_Personality = self.ui_btn_PersonalityNTraits_rect.copy()
+        self.hitbox_Spells = self.ui_btn_SelectSpells_rect.copy()
 
         # 'Is the field for the player to enter their character name' open
         self.name_entry_open = False
@@ -338,9 +346,9 @@ class Character_Creation_Screen:
                 Colours.WHITE),
         
             "name": self.header_font.render(
-                    "Name your vessel.\n (scribe in the lowered field)",
-                    True,
-                    Colours.WHITE),
+                "Name your vessel.\n (scribe in the lowered field)",
+                True,
+                Colours.WHITE),
         
             "stats": self.header_font.render(
                 "Forge your structure.",
@@ -348,27 +356,53 @@ class Character_Creation_Screen:
                 Colours.WHITE),
 
             "array_Std": self.header_font.render(
-                "Standard Array\nThis option will generate each score by rolling 4 d6's,\ndropping the lowest result and summing the total.\nYou then assign them how you like to your Abilities",
+                "Standard Array\n\nThis option will generate each score by rolling\n4 d6's, dropping the lowest result and summing\nthe total.\n\nYou then assign them how you like to your\nAbilities",
                 True,
                 Colours.WHITE),
 
         
             "array_PntBy": self.header_font.render(
-                "Point Buy\n This option sets each score to 10 and provides you with a\npool of points to spend increasing them. The higher\nthe increase the greater it's cost",
+                "Point Buy\n\nThis option sets each score to 10 and provides\nyou with apool of points to spend increasing them.\n\nThe higher the increase the greater it's cost",
                 True,
                 Colours.WHITE),
 
         
             "race": self.header_font.render(
-                "Sculpt your form .\n (choose your ancestry)",
+                "Sculpt your form.\n(choose your seed)",
                 True,
                 Colours.WHITE
             ),
 
             "class": self.header_font.render(
-                "Shape the chasis .\n (choose your ancestry)",
+                "Funnel your might.\n(choose your capabilities)",
                 True,
-                Colours.WHITE)}
+                Colours.WHITE),
+
+
+            "skill points": self.header_font.render(
+                "Calibrate your system.\n(choose your focus)",
+                True,
+                Colours.WHITE),
+                
+
+            "feats": self.header_font.render(
+                "Bolster yourself.\n(choose additional features)",
+                True,
+                Colours.WHITE),
+                
+                
+
+            "personality": self.header_font.render(
+                "Expand your essense.\n(choose defining traits)",
+                True,
+                Colours.WHITE),
+                
+                
+
+            "spells": self.header_font.render(
+                "Beginners tools.\n(choose defining traits)",
+                True,
+                Colours.WHITE),}
 
         self.central_msg_key = "welcome"
 
@@ -628,13 +662,20 @@ class Character_Creation_Screen:
 
 
     def handle_mouseclick(self, position):
-        if self.StatGenHitBox.collidepoint(position):
+
+        if self.hitbox_StatGen.collidepoint(position):
             self.statGen_open = not self.statGen_open
             self.name_entry_open = False
             self.name_field_active = False
             self.central_msg_key = (
                 "stats" if self.statGen_open else "welcome"
             )
+
+        elif self.statGen_open and self.hitbox_StdArray.collidepoint(position):
+            self.central_msg_key = "array_Std"
+        elif self.statGen_open and self.hitbox_PntBy.collidepoint(position):
+            self.central_msg_key = "array_PntBy"
+
 
         elif self.ui_btn_EntCharName_rect.collidepoint(position):
             self.name_entry_open = not self.name_entry_open
@@ -648,10 +689,48 @@ class Character_Creation_Screen:
             self.name_field_active = True
             self.central_msg_key = "name"
 
-        else:
+        elif self.hitbox_PkRace.collidepoint(position):
             self.name_entry_open = False
             self.name_field_active = False
             self.statGen_open = False
+            self.central_msg_key = "race"
+
+        elif self.hitbox_CHsClss.collidepoint(position):
+            self.name_entry_open = False
+            self.name_field_active = False
+            self.statGen_open = False
+            self.central_msg_key = "class"
+
+
+        elif self.hitbox_SpendSP.collidepoint(position):
+            self.name_entry_open = False
+            self.name_field_active = False
+            self.statGen_open = False
+            self.central_msg_key = "skill points"
+
+        elif self.hitbox_Feats.collidepoint(position):
+                self.name_entry_open = False
+                self.name_field_active = False
+                self.statGen_open = False
+                self.central_msg_key = "feats"
+
+        elif self.hitbox_Personality.collidepoint(position):
+                self.name_entry_open = False
+                self.name_field_active = False
+                self.statGen_open = False
+                self.central_msg_key = "personality"
+
+        elif self.hitbox_Spells.collidepoint(position):
+                self.name_entry_open = False
+                self.name_field_active = False
+                self.statGen_open = False
+                self.central_msg_key = "spells"
+
+        else:
+                self.name_entry_open = False
+                self.name_field_active = False
+                self.statGen_open = False
+                self.central_msg_key = "welcome"
 
         return self.return_button_rect.collidepoint(position)
     
@@ -722,21 +801,22 @@ class Character_Creation_Screen:
             self.ui_btn_StatGen_rect,
             self.ui_txt_StatGen_rect,
             (self.ui_btn_StatGen_rect.x, moving_name_inputF.bottom + 8))
-
-        self.StatGenHitBox = moving_ui_btn_StatGen_rect.copy()
+        self.hitbox_StatGen = moving_ui_btn_StatGen_rect.copy()
 
 
         moving_ui_btn_StdArray_rect, moving_ui_txt_StdArray_rect = self._position_button(
             self.ui_btn_StdArray_rect,
             self.ui_txt_StdArray_rect,
-            (moving_ui_btn_StatGen_rect.x, moving_ui_btn_StatGen_rect.bottom + 8),
-        )
+            (moving_ui_btn_StatGen_rect.x, moving_ui_btn_StatGen_rect.bottom + 8),)
+        self.hitbox_StdArray = moving_ui_btn_StdArray_rect.copy()
+
 
         moving_ui_btn_PntBy_rect, moving_ui_txt_PntBy_rect = self._position_button(
             self.ui_btn_PntBy_rect,
             self.ui_txt_PntBy_rect,
-            (moving_ui_btn_StdArray_rect.right + 4, moving_ui_btn_StdArray_rect.y),
-        )
+            (moving_ui_btn_StdArray_rect.right + 4, moving_ui_btn_StdArray_rect.y) )
+        self.hitbox_PntBy = moving_ui_btn_PntBy_rect.copy()
+        
 
         
         # Move Race below the stat-generation options when they are open.
@@ -747,49 +827,48 @@ class Character_Creation_Screen:
         moving_ui_btn_PkRace_rect, moving_ui_txt_PkRace_rect = self._position_button(
             self.ui_btn_PkRace_rect,
             self.ui_txt_PkRace_rect,
-            (moving_ui_btn_StatGen_rect.x, race_button_y),
-        )
+            (moving_ui_btn_StatGen_rect.x, race_button_y),)
+        self.hitbox_PkRace = moving_ui_btn_PkRace_rect.copy()
 
         
         # Moving button for Choose a Class
         moving_ui_btn_ChsClss_rect, moving_ui_txt_ChsClss_rect = self._position_button(
             self.ui_btn_ChsClss_rect,
             self.ui_txt_ChsClss_rect,
-            (moving_ui_btn_PkRace_rect.x, moving_ui_btn_PkRace_rect.bottom + 8),
-        )
+            (moving_ui_btn_PkRace_rect.x, moving_ui_btn_PkRace_rect.bottom + 8),)
+        self.hitbox_CHsClss = moving_ui_btn_ChsClss_rect.copy()
 
 
         # Moving button for Spend SP
         moving_ui_btn_SpendSP_rect, moving_ui_txt_SpendSP_rect = self._position_button(
             self.ui_btn_SpendSP_rect,
             self.ui_txt_SpendSP_rect,
-            (moving_ui_btn_ChsClss_rect.x, moving_ui_btn_ChsClss_rect.bottom + 8),
-        )
+            (moving_ui_btn_ChsClss_rect.x, moving_ui_btn_ChsClss_rect.bottom + 8),)
+        self.hitbox_SpendSP = moving_ui_btn_SpendSP_rect.copy()
 
 
         # Moving button for Starting Feats
         moving_ui_btn_StartingFeats_rect, moving_ui_txt_StartingFeats_rect = self._position_button(
             self.ui_btn_StartingFeats_rect,
             self.ui_txt_StartingFeats_rect,
-            (moving_ui_btn_SpendSP_rect.x, moving_ui_btn_SpendSP_rect.bottom + 8),
-        )
+            (moving_ui_btn_SpendSP_rect.x, moving_ui_btn_SpendSP_rect.bottom + 8),)
+        self.hitbox_Feats = moving_ui_btn_StartingFeats_rect.copy()
 
 
         # Moving button for Personality and Traits
         moving_ui_btn_PersonalityNTraits_rect, moving_ui_txt_PersonalityNTraits_rect = self._position_button(
             self.ui_btn_PersonalityNTraits_rect,
             self.ui_txt_PersonalityNTraits_rect,
-            (moving_ui_btn_StartingFeats_rect.x, moving_ui_btn_StartingFeats_rect.bottom + 8),
-        )
+            (moving_ui_btn_StartingFeats_rect.x, moving_ui_btn_StartingFeats_rect.bottom + 8),)
+        self.hitbox_Personality = moving_ui_btn_PersonalityNTraits_rect.copy()
 
 
         # Moving button for Select Spells
         moving_ui_btn_SelectSpells_rect, moving_ui_txt_SelectSpells_rect = self._position_button(
             self.ui_btn_SelectSpells_rect,
             self.ui_txt_SelectSpells_rect,
-            (moving_ui_btn_PersonalityNTraits_rect.x, moving_ui_btn_PersonalityNTraits_rect.bottom + 8),
-        )
-
+            (moving_ui_btn_PersonalityNTraits_rect.x, moving_ui_btn_PersonalityNTraits_rect.bottom + 8),)
+        self.hitbox_Spells = moving_ui_btn_SelectSpells_rect.copy()
 
         
         # Creating a text surface of the user input to be displayed
