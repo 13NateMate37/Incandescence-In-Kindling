@@ -221,3 +221,75 @@ The dictionary key must match the value assigned to central_msg_key exactly,
 including capitalization. For example, use "stats" in both places rather
 than "Stats" in the dictionary and "stats" in the click handler. Add another
 elif branch for each additional button, and set its matching message key there.
+
+
+Q: How can I make the Standard Array dice roll more visual, and where should
+the dice code go?
+
+A: Keep rolling rules separate from Pygame drawing. Put the 4d6/drop-lowest
+rule in scripts/dice_set_standard.py:
+
+    from .dice_class import Dice as D
+
+    def roll_4d6_drop_lowest():
+        dice = D(sides=6, die_amount=4).roll()
+        score = sum(sorted(dice)[1:])
+        return dice, score
+
+Import that function in character_creation_screen.py:
+
+    from scripts.dice_set_standard import roll_4d6_drop_lowest
+
+When the player starts the roll, call it six times and save the actual results.
+Do this in the click/selection logic, not in draw(), because draw() runs every
+frame:
+
+    self.final_rolls = [
+        roll_4d6_drop_lowest()
+        for _ in range(6)
+    ]
+    self.roll_started_at = pygame.time.get_ticks()
+
+Each result is a pair: the four individual die values and the score after
+dropping the lowest. Keep the saved results unchanged while animating.
+
+For a more visual 2D die, add this helper to the screen class. It draws a
+rounded square and the pips for the selected face, then rotates the surface
+around its center:
+
+    def draw_die(self, surface, value, center, angle=0):
+        size = 56
+        die_surface = pygame.Surface((size, size), pygame.SRCALPHA)
+        die_surface.fill(Colours.PARCHMENT)
+        pygame.draw.rect(
+            die_surface,
+            Colours.BROWN,
+            die_surface.get_rect(),
+            width=3,
+            border_radius=10,
+        )
+
+        pip_positions = {
+            1: [(28, 28)],
+            2: [(14, 14), (42, 42)],
+            3: [(14, 14), (28, 28), (42, 42)],
+            4: [(14, 14), (42, 14), (14, 42), (42, 42)],
+            5: [(14, 14), (42, 14), (28, 28), (14, 42), (42, 42)],
+            6: [(14, 14), (42, 14), (14, 28), (42, 28),
+                (14, 42), (42, 42)],
+        }
+
+        for pip_center in pip_positions[value]:
+            pygame.draw.circle(
+                die_surface, Colours.BLACK, pip_center, 4
+            )
+
+        rotated_die = pygame.transform.rotate(die_surface, angle)
+        rotated_rect = rotated_die.get_rect(center=center)
+        surface.blit(rotated_die, rotated_rect)
+
+During the animation, call draw_die() with temporary face values and changing
+positions/angles; after the animation duration, call it with the saved values
+from self.final_rolls and an angle of 0. Temporary values are only visual.
+Calculate and assign character scores from the saved final results, never from
+the changing animation values.
