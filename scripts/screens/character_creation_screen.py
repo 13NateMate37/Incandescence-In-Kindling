@@ -1,6 +1,7 @@
 import pygame
 
 from scripts.character_sheet import Character
+from scripts.dice import *
 from settings import Colours, HEIGHT, WIDTH
 
 
@@ -32,6 +33,7 @@ class Character_Creation_Screen:
         self._setup_center_panel_info_msgs()
         self._setup_name_entry_button()
         self._setup_stat_generation_buttons()
+        # self.draw_die()
         self._setup_PickYourRace_button()
         self._setup_ChooseAClass_button()
         self._setup_SpendSP_button()
@@ -351,7 +353,7 @@ class Character_Creation_Screen:
                 Colours.WHITE),
         
             "stats": self.header_font.render(
-                "Forge your structure.\n(hover over for more info)\n(click to proceed)",
+                "Forge your structure.\n(hover over for more info)",
                 True,
                 Colours.WHITE),
 
@@ -405,6 +407,16 @@ class Character_Creation_Screen:
                 Colours.WHITE),}
 
         self.central_msg_key = "welcome"
+
+
+
+    def _stat_generation_Std(self):
+
+        ready_msg = self.header_font.render(
+            "Ready to roll?",
+            True,
+            Colours.WHITE
+        )
 
 
 
@@ -658,6 +670,49 @@ class Character_Creation_Screen:
 
         return progress, current_tstamp, round(current_y)
 
+
+
+
+
+    def draw_die(self, surface, value, center, size = 36, angle=0):
+        die_surface = pygame.Surface((size, size), pygame.SRCALPHA)
+        
+        pygame.draw.rect(die_surface,
+                    Colours.PARCHMENT,
+                    die_surface.get_rect(),
+                    border_radius=max(4, size // 6))
+        
+        pygame.draw.rect(
+            die_surface,
+            Colours.BROWN,
+            die_surface.get_rect(),
+            width=max(1, size // 18),
+            border_radius=max(4, size // 6))
+
+        # Dot positions for each face, relative to the die's top-left corner.
+        pip_positions = {
+    1: [(0.5, 0.5)],
+    2: [(0.25, 0.25), (0.75, 0.75)],
+    3: [(0.25, 0.25), (0.5, 0.5), (0.75, 0.75)],
+    4: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.75), (0.75, 0.75)],
+    5: [(0.25, 0.25), (0.75, 0.25), (0.5, 0.5),
+        (0.25, 0.75), (0.75, 0.75)],
+    6: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.5), (0.75, 0.5),
+        (0.25, 0.75), (0.75, 0.75)],
+}
+
+        for x_ratio, y_ratio in pip_positions[value]:
+            pip_center = (round(x_ratio * size), round(y_ratio * size))
+            pygame.draw.circle(
+                die_surface,
+                Colours.BLACK,
+                pip_center,
+                max(2, size // 14),
+            )
+
+        rotated_die = pygame.transform.rotate(die_surface, angle)
+        rotated_rect = rotated_die.get_rect(center=center)
+        surface.blit(rotated_die, rotated_rect)
       
 
 
