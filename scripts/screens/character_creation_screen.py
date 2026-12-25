@@ -53,6 +53,9 @@ class Character_Creation_Screen:
         self.hitbox_Personality = self.ui_btn_PersonalityNTraits_rect.copy()
         self.hitbox_Spells = self.ui_btn_SelectSpells_rect.copy()
 
+
+
+
         # 'Is the field for the player to enter their character name' open
         self.name_entry_open = False
         # Attribute to store a millisecond value for animating 
@@ -60,10 +63,17 @@ class Character_Creation_Screen:
         # Snapshot the last tiome time stamp
         self.last_ms_stamp_name_entry = pygame.time.get_ticks()
 
-        # Stat Generation sub buttons
-
-        # Initalise closed
+        # Initalise the stat generation closed
         self.statGen_open = False
+
+
+        # Variables for the UI buttons to flash when clicked 
+        self.flash_button_rect = None
+        self.flash_started_at = 0
+        self.button_flash_duration = 100
+
+        
+
 
 
 
@@ -410,14 +420,6 @@ class Character_Creation_Screen:
 
 
 
-    def _stat_generation_Std(self):
-
-        ready_msg = self.header_font.render(
-            "Ready to roll?",
-            True,
-            Colours.WHITE
-        )
-
 
 
     def _make_sheet_header(self, name, text, topleft):
@@ -582,6 +584,14 @@ class Character_Creation_Screen:
 
 
 
+
+
+
+
+
+
+
+
     def button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
 
         # Makes the button body
@@ -614,8 +624,24 @@ class Character_Creation_Screen:
 
 
 
+    def _button_flash_on_click(self, button_rect):
+        self.flash_button_rect = button_rect.copy()
+        self.flash_started_at = pygame.time.get_ticks()
 
-    def start_trans_panel_fade(self):
+    def _button_flash_fill_colour(self, button_rect):
+        if (self.flash_button_rect == button_rect
+            and pygame.time.get_ticks() - self.flash_started_at
+            < self.button_flash_duration):
+            
+            return Colours.WHITE
+        return Colours.PARCHMENT
+
+
+
+
+
+
+    def _start_trans_panel_fade(self):
         # Change the fade state and record the first elapsed-time reference.
         self.trans_panel_surf_state = "fading"
         self.fade_start_time = pygame.time.get_ticks()
@@ -623,7 +649,7 @@ class Character_Creation_Screen:
 
 
 
-    def reset_trans_panel_fade(self):
+    def _reset_trans_panel_fade(self):
         # Restoring hidden state makes get_fade_alpha() return transparent.
         self.trans_panel_surf_state = "hidden"
         self.fade_start_time = None
@@ -631,7 +657,7 @@ class Character_Creation_Screen:
 
 
 
-    def get_fade_alpha(self):
+    def _get_fade_alpha(self):
         # Convert elapsed milliseconds into a progress value from 0 to 1,
         # then scale that progress to Pygame's 0-255 alpha range.
         if self.fade_start_time is None:
@@ -645,7 +671,13 @@ class Character_Creation_Screen:
 
 
 
-    def rect_animation(self, is_open, progress, prev_tstamp, start_y, end_y):
+
+
+
+
+
+
+    def _rect_animation(self, is_open, progress, prev_tstamp, start_y, end_y):
         # Snapshot the time
         current_tstamp = pygame.time.get_ticks()
 
@@ -674,7 +706,7 @@ class Character_Creation_Screen:
 
 
 
-    def draw_die(self, surface, value, center, size = 36, angle=0):
+    def _draw_die(self, surface, value, center, size = 36, angle=0):
         die_surface = pygame.Surface((size, size), pygame.SRCALPHA)
         
         pygame.draw.rect(die_surface,
@@ -716,7 +748,7 @@ class Character_Creation_Screen:
       
 
 
-    def handle_mouseclick(self, position):
+    def _handle_mouseclick(self, position):
 
         if self.hitbox_StatGen.collidepoint(position):
             self.statGen_open = not self.statGen_open
@@ -727,7 +759,9 @@ class Character_Creation_Screen:
             )
 
         elif self.statGen_open and self.hitbox_StdArray.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_StdArray)
             self.central_msg_key = "array_Std"
+
         elif self.statGen_open and self.hitbox_PntBy.collidepoint(position):
             self.central_msg_key = "array_PntBy"
 
@@ -792,7 +826,7 @@ class Character_Creation_Screen:
 
     
 
-    def take_input(self, event):
+    def _take_input(self, event):
         # Ignore all keyboard events unless the name field was clicked.
         if not self.name_field_active:
             return
@@ -832,7 +866,7 @@ class Character_Creation_Screen:
         # Setting up the animation effect
         # Very likely getting refactored
         # 3 Varaibles are assigned the output values of rect_animation 
-        new_progress, new_timestamp, animated_y = self.rect_animation(
+        new_progress, new_timestamp, animated_y = self._rect_animation(
             self.name_entry_open, # is_open
             self.name_entry_progress, # millisecond value 
             self.last_ms_stamp_name_entry, # last timestamp for it
@@ -995,7 +1029,11 @@ class Character_Creation_Screen:
         if self.statGen_open:
             self.button_helper(
                 self.trans_panel_surf,
-                moving_ui_btn_StdArray_rect)
+                moving_ui_btn_StdArray_rect,
+                fill_colour=self._button_flash_fill_colour(
+                    moving_ui_btn_StdArray_rect
+                ),
+                )
 
             self.trans_panel_surf.blit(
                 self.ui_txt_StdArray,
@@ -1229,5 +1267,5 @@ class Character_Creation_Screen:
         #     (self.xpfieldtest_rect.x, self.xpfieldtest_rect.y),
         # )
 
-        self.trans_panel_surf.set_alpha(self.get_fade_alpha())
+        self.trans_panel_surf.set_alpha(self._get_fade_alpha())
         screen.blit(self.trans_panel_surf, (0, 0))
