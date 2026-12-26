@@ -135,180 +135,141 @@ class Character_Creation_Screen:
 
 
 
+    def _make_ui_button(self, text, topleft, size):
+        text_surface = self.header_font.render(text, True, Colours.BLACK)
+        button_rect = pygame.Rect(topleft, size)
+        text_rect = text_surface.get_rect(center=button_rect.center)
+        return text_surface, button_rect, text_rect
+
+
     def _setup_name_entry_button(self):
-        # Static prompt setup; the player's changing text is rendered in draw().
-        # Creating a render object with inserted values
-        self.ui_txt_EntCharName = self.header_font.render(
+        (
+            self.ui_txt_EntCharName,
+            self.ui_btn_EntCharName_rect,
+            self.ui_txt_EntCharName_rect,
+        ) = self._make_ui_button(
             "Enter Character Name",
-            True,
-            Colours.BLACK,
+            (self.left_panel_rect.x + 7, self.left_panel_rect.y + 8),
+            (self.left_panel_rect.width - 14, 35),
         )
 
-        # Making the buttons areas
-        self.ui_btn_EntCharName_rect = pygame.Rect(
-            self.left_panel_rect.x + 7,
-            self.left_panel_rect.y + 8,
-            self.left_panel_rect.width - 14,
-            35,
-        )
-        
-        # Marking the text position
-        self.ui_txt_EntCharName_rect = self.ui_txt_EntCharName.get_rect(
-            center=self.ui_btn_EntCharName_rect.center)
-        
-        # Marking a rect for the inut window
         self.name_inputF_rect = pygame.Rect(
             self.ui_btn_EntCharName_rect.x,
             self.ui_btn_EntCharName_rect.bottom + 8,
             self.ui_btn_EntCharName_rect.width,
-            self.ui_btn_EntCharName_rect.height)
+            self.ui_btn_EntCharName_rect.height,
+        )
 
 
 
 
     def _setup_stat_generation_buttons(self):
-        # First create the render
-        # Attribute_name is equal to render()
-        self.ui_txt_StatGen = self.header_font.render(
-            "Stat Generation", True, Colours.BLACK)
-        # Now make the button area, which is an Attribute_rect 
-        # made with pygame.Rect, giving x, y, w, h 
-        self.ui_btn_StatGen_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x, # Root as far left as 
-            self.ui_btn_EntCharName_rect.bottom + 8, # Root as far down as  
-            self.ui_btn_EntCharName_rect.width, # As wide as 
-            self.ui_btn_EntCharName_rect.height) # As long as 
-        # Giving the render object a rectangle
-        # appending corrosponding render attribute with .get_rect()
-        self.ui_txt_StatGen_rect = self.ui_txt_StatGen.get_rect(
-            # Feeding a center value of the corrosponding btn rect
-            center =  self.ui_btn_StatGen_rect.center)
-            # Remember to call in init after 
+        (
+            self.ui_txt_StatGen,
+            self.ui_btn_StatGen_rect,
+            self.ui_txt_StatGen_rect,
+        ) = self._make_ui_button(
+            "Stat Generation",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_EntCharName_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
+        (
+            self.ui_txt_StdArray,
+            self.ui_btn_StdArray_rect,
+            self.ui_txt_StdArray_rect,
+        ) = self._make_ui_button(
+            "Standard",
+            (self.ui_btn_StatGen_rect.x, self.ui_btn_StatGen_rect.bottom + 8),
+            (141, 35),
+        )
+        (
+            self.ui_txt_PntBy,
+            self.ui_btn_PntBy_rect,
+            self.ui_txt_PntBy_rect,
+        ) = self._make_ui_button(
+            "Point Buy",
+            (self.ui_btn_StdArray_rect.x + 4, self.ui_btn_StatGen_rect.bottom + 8),
+            (141, 35),
+        )
 
-        # Sub button 1 rendered surface 
-        self.ui_txt_StdArray = self.header_font.render(
-            "Standard", True, Colours.BLACK)
-        # Sub button 1 rect
-        self.ui_btn_StdArray_rect = pygame.Rect(
-            self.ui_btn_StatGen_rect.x, # Root, as far left as 
-            self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as 
-            141,
-            35)
-        self.ui_txt_StdArray_rect = self.ui_txt_StdArray.get_rect(
-            center = self.ui_btn_StdArray_rect.center)
-        
-        # Sub button 2 rendered surface 
-        self.ui_txt_PntBy = self.header_font.render(
-            "Point Buy", True, Colours.BLACK)
-        # Sub button 2 rect
-        self.ui_btn_PntBy_rect = pygame.Rect(
-            self.ui_btn_StdArray_rect.x + 4, # Root, as far left as 
-            self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as 
-            141,
-            35)
-        self.ui_txt_PntBy_rect = self.ui_txt_PntBy.get_rect(
-            center = self.ui_btn_PntBy_rect.center) 
-
-        
-        
 
     def _setup_PickYourRace_button(self):
-        # First create the render
-        # Attribute_name is equal to render()
-        self.ui_txt_PkRace = self.header_font.render(
-            "Choose Race", True, Colours.BLACK)
-        # Now make the button area, which is an Attribute_rect 
-        # made with pygame.Rect, giving x, y, w, h 
-        self.ui_btn_PkRace_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x, # Root as far left as 
-            self.ui_btn_StatGen_rect.bottom + 8, # Root as far down as  
-            self.ui_btn_EntCharName_rect.width, # As wide as 
-            self.ui_btn_EntCharName_rect.height) # As long as 
-        # Giving the render object a rectangle
-        # appending corrosponding render attribute with .get_rect()
-        self.ui_txt_PkRace_rect = self.ui_txt_PkRace.get_rect(
-            # Feeding a center value of the corrosponding btn rect
-            center =  self.ui_btn_PkRace_rect.center)
-            # Remember to call in init after 
+        (
+            self.ui_txt_PkRace,
+            self.ui_btn_PkRace_rect,
+            self.ui_txt_PkRace_rect,
+        ) = self._make_ui_button(
+            "Choose Race",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_StatGen_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
 
     def _setup_ChooseAClass_button(self):
-        # First create the render
-        # Attribute_name is equal to render()
-        self.ui_txt_ChsClss = self.header_font.render(
-            "Choose Class", True, Colours.BLACK)
-        # Now make the button area, which is an Attribute_rect 
-        # made with pygame.Rect, giving x, y, w, h 
-        self.ui_btn_ChsClss_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x, # Root as far left as 
-            self.ui_btn_PkRace_rect.bottom + 8, # Root as far down as  
-            self.ui_btn_EntCharName_rect.width, # As wide as 
-            self.ui_btn_EntCharName_rect.height) # As long as 
-        # Giving the render object a rectangle
-        # appending corrosponding render attribute with .get_rect()
-        self.ui_txt_ChsClss_rect = self.ui_txt_ChsClss.get_rect(
-            # Feeding a center value of the corrosponding btn rect
-            center =  self.ui_btn_ChsClss_rect.center)
-            # Remember to call in init after
-            # You keep forgetting to call it in init mate
-        
+        (
+            self.ui_txt_ChsClss,
+            self.ui_btn_ChsClss_rect,
+            self.ui_txt_ChsClss_rect,
+        ) = self._make_ui_button(
+            "Choose Class",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_PkRace_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
     def _setup_SpendSP_button(self):
-        self.ui_txt_SpendSP = self.header_font.render(
-            "Spend Skill Points", True, Colours.BLACK)
-        self.ui_btn_SpendSP_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x,
-            self.ui_btn_ChsClss_rect.bottom + 8,
-            self.ui_btn_EntCharName_rect.width,
-            self.ui_btn_EntCharName_rect.height)
-        self.ui_txt_SpendSP_rect = self.ui_txt_SpendSP.get_rect(
-            center=self.ui_btn_SpendSP_rect.center)
+        (
+            self.ui_txt_SpendSP,
+            self.ui_btn_SpendSP_rect,
+            self.ui_txt_SpendSP_rect,
+        ) = self._make_ui_button(
+            "Spend Skill Points",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_ChsClss_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
 
     def _setup_StartingFeats_button(self):
-        self.ui_txt_StartingFeats = self.header_font.render(
-            "Starting Feats", True, Colours.BLACK)
-        self.ui_btn_StartingFeats_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x,
-            self.ui_btn_SpendSP_rect.bottom + 8,
-            self.ui_btn_EntCharName_rect.width,
-            self.ui_btn_EntCharName_rect.height)
-        self.ui_txt_StartingFeats_rect = self.ui_txt_StartingFeats.get_rect(
-            center=self.ui_btn_StartingFeats_rect.center)
-
+        (
+            self.ui_txt_StartingFeats,
+            self.ui_btn_StartingFeats_rect,
+            self.ui_txt_StartingFeats_rect,
+        ) = self._make_ui_button(
+            "Starting Feats",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_SpendSP_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
     def _setup_PersonalityNTraits_button(self):
-        self.ui_txt_PersonalityNTraits = self.header_font.render(
-            "Personality & Traits", True, Colours.BLACK)
-        self.ui_btn_PersonalityNTraits_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x,
-            self.ui_btn_StartingFeats_rect.bottom + 8,
-            self.ui_btn_EntCharName_rect.width,
-            self.ui_btn_EntCharName_rect.height)
-        self.ui_txt_PersonalityNTraits_rect = self.ui_txt_PersonalityNTraits.get_rect(
-            center=self.ui_btn_PersonalityNTraits_rect.center)
-
+        (
+            self.ui_txt_PersonalityNTraits,
+            self.ui_btn_PersonalityNTraits_rect,
+            self.ui_txt_PersonalityNTraits_rect,
+        ) = self._make_ui_button(
+            "Personality & Traits",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_StartingFeats_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
     def _setup_SelectSpells_button(self):
-        self.ui_txt_SelectSpells = self.header_font.render(
-            "Select Spells", True, Colours.BLACK)
-        self.ui_btn_SelectSpells_rect = pygame.Rect(
-            self.ui_btn_EntCharName_rect.x,
-            self.ui_btn_PersonalityNTraits_rect.bottom + 8,
-            self.ui_btn_EntCharName_rect.width,
-            self.ui_btn_EntCharName_rect.height)
-        self.ui_txt_SelectSpells_rect = self.ui_txt_SelectSpells.get_rect(
-            center=self.ui_btn_SelectSpells_rect.center)
+        (
+            self.ui_txt_SelectSpells,
+            self.ui_btn_SelectSpells_rect,
+            self.ui_txt_SelectSpells_rect,
+        ) = self._make_ui_button(
+            "Select Spells",
+            (self.ui_btn_EntCharName_rect.x, self.ui_btn_PersonalityNTraits_rect.bottom + 8),
+            self.ui_btn_EntCharName_rect.size,
+        )
 
 
 
@@ -853,7 +814,7 @@ class Character_Creation_Screen:
             )
 
 
-        # This for loop is loop is using temporary variable names to 
+        # This for loop is using temporary variable names to 
         # iterate over the provided tuple
         for short_name, ability_name in (
             ("str", "Strength"),
@@ -1247,7 +1208,7 @@ class Character_Creation_Screen:
             True,
             Colours.BLACK)
 
-        self._draw_character_sheet(name_on_sheet)
+        
 
 
         # Bliting the Return to Menu text to the corrospsonding surface
@@ -1270,7 +1231,7 @@ class Character_Creation_Screen:
 
 
         self.trans_panel_surf.blit(self.sheet_panel_surf, self.sheet_panel_rect)
-
+        self._draw_character_sheet(name_on_sheet)
         self._draw_sheet_headers()
         self._draw_center_panel_msgs()
 
