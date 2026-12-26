@@ -14,7 +14,6 @@ class Character_Creation_Screen:
         # trans_panel collects the interface and receives the fade alpha.
         # SRCALPHA allows it to store partial transparency for fading.
         self.trans_panel_surf = pygame.Surface((WIDTH, HEIGHT), pygame.SRCALPHA)
-        self.trans_panel_surf_state = "hidden"
         self.fade_length = 300
         self.fade_start_time = None
 
@@ -159,6 +158,7 @@ class Character_Creation_Screen:
             self.ui_btn_EntCharName_rect.width,
             self.ui_btn_EntCharName_rect.height,
         )
+        self.hitbox_name_inputF = self.name_inputF_rect.copy()
 
 
 
@@ -385,7 +385,6 @@ class Character_Creation_Screen:
         # and label_surf is the separate transparent Surface for this UI label.
         surface = self.sheet_headerfont.render(text, True, Colours.BLACK)
         rect = surface.get_rect(topleft=topleft)
-        label_surf = pygame.Surface(rect.size, pygame.SRCALPHA)
 
         # setattr creates attributes from strings. For name="race", this creates
         # race_header, race_header_rect, and race_header_surf.
@@ -395,7 +394,6 @@ class Character_Creation_Screen:
 
         setattr(self, f"{name}_header", surface)
         setattr(self, f"{name}_header_rect", rect)
-        setattr(self, f"{name}_header_surf", label_surf)
 
         # Return the Rect so later elements can place themselves relative to it.
         # Relative placement keeps the layout connected when panel coordinates
@@ -510,10 +508,8 @@ class Character_Creation_Screen:
             ("ref_save", "Rflx Save:"),
             ("will_save", "Will Save:"),
             ("spell_resist", "Magic Resist:"),
-            ("base_atk_bonus", "BAB:"),
-            ("cmb", "CMB:"),
-            ("cmd", "CMD:"),
-        )
+            ("base_atk_bonus", "BAB:"))
+        
         for name, text in combat_headers:
             # These labels currently have only rendered text; Rect positioning
             # can be added later using the same pattern as the sheet headers.
@@ -594,7 +590,6 @@ class Character_Creation_Screen:
 
     def _start_trans_panel_fade(self):
         # Change the fade state and record the first elapsed-time reference.
-        self.trans_panel_surf_state = "fading"
         self.fade_start_time = pygame.time.get_ticks()
 
 
@@ -602,7 +597,6 @@ class Character_Creation_Screen:
 
     def _reset_trans_panel_fade(self):
         # Restoring hidden state makes get_fade_alpha() return transparent.
-        self.trans_panel_surf_state = "hidden"
         self.fade_start_time = None
 
 
@@ -659,30 +653,20 @@ class Character_Creation_Screen:
             self.character_name,
             True,
             Colours.BLACK)
-        
-        # if name_entry_progress is greater than 0 or
-        # character name stripped of blankspace is True
-        # Meaning its becoming visible
-        if self.name_entry_progress > 0 or self.character_name.strip():
+
+        has_name = bool(self.character_name.strip())
+        show_input = self.name_entry_progress > 0 or has_name
+        show_prompt = not has_name or self.name_entry_progress > 0
+
+        if show_input:
             # Draw a rect
             self.button_helper(
                 self.trans_panel_surf,
                 moving_name_inputF,
                 inputF_colour,
             )
-       
-        # If the character name with space stripped out isn't bank
-        if not self.character_name.strip():
-            # UI prompt is fully opaque
-            EntCharName_alpha = 255
-        # charcter name being empty 
-        else:                     
-            EntCharName_alpha = int(self.name_entry_progress * 255)
 
-        # Draw EntCharName components if they're not full translucent
-        if EntCharName_alpha > 0:
-
-            # Drawing the button rect around "Enter Character Name"
+        if show_prompt:
             self.button_helper(self.trans_panel_surf,
                                self.ui_btn_EntCharName_rect,
                                fill_colour=self._button_flash_fill_colour(
@@ -786,7 +770,7 @@ class Character_Creation_Screen:
     def _draw_sheet_headers(self): 
         for header_name in (
             "name", "lvl","xp", "race", "class", "alignment", "deity", "size", 
-            "str","dex", "con", "int", "wis","cha"):
+            "str","dex", "con", "int", "wis","cha", "cmb", "cmd"):
             # getattr reads attributes dynamically: "name" becomes
             # self.name_header and "name_header_rect".
             # The f-string below changes only the suffix used to build each
@@ -896,7 +880,7 @@ class Character_Creation_Screen:
                 "name" if self.name_entry_open else "welcome"
             )
 
-        elif self.name_entry_open and self.name_inputF_rect.collidepoint(position):
+        elif self.name_entry_open and self.hitbox_name_inputF.collidepoint(position):
             self.name_field_active = True
             self.central_msg_key = "name"
 
@@ -948,7 +932,10 @@ class Character_Creation_Screen:
                 self.statGen_open = False
                 self.central_msg_key = "welcome"
 
-        return self.return_button_rect.collidepoint(position)
+        clicked_return = self.return_button_rect.collidepoint(position)
+        if clicked_return:
+            self._button_flash_on_click(self.return_button_rect)
+        return clicked_return
     
 
     
@@ -1012,6 +999,7 @@ class Character_Creation_Screen:
         # Making a moving window for name input
         moving_name_inputF = self.name_inputF_rect.copy()
         moving_name_inputF.y = animated_y
+        self.hitbox_name_inputF = moving_name_inputF.copy()
 
 
         # Moving button for Stat Generation
@@ -1197,8 +1185,15 @@ class Character_Creation_Screen:
                                moving_ui_btn_SelectSpells_rect))
         self.trans_panel_surf.blit(self.ui_txt_SelectSpells, moving_ui_txt_SelectSpells_rect)
 
-            
 
+            
+        # Bliting the Return to Menu text to the corrospsonding surface
+        self.return_button_surf.blit(self.return_text, self.return_text_rect)
+        if self._button_flash_fill_colour(self.return_button_rect) == Colours.WHITE:
+            pygame.draw.rect(self.trans_panel_surf,
+                             Colours.WHITE,
+                             self.return_button_rect,
+                             border_radius= 8)
 
 
 
@@ -1211,8 +1206,7 @@ class Character_Creation_Screen:
         
 
 
-        # Bliting the Return to Menu text to the corrospsonding surface
-        self.return_button_surf.blit(self.return_text, self.return_text_rect)
+       
 
         # Bliting the return buttons visual surface at the rectangle position
         self.trans_panel_surf.blit(self.return_button_surf, self.return_button_rect)
@@ -1220,12 +1214,7 @@ class Character_Creation_Screen:
 
 
 
-
-
-
         self.trans_panel_surf.blit(self.center_panel_surf, self.center_panel_rect)
-
-
 
 
 
