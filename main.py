@@ -121,7 +121,7 @@ class Game:
                     # Change screen state to the value of new screen 
                     self.current_screen = self.new_screen
                     if self.new_screen == "character creation":
-                        self.CHARACTER_CREATION.reset_trans_panel_fade()
+                        self.CHARACTER_CREATION._reset_trans_panel_fade()
                     
                     # Change fade state to in
                     self.fade_state = "in"
@@ -138,7 +138,7 @@ class Game:
 
                 if current_opacity <= 0:
                     if self.new_screen == "character creation":
-                        self.CHARACTER_CREATION.start_trans_panel_fade()
+                        self.CHARACTER_CREATION._start_trans_panel_fade()
                    
                     # Breaks the loop 
                     self.screen_change = False
@@ -187,7 +187,7 @@ class Game:
                     # if the screen is character creation
                     elif self.current_screen == "character creation":
                         # Pass the input to character creation screen click handler
-                        if self.CHARACTER_CREATION.handle_mouseclick(event.pos):
+                        if self.CHARACTER_CREATION._handle_mouseclick(event.pos):
                             # If the handler returns true on the return button rect
                             # the fader is instigated to main menu
                             self.start_fade("main menu")
@@ -196,7 +196,7 @@ class Game:
                 
                 # pass the input to the screens event handler
                 elif event.type == pygame.KEYDOWN and self.current_screen == "character creation":
-                    self.CHARACTER_CREATION.take_input(event)
+                    self.CHARACTER_CREATION._take_input(event)
 
 
             self.draw_current_screen()
