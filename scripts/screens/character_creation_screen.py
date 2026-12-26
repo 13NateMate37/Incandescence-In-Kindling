@@ -751,6 +751,7 @@ class Character_Creation_Screen:
     def _handle_mouseclick(self, position):
 
         if self.hitbox_StatGen.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_StatGen)
             self.statGen_open = not self.statGen_open
             self.name_entry_open = False
             self.name_field_active = False
@@ -763,10 +764,13 @@ class Character_Creation_Screen:
             self.central_msg_key = "array_Std"
 
         elif self.statGen_open and self.hitbox_PntBy.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_PntBy)
             self.central_msg_key = "array_PntBy"
 
 
+
         elif self.ui_btn_EntCharName_rect.collidepoint(position):
+            self._button_flash_on_click(self.ui_btn_EntCharName_rect)
             self.name_entry_open = not self.name_entry_open
             self.statGen_open = False
             self.name_field_active = False
@@ -779,12 +783,14 @@ class Character_Creation_Screen:
             self.central_msg_key = "name"
 
         elif self.hitbox_PkRace.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_PkRace)
             self.name_entry_open = False
             self.name_field_active = False
             self.statGen_open = False
             self.central_msg_key = "race"
 
         elif self.hitbox_CHsClss.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_CHsClss)
             self.name_entry_open = False
             self.name_field_active = False
             self.statGen_open = False
@@ -792,24 +798,28 @@ class Character_Creation_Screen:
 
 
         elif self.hitbox_SpendSP.collidepoint(position):
+            self._button_flash_on_click(self.hitbox_SpendSP)
             self.name_entry_open = False
             self.name_field_active = False
             self.statGen_open = False
             self.central_msg_key = "skill points"
 
         elif self.hitbox_Feats.collidepoint(position):
+                self._button_flash_on_click(self.hitbox_Feats)
                 self.name_entry_open = False
                 self.name_field_active = False
                 self.statGen_open = False
                 self.central_msg_key = "feats"
 
         elif self.hitbox_Personality.collidepoint(position):
+                self._button_flash_on_click(self.hitbox_Personality)
                 self.name_entry_open = False
                 self.name_field_active = False
                 self.statGen_open = False
                 self.central_msg_key = "personality"
 
         elif self.hitbox_Spells.collidepoint(position):
+                self._button_flash_on_click(self.hitbox_Spells)
                 self.name_entry_open = False
                 self.name_field_active = False
                 self.statGen_open = False
@@ -991,7 +1001,10 @@ class Character_Creation_Screen:
 
             # Drawing the button rect around "Enter Character Name"
             self.button_helper(self.trans_panel_surf,
-                               self.ui_btn_EntCharName_rect,)
+                               self.ui_btn_EntCharName_rect,
+                               fill_colour=self._button_flash_fill_colour(
+                                   self.ui_btn_EntCharName_rect
+                               ))
   
             # Bliting "Enter Character Name" to the trans panel
             self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
@@ -1018,7 +1031,10 @@ class Character_Creation_Screen:
         # Drawing the Stat Generation button
         self.button_helper(
             self.trans_panel_surf,
-            moving_ui_btn_StatGen_rect) 
+            moving_ui_btn_StatGen_rect,
+            fill_colour=self._button_flash_fill_colour(
+                moving_ui_btn_StatGen_rect
+            )) 
         
         # Applying the ui txt
         self.trans_panel_surf.blit(
