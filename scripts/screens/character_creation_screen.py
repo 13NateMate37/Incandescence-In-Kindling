@@ -18,12 +18,16 @@ class Character_Creation_Screen:
         self.fade_length = 300
         self.fade_start_time = None
 
+
+
         self.NEW_CHARACTER = Character()
         self.character_name = ""
         self.name_field_active = False
         self.race = ""
         self.class_name = ""
         self.character_level = 1
+
+
 
         # __init__ describes the setup order; implementation is divided below.
         # This is "separation of concerns": construction is organized by
@@ -44,6 +48,7 @@ class Character_Creation_Screen:
         self._setup_character_sheet()
 
 
+
         # Hitbox section
         self.hitbox_StatGen = self.ui_btn_StatGen_rect.copy()
         self.hitbox_PkRace = self.ui_btn_PkRace_rect.copy()
@@ -55,25 +60,21 @@ class Character_Creation_Screen:
 
 
 
-
         # 'Is the field for the player to enter their character name' open
         self.name_entry_open = False
         # Attribute to store a millisecond value for animating 
         self.name_entry_progress = 0.0
         # Snapshot the last tiome time stamp
         self.last_ms_stamp_name_entry = pygame.time.get_ticks()
-
         # Initalise the stat generation closed
         self.statGen_open = False
+
 
 
         # Variables for the UI buttons to flash when clicked 
         self.flash_button_rect = None
         self.flash_started_at = 0
         self.button_flash_duration = 100
-
-        
-
 
 
 
@@ -129,8 +130,7 @@ class Character_Creation_Screen:
             self.sheet_panel_surf,
             Colours.PARCHMENT,
             self.sheet_panel_surf.get_rect(),
-            border_radius=12,
-        )
+            border_radius=12)
 
 
 
@@ -155,7 +155,6 @@ class Character_Creation_Screen:
         # Marking the text position
         self.ui_txt_EntCharName_rect = self.ui_txt_EntCharName.get_rect(
             center=self.ui_btn_EntCharName_rect.center)
-
         
         # Marking a rect for the inut window
         self.name_inputF_rect = pygame.Rect(
@@ -198,7 +197,6 @@ class Character_Creation_Screen:
         self.ui_txt_StdArray_rect = self.ui_txt_StdArray.get_rect(
             center = self.ui_btn_StdArray_rect.center)
         
-
         # Sub button 2 rendered surface 
         self.ui_txt_PntBy = self.header_font.render(
             "Point Buy", True, Colours.BLACK)
@@ -340,8 +338,7 @@ class Character_Creation_Screen:
             Colours.WHITE,
         )
         self.return_text_rect = self.return_text.get_rect(
-            center=self.return_button_surf.get_rect().center
-        )
+            center=self.return_button_surf.get_rect().center)
 
 
 
@@ -421,7 +418,6 @@ class Character_Creation_Screen:
 
 
 
-
     def _make_sheet_header(self, name, text, topleft):
         # One call performs the repeated header operations.
         # surface is the rendered pixels, rect is its position and size,
@@ -435,6 +431,7 @@ class Character_Creation_Screen:
         # This is advanced/dynamic but less visible than explicit assignments.
         # Argements order, Object (The self), Name (As a str) and Values 
         # (Passing in the preconstructed variable)
+
         setattr(self, f"{name}_header", surface)
         setattr(self, f"{name}_header_rect", rect)
         setattr(self, f"{name}_header_surf", label_surf)
@@ -455,7 +452,6 @@ class Character_Creation_Screen:
             "Character Name:",
             (self.sheet_panel_rect.x + 10, self.sheet_panel_rect.y + 10),
         )
-
         self.lvl_header_rect = self._make_sheet_header(
             "lvl",
             "Level:",
@@ -466,7 +462,6 @@ class Character_Creation_Screen:
             True,
             Colours.BLACK,
         )
-
         self.xp_header_rect = self._make_sheet_header(
             "xp",
             "XP:",
@@ -484,7 +479,6 @@ class Character_Creation_Screen:
         #     self.xpfieldtest_rect.size,
         #     pygame.SRCALPHA,
         # )
-
         self.race_header_rect = self._make_sheet_header(
             "race",
             "Race:",
@@ -510,7 +504,6 @@ class Character_Creation_Screen:
             "Alignment:",
             (self.class_header_rect.x + 10, self.class_header_rect.y + 40),
         )
-
         # The tuple supplies short names and text. Each item still receives an
         # explicitly calculated position in the loop.
         ability_y = self.class_header_rect.y + 90
@@ -520,8 +513,7 @@ class Character_Creation_Screen:
             ("con", "CON:", ability_y),
             ("int", "INT:", ability_y),
             ("wis", "WIS:", ability_y),
-            ("cha", "CHA:", ability_y),
-        )
+            ("cha", "CHA:", ability_y),)
         # Tuple unpacking separates one tuple into named variables. This line
         # turns ("str", "STR:", ability_y) into name, text, and y respectively.
         for index, (name, text, y) in enumerate(ability_score_pos):
@@ -530,7 +522,6 @@ class Character_Creation_Screen:
                 text,
                 (self.sheet_panel_rect.x + 40 + index * 65, y),
             )
-
         # zip pairs names with labels by list position. "hp" receives "HP:",
         # "ac" receives "AC:", and so on.
         primary_stats = (
@@ -624,6 +615,7 @@ class Character_Creation_Screen:
 
 
 
+
     def _button_flash_on_click(self, button_rect):
         self.flash_button_rect = button_rect.copy()
         self.flash_started_at = pygame.time.get_ticks()
@@ -635,8 +627,6 @@ class Character_Creation_Screen:
             
             return Colours.WHITE
         return Colours.PARCHMENT
-
-
 
 
 
@@ -671,12 +661,6 @@ class Character_Creation_Screen:
 
 
 
-
-
-
-
-
-
     def _rect_animation(self, is_open, progress, prev_tstamp, start_y, end_y):
         # Snapshot the time
         current_tstamp = pygame.time.get_ticks()
@@ -705,6 +689,97 @@ class Character_Creation_Screen:
 
 
 
+    def _draw_name_entry(self, moving_name_inputF):
+        # Storing a condition for the colour in a variable
+        inputF_colour = (Colours.WHITE if self.name_field_active else Colours.PARCHMENT)
+
+        # Creating a text surface of the user input to be displayed
+        typed_name = self.header_font.render(
+            self.character_name,
+            True,
+            Colours.BLACK)
+        
+        # if name_entry_progress is greater than 0 or
+        # character name stripped of blankspace is True
+        # Meaning its becoming visible
+        if self.name_entry_progress > 0 or self.character_name.strip():
+            # Draw a rect
+            self.button_helper(
+                self.trans_panel_surf,
+                moving_name_inputF,
+                inputF_colour,
+            )
+       
+        # If the character name with space stripped out isn't bank
+        if not self.character_name.strip():
+            # UI prompt is fully opaque
+            EntCharName_alpha = 255
+        # charcter name being empty 
+        else:                     
+            EntCharName_alpha = int(self.name_entry_progress * 255)
+
+        # Draw EntCharName components if they're not full translucent
+        if EntCharName_alpha > 0:
+
+            # Drawing the button rect around "Enter Character Name"
+            self.button_helper(self.trans_panel_surf,
+                               self.ui_btn_EntCharName_rect,
+                               fill_colour=self._button_flash_fill_colour(
+                                   self.ui_btn_EntCharName_rect))
+
+            # Bliting "Enter Character Name" to the trans panel
+            self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
+
+        # making a variable that stores a calculation result
+        # the moving input field's y value plus,
+        name_inputF_txt_y = moving_name_inputF.y + (
+            # , the moving input fields length minus the render objects length,
+            moving_name_inputF.height - typed_name.get_height()
+        ) // 2 + 3 # , floor divided by 2, plus 3 
+
+        # drawing the user entered name,
+        self.trans_panel_surf.blit(
+            typed_name,
+            # where this x,y pair calculate
+            (moving_name_inputF.x + 20, name_inputF_txt_y))
+
+
+
+    def _draw_center_panel_msgs(self):
+        # Setting the position of the msg
+        positioning = (self.center_panel_rect.x + 10,self.center_panel_rect.y + 10 )
+        # Using matching dictionary key with a conditional toggle 
+        base_key = "stats" if self.statGen_open else self.central_msg_key
+        # Declaring the message using the key 
+        base_msg = self.center_panel_info_msgs[base_key]
+        # blit to the screen
+        self.trans_panel_surf.blit(base_msg, positioning)
+
+        # If statGen open is not True
+        if not self.statGen_open:
+            # Return nothing
+            return
+
+        # Toggle for displaying msgs on mouse hovering other  
+        hover_key = None
+        # Storing mouse position 
+        mouse_position = pygame.mouse.get_pos()
+
+        # if/else for seeing the hover key on mouse pos
+        if self.hitbox_StdArray.collidepoint(mouse_position):
+            hover_key = "array_Std"
+        elif self.hitbox_PntBy.collidepoint(mouse_position):
+            hover_key = "array_PntBy"
+
+        # Displaying the set key messages
+        if hover_key is not None:
+            hover_msg = self.center_panel_info_msgs[hover_key]
+            hover_pos = (positioning[0],
+                         positioning[1] + + base_msg.get_height() + 8)    
+            self.trans_panel_surf.blit(hover_msg, hover_pos)
+
+
+
 
     def _draw_die(self, surface, value, center, size = 36, angle=0):
         die_surface = pygame.Surface((size, size), pygame.SRCALPHA)
@@ -730,8 +805,7 @@ class Character_Creation_Screen:
     5: [(0.25, 0.25), (0.75, 0.25), (0.5, 0.5),
         (0.25, 0.75), (0.75, 0.75)],
     6: [(0.25, 0.25), (0.75, 0.25), (0.25, 0.5), (0.75, 0.5),
-        (0.25, 0.75), (0.75, 0.75)],
-}
+        (0.25, 0.75), (0.75, 0.75)]}
 
         for x_ratio, y_ratio in pip_positions[value]:
             pip_center = (round(x_ratio * size), round(y_ratio * size))
@@ -741,11 +815,96 @@ class Character_Creation_Screen:
                 pip_center,
                 max(2, size // 14),
             )
-
         rotated_die = pygame.transform.rotate(die_surface, angle)
         rotated_rect = rotated_die.get_rect(center=center)
         surface.blit(rotated_die, rotated_rect)
-      
+
+
+
+
+    def _draw_sheet_headers(self): 
+        for header_name in (
+            "name", "lvl","xp", "race", "class", "alignment", "deity", "size", 
+            "str","dex", "con", "int", "wis","cha"):
+            # getattr reads attributes dynamically: "name" becomes
+            # self.name_header and "name_header_rect".
+            # The f-string below changes only the suffix used to build each
+            # attribute name, allowing one loop to serve all similar headers.
+            header = getattr(self, f"{header_name}_header")
+            rect = getattr(self, f"{header_name}_header_rect")
+            self.trans_panel_surf.blit(header, rect)
+
+
+    def _draw_character_sheet(self,name_on_sheet):
+        # Values sit 20 pixels below their labels; size also shifts right by
+        # 10 pixels, while every tuple can contain a different offset.
+        header_rect_offsets = (
+            (self.name_header_rect, 0),
+            (self.race_header_rect, 0),
+            (self.class_header_rect, 0),
+            (self.size_header_rect, 10),
+            (self.deity_header_rect, 0),
+            (self.alignment_header_rect, 0),
+        )
+        for header_rect, x_offset in header_rect_offsets:
+            self.trans_panel_surf.blit(
+                name_on_sheet,
+                (header_rect.x + x_offset, header_rect.y + 20),
+            )
+
+
+        # This for loop is loop is using temporary variable names to 
+        # iterate over the provided tuple
+        for short_name, ability_name in (
+            ("str", "Strength"),
+            ("dex", "Dexterity"),
+            ("con", "Constitution"),
+            ("int", "Intelligence"),
+            ("wis", "Wisdom"),
+            ("cha", "Charisma")):
+            # This local variable's values are being set by getting the values of the 
+            # header rects generated above of the same name 
+            # (It must exist for getattr to get a value)
+            header_rect = getattr(self, f"{short_name}_header_rect")
+            # The boarders rect, dynamically fed as the for loop feeds
+            # short name to header_rect
+            box_rect = pygame.Rect(
+                header_rect.x - 8,
+                header_rect.bottom + 4,
+                44,
+                28
+            )
+            # Width 1 gets you just the outline
+            pygame.draw.rect(self.trans_panel_surf, Colours.BLACK, box_rect, width=1)
+
+            # This variable is being set by using ability name as a key to an instance
+            # of the characters ability score value
+            score = self.NEW_CHARACTER.ability_scores[ability_name]
+            # Base value for a None detection, other text of the valur of score
+            score_text = "--" if score is None else str(score)
+            # Making a render object
+            score_surface = self.sheet_infofont.render(
+                score_text, True, Colours.BLACK
+            )
+            # Blitting the render
+            self.trans_panel_surf.blit(
+                score_surface,
+                score_surface.get_rect(
+                    center=box_rect.center))
+
+
+        self.trans_panel_surf.blit(
+            self.lvl,
+            (self.lvl_header_rect.x + 36, self.lvl_header_rect.y))
+
+
+
+
+
+
+    """
+    The following methods handle user input
+    """
 
 
     def _handle_mouseclick(self, position):
@@ -766,8 +925,6 @@ class Character_Creation_Screen:
         elif self.statGen_open and self.hitbox_PntBy.collidepoint(position):
             self._button_flash_on_click(self.hitbox_PntBy)
             self.central_msg_key = "array_PntBy"
-
-
 
         elif self.ui_btn_EntCharName_rect.collidepoint(position):
             self._button_flash_on_click(self.ui_btn_EntCharName_rect)
@@ -795,7 +952,6 @@ class Character_Creation_Screen:
             self.name_field_active = False
             self.statGen_open = False
             self.central_msg_key = "class"
-
 
         elif self.hitbox_SpendSP.collidepoint(position):
             self._button_flash_on_click(self.hitbox_SpendSP)
@@ -849,6 +1005,13 @@ class Character_Creation_Screen:
 
 
 
+
+
+    """
+    The following method draws the elements to the screen
+    """
+
+
     def draw(self, screen):
         """
         The following displays the background image, and surface used to control 
@@ -867,12 +1030,7 @@ class Character_Creation_Screen:
 
 
 
-        """
-        The following is for the Enter Character Name Button and it's components 
-        """
-        # Storing a condition for the colour in a variable
-        inputF_colour = (Colours.WHITE if self.name_field_active else Colours.PARCHMENT)
-
+    
         # Setting up the animation effect
         # Very likely getting refactored
         # 3 Varaibles are assigned the output values of rect_animation 
@@ -969,63 +1127,8 @@ class Character_Creation_Screen:
             (moving_ui_btn_PersonalityNTraits_rect.x, moving_ui_btn_PersonalityNTraits_rect.bottom + 8),)
         self.hitbox_Spells = moving_ui_btn_SelectSpells_rect.copy()
 
-        
-        # Creating a text surface of the user input to be displayed
-        typed_name = self.header_font.render(
-            self.character_name,
-            True,
-            Colours.BLACK)
-        
-        # if name_entry_progress is greater than 0 or
-        # character name stripped of blankspace is True
-        # Meaning its becoming visible
-        if self.name_entry_progress > 0 or self.character_name.strip():
-            # Draw a rect
-            self.button_helper(
-                self.trans_panel_surf,
-                moving_name_inputF,
-                inputF_colour,
-            )
-
-
-        # If the character name with space stripped out isn't bank
-        if not self.character_name.strip():
-            # UI prompt is fully opaque
-            EntCharName_alpha = 255
-        # charcter name being empty 
-        else:                     
-            EntCharName_alpha = int(self.name_entry_progress * 255)
-
-        # Draw EntCharName components if they're not full translucent
-        if EntCharName_alpha > 0:
-
-            # Drawing the button rect around "Enter Character Name"
-            self.button_helper(self.trans_panel_surf,
-                               self.ui_btn_EntCharName_rect,
-                               fill_colour=self._button_flash_fill_colour(
-                                   self.ui_btn_EntCharName_rect
-                               ))
-  
-            # Bliting "Enter Character Name" to the trans panel
-            self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
-
-
-
-
-        # making a variable that stores a calculation result
-        # the moving input field's y value plus,
-        name_inputF_txt_y = moving_name_inputF.y + (
-            # , the moving input fields length minus the render objects length,
-            moving_name_inputF.height - typed_name.get_height()
-        ) // 2 + 3 # , floor divided by 2, plus 3 
-
-        # drawing the user entered name,
-        self.trans_panel_surf.blit(
-            typed_name,
-            # where this x,y pair calculate
-            (moving_name_inputF.x + 20, name_inputF_txt_y))
-
-
+    
+        self._draw_name_entry(moving_name_inputF)
 
 
         # Drawing the Stat Generation button
@@ -1033,44 +1136,45 @@ class Character_Creation_Screen:
             self.trans_panel_surf,
             moving_ui_btn_StatGen_rect,
             fill_colour=self._button_flash_fill_colour(
-                moving_ui_btn_StatGen_rect
-            )) 
+                moving_ui_btn_StatGen_rect)) 
         
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_StatGen, # Surface youre bliting
             moving_ui_txt_StatGen_rect) # target position
 
-
+        # If statGen open is True
         if self.statGen_open:
+            # For the Standard button
             self.button_helper(
-                self.trans_panel_surf,
-                moving_ui_btn_StdArray_rect,
-                fill_colour=self._button_flash_fill_colour(
-                    moving_ui_btn_StdArray_rect
-                ),
-                )
+                self.trans_panel_surf, # Apply the button to the transparency panel
+                moving_ui_btn_StdArray_rect, # Apply to the Standard button rect 
+                fill_colour=self._button_flash_fill_colour( # Using the fill colour set by the helper
+                    moving_ui_btn_StdArray_rect))           # On this rect
 
-            self.trans_panel_surf.blit(
+            self.trans_panel_surf.blit(  # Applying the txt to the surface
                 self.ui_txt_StdArray,
-                moving_ui_txt_StdArray_rect
-            )
-            
+                moving_ui_txt_StdArray_rect)
+
+            # Doing the same above for the Point Buy button
             self.button_helper(
                 self.trans_panel_surf,
-                moving_ui_btn_PntBy_rect)
-            
+                moving_ui_btn_PntBy_rect,
+                fill_colour=self._button_flash_fill_colour(
+                    moving_ui_btn_PntBy_rect))
+            # Applying its txt
             self.trans_panel_surf.blit(
                 self.ui_txt_PntBy,
                 moving_ui_txt_PntBy_rect
             )
 
+
         # Drawing the Pick Race button
         self.button_helper(
             self.trans_panel_surf, # Surface you're drawing too
-            moving_ui_btn_PkRace_rect) # position on screen
-            
-
+            moving_ui_btn_PkRace_rect, # position on screen
+            fill_colour=self._button_flash_fill_colour(
+                moving_ui_btn_PkRace_rect))   
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_PkRace, # Surface youre bliting
@@ -1080,10 +1184,10 @@ class Character_Creation_Screen:
 
 
         # Drawing the Choose a Class button
-        self.button_helper(self.trans_panel_surf, # Surface you're drawing too
-                            moving_ui_btn_ChsClss_rect)      
-
-
+        self.button_helper(self.trans_panel_surf, 
+                            moving_ui_btn_ChsClss_rect,
+                            fill_colour=self._button_flash_fill_colour(
+                                moving_ui_btn_ChsClss_rect))      
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_ChsClss, # Surface youre bliting
@@ -1093,7 +1197,10 @@ class Character_Creation_Screen:
 
 
         # Drawing the Spend SP button
-        self.button_helper(self.trans_panel_surf, moving_ui_btn_SpendSP_rect)
+        self.button_helper(self.trans_panel_surf, 
+                           moving_ui_btn_SpendSP_rect,
+                           fill_colour=self._button_flash_fill_colour(
+                                moving_ui_btn_SpendSP_rect))
         self.trans_panel_surf.blit(
             self.ui_txt_SpendSP,
             moving_ui_txt_SpendSP_rect)
@@ -1102,10 +1209,11 @@ class Character_Creation_Screen:
 
 
         # Drawing the Starting Feats button
-        self.button_helper(self.trans_panel_surf, moving_ui_btn_StartingFeats_rect)
-        self.trans_panel_surf.blit(
-            self.ui_txt_StartingFeats,
-            moving_ui_txt_StartingFeats_rect)
+        self.button_helper(self.trans_panel_surf,
+                           moving_ui_btn_StartingFeats_rect,
+                           fill_colour=self._button_flash_fill_colour(
+                                moving_ui_btn_StartingFeats_rect))
+        self.trans_panel_surf.blit(self.ui_txt_StartingFeats, moving_ui_txt_StartingFeats_rect)
 
 
 
@@ -1114,19 +1222,21 @@ class Character_Creation_Screen:
         self.button_helper(
             self.trans_panel_surf,
             moving_ui_btn_PersonalityNTraits_rect,
-        )
-        self.trans_panel_surf.blit(
-            self.ui_txt_PersonalityNTraits,
-            moving_ui_txt_PersonalityNTraits_rect)
+            fill_colour=self._button_flash_fill_colour(
+                moving_ui_btn_PersonalityNTraits_rect))
+        self.trans_panel_surf.blit(self.ui_txt_PersonalityNTraits, moving_ui_txt_PersonalityNTraits_rect)
 
 
 
 
         # Drawing the Select Spells button
-        self.button_helper(self.trans_panel_surf, moving_ui_btn_SelectSpells_rect)
-        self.trans_panel_surf.blit(
-            self.ui_txt_SelectSpells,
-            moving_ui_txt_SelectSpells_rect)
+        self.button_helper(self.trans_panel_surf,
+                           moving_ui_btn_SelectSpells_rect,
+                           fill_colour=self._button_flash_fill_colour(
+                               moving_ui_btn_SelectSpells_rect))
+        self.trans_panel_surf.blit(self.ui_txt_SelectSpells, moving_ui_txt_SelectSpells_rect)
+
+            
 
 
 
@@ -1135,8 +1245,9 @@ class Character_Creation_Screen:
         name_on_sheet = self.sheet_infofont.render(
             self.character_name,
             True,
-            Colours.BLACK,
-        )
+            Colours.BLACK)
+
+        self._draw_character_sheet(name_on_sheet)
 
 
         # Bliting the Return to Menu text to the corrospsonding surface
@@ -1154,130 +1265,16 @@ class Character_Creation_Screen:
         self.trans_panel_surf.blit(self.center_panel_surf, self.center_panel_rect)
 
 
-        # UI msgs
-
-        # intermediate controls, storing a set of coordinates
-        # This is for keeping the message around while displaying 
-        #  another msg whilst hovering over the other buttons
-        message_x = self.center_panel_rect.x + 10
-        message_y = self.center_panel_rect.y + 10
-
-        # Accessing the msg dictioniory using another variable
-        base_key = "stats" if self.statGen_open else self.central_msg_key
-        base_msg = self.center_panel_info_msgs[base_key]
-        self.trans_panel_surf.blit(base_msg, (message_x, message_y))
-
-        hover_key = None
-        if self.statGen_open:
-            mouse_position = pygame.mouse.get_pos()
-
-            if self.hitbox_StdArray.collidepoint(mouse_position):
-                hover_key = "array_Std"
-
-            elif self.hitbox_PntBy.collidepoint(mouse_position):
-                hover_key = "array_PntBy"
-
-        if hover_key is not None:
-            hover_msg = self.center_panel_info_msgs[hover_key]
-            self.trans_panel_surf.blit(
-                hover_msg,
-                (message_x, message_y 
-                + base_msg.get_height() + 8))
-
 
 
 
 
         self.trans_panel_surf.blit(self.sheet_panel_surf, self.sheet_panel_rect)
 
-
-        # For each of these values
-        for header_name in (
-            "name",
-            "lvl",
-            "xp",
-            "race",
-            "class",
-            "alignment",
-            "deity",
-            "size",
-            "str",
-            "dex",
-            "con",
-            "int",
-            "wis",
-            "cha",
-        ):
-            # getattr reads attributes dynamically: "name" becomes
-            # self.name_header and "name_header_rect".
-            # The f-string below changes only the suffix used to build each
-            # attribute name, allowing one loop to serve all similar headers.
-            header = getattr(self, f"{header_name}_header")
-            rect = getattr(self, f"{header_name}_header_rect")
-            self.trans_panel_surf.blit(header, rect)
-
-        # Values sit 20 pixels below their labels; size also shifts right by
-        # 10 pixels, while every tuple can contain a different offset.
-        header_rect_offsets = (
-            (self.name_header_rect, 0),
-            (self.race_header_rect, 0),
-            (self.class_header_rect, 0),
-            (self.size_header_rect, 10),
-            (self.deity_header_rect, 0),
-            (self.alignment_header_rect, 0),
-        )
-        for header_rect, x_offset in header_rect_offsets:
-            self.trans_panel_surf.blit(
-                name_on_sheet,
-                (header_rect.x + x_offset, header_rect.y + 20),
-            )
+        self._draw_sheet_headers()
+        self._draw_center_panel_msgs()
 
 
-        # This for loop is loop is using temporary variable names to 
-        # iterate over the provided tuple
-        for short_name, ability_name in (
-            ("str", "Strength"),
-            ("dex", "Dexterity"),
-            ("con", "Constitution"),
-            ("int", "Intelligence"),
-            ("wis", "Wisdom"),
-            ("cha", "Charisma")):
-            # This local variable's values are being set by getting the values of the 
-            # header rects generated above of the same name 
-            # (It must exist for getattr to get a value)
-            header_rect = getattr(self, f"{short_name}_header_rect")
-            # The boarders rect, dynamically fed as the for loop feeds
-            # short name to header_rect
-            box_rect = pygame.Rect(
-                header_rect.x - 8,
-                header_rect.bottom + 4,
-                44,
-                28
-            )
-            # Width 1 gets you just the outline
-            pygame.draw.rect(self.trans_panel_surf, Colours.BLACK, box_rect, width=1)
-
-            # This variable is being set by using ability name as a key to an instance
-            # of the characters ability score value
-            score = self.NEW_CHARACTER.ability_scores[ability_name]
-            # Base value for a None detection, other text of the valur of score
-            score_text = "--" if score is None else str(score)
-            # Making a render object
-            score_surface = self.sheet_infofont.render(
-                score_text, True, Colours.BLACK
-            )
-            # Blitting the render
-            self.trans_panel_surf.blit(
-                score_surface,
-                score_surface.get_rect(
-                    center=box_rect.center))
-
-
-        self.trans_panel_surf.blit(
-            self.lvl,
-            (self.lvl_header_rect.x + 36, self.lvl_header_rect.y),
-
-        )
         # self.trans_panel_surf.blit(
         #     self.xpfieldtest,
         #     (self.xpfieldtest_rect.x, self.xpfieldtest_rect.y),
