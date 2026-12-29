@@ -148,7 +148,7 @@ class Character_Creation_Screen:
             self.ui_txt_EntCharName_rect,
         ) = self._make_ui_button(
             "Enter Character Name",
-            (self.left_panel_rect.x + 7, self.left_panel_rect.y + 8),
+            (self.left_panel_rect.x + 7, self.left_panel_rect.y + 20),
             (self.left_panel_rect.width - 14, 35),
         )
 
@@ -540,7 +540,7 @@ class Character_Creation_Screen:
 
 
 
-    def button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
+    def _button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
 
         # Makes the button body
         pygame.draw.rect(
@@ -561,7 +561,7 @@ class Character_Creation_Screen:
 
 
 
-    def _position_button(self, button_rect, text_rect, topleft):
+    def _moving_button_helper(self, button_rect, text_rect, topleft):
         moving_button_rect = button_rect.copy()
         moving_button_rect.topleft = topleft
 
@@ -660,20 +660,22 @@ class Character_Creation_Screen:
 
         if show_input:
             # Draw a rect
-            self.button_helper(
+            self._button_helper(
                 self.trans_panel_surf,
                 moving_name_inputF,
                 inputF_colour,
             )
 
         if show_prompt:
-            self.button_helper(self.trans_panel_surf,
+            self._button_helper(self.trans_panel_surf,
                                self.ui_btn_EntCharName_rect,
                                fill_colour=self._button_flash_fill_colour(
                                    self.ui_btn_EntCharName_rect))
 
             # Bliting "Enter Character Name" to the trans panel
-            self.trans_panel_surf.blit(self.ui_txt_EntCharName, self.ui_txt_EntCharName_rect)
+            self.trans_panel_surf.blit(self.ui_txt_EntCharName,
+                                       (self.ui_txt_EntCharName_rect.x, 
+                                        self.ui_txt_EntCharName_rect.y + 2 ))
 
         # making a variable that stores a calculation result
         # the moving input field's y value plus,
@@ -710,7 +712,7 @@ class Character_Creation_Screen:
         # Storing mouse position 
         mouse_position = pygame.mouse.get_pos()
 
-        # if/else for seeing the hover key on mouse pos
+        # if/else for setting the hover key on mouse pos
         if self.hitbox_StdArray.collidepoint(mouse_position):
             hover_key = "array_Std"
         elif self.hitbox_PntBy.collidepoint(mouse_position):
@@ -865,11 +867,11 @@ class Character_Creation_Screen:
 
         elif self.statGen_open and self.hitbox_StdArray.collidepoint(position):
             self._button_flash_on_click(self.hitbox_StdArray)
-            self.central_msg_key = "array_Std"
+          
 
         elif self.statGen_open and self.hitbox_PntBy.collidepoint(position):
             self._button_flash_on_click(self.hitbox_PntBy)
-            self.central_msg_key = "array_PntBy"
+           
 
         elif self.ui_btn_EntCharName_rect.collidepoint(position):
             self._button_flash_on_click(self.ui_btn_EntCharName_rect)
@@ -977,8 +979,6 @@ class Character_Creation_Screen:
         self.trans_panel_surf.blit(self.left_panel_surf, self.left_panel_rect)
 
 
-
-    
         # Setting up the animation effect
         # Very likely getting refactored
         # 3 Varaibles are assigned the output values of rect_animation 
@@ -986,14 +986,14 @@ class Character_Creation_Screen:
             self.name_entry_open, # is_open
             self.name_entry_progress, # millisecond value 
             self.last_ms_stamp_name_entry, # last timestamp for it
-            self.ui_btn_EntCharName_rect.y, # Where it starts
+            self.ui_btn_EntCharName_rect.y , # Where it starts
             self.name_inputF_rect.y) # Where its going
+
 
         # Giving name_entry_progress a new value
         self.name_entry_progress = new_progress
         # Giving it's last timestamp a new value 
         self.last_ms_stamp_name_entry = new_timestamp
-
 
 
         # Making a moving window for name input
@@ -1003,21 +1003,19 @@ class Character_Creation_Screen:
 
 
         # Moving button for Stat Generation
-        moving_ui_btn_StatGen_rect, moving_ui_txt_StatGen_rect = self._position_button(
+        moving_ui_btn_StatGen_rect, moving_ui_txt_StatGen_rect = self._moving_button_helper(
             self.ui_btn_StatGen_rect,
             self.ui_txt_StatGen_rect,
             (self.ui_btn_StatGen_rect.x, moving_name_inputF.bottom + 8))
         self.hitbox_StatGen = moving_ui_btn_StatGen_rect.copy()
 
-
-        moving_ui_btn_StdArray_rect, moving_ui_txt_StdArray_rect = self._position_button(
+        moving_ui_btn_StdArray_rect, moving_ui_txt_StdArray_rect = self._moving_button_helper(
             self.ui_btn_StdArray_rect,
             self.ui_txt_StdArray_rect,
             (moving_ui_btn_StatGen_rect.x, moving_ui_btn_StatGen_rect.bottom + 8),)
         self.hitbox_StdArray = moving_ui_btn_StdArray_rect.copy()
 
-
-        moving_ui_btn_PntBy_rect, moving_ui_txt_PntBy_rect = self._position_button(
+        moving_ui_btn_PntBy_rect, moving_ui_txt_PntBy_rect = self._moving_button_helper(
             self.ui_btn_PntBy_rect,
             self.ui_txt_PntBy_rect,
             (moving_ui_btn_StdArray_rect.right + 4, moving_ui_btn_StdArray_rect.y) )
@@ -1030,7 +1028,7 @@ class Character_Creation_Screen:
         if self.statGen_open:
             race_button_y = moving_ui_btn_StdArray_rect.bottom + 8
         
-        moving_ui_btn_PkRace_rect, moving_ui_txt_PkRace_rect = self._position_button(
+        moving_ui_btn_PkRace_rect, moving_ui_txt_PkRace_rect = self._moving_button_helper(
             self.ui_btn_PkRace_rect,
             self.ui_txt_PkRace_rect,
             (moving_ui_btn_StatGen_rect.x, race_button_y),)
@@ -1038,7 +1036,7 @@ class Character_Creation_Screen:
 
         
         # Moving button for Choose a Class
-        moving_ui_btn_ChsClss_rect, moving_ui_txt_ChsClss_rect = self._position_button(
+        moving_ui_btn_ChsClss_rect, moving_ui_txt_ChsClss_rect = self._moving_button_helper(
             self.ui_btn_ChsClss_rect,
             self.ui_txt_ChsClss_rect,
             (moving_ui_btn_PkRace_rect.x, moving_ui_btn_PkRace_rect.bottom + 8),)
@@ -1046,7 +1044,7 @@ class Character_Creation_Screen:
 
 
         # Moving button for Spend SP
-        moving_ui_btn_SpendSP_rect, moving_ui_txt_SpendSP_rect = self._position_button(
+        moving_ui_btn_SpendSP_rect, moving_ui_txt_SpendSP_rect = self._moving_button_helper(
             self.ui_btn_SpendSP_rect,
             self.ui_txt_SpendSP_rect,
             (moving_ui_btn_ChsClss_rect.x, moving_ui_btn_ChsClss_rect.bottom + 8),)
@@ -1054,7 +1052,7 @@ class Character_Creation_Screen:
 
 
         # Moving button for Starting Feats
-        moving_ui_btn_StartingFeats_rect, moving_ui_txt_StartingFeats_rect = self._position_button(
+        moving_ui_btn_StartingFeats_rect, moving_ui_txt_StartingFeats_rect = self._moving_button_helper(
             self.ui_btn_StartingFeats_rect,
             self.ui_txt_StartingFeats_rect,
             (moving_ui_btn_SpendSP_rect.x, moving_ui_btn_SpendSP_rect.bottom + 8),)
@@ -1062,7 +1060,7 @@ class Character_Creation_Screen:
 
 
         # Moving button for Personality and Traits
-        moving_ui_btn_PersonalityNTraits_rect, moving_ui_txt_PersonalityNTraits_rect = self._position_button(
+        moving_ui_btn_PersonalityNTraits_rect, moving_ui_txt_PersonalityNTraits_rect = self._moving_button_helper(
             self.ui_btn_PersonalityNTraits_rect,
             self.ui_txt_PersonalityNTraits_rect,
             (moving_ui_btn_StartingFeats_rect.x, moving_ui_btn_StartingFeats_rect.bottom + 8),)
@@ -1070,7 +1068,7 @@ class Character_Creation_Screen:
 
 
         # Moving button for Select Spells
-        moving_ui_btn_SelectSpells_rect, moving_ui_txt_SelectSpells_rect = self._position_button(
+        moving_ui_btn_SelectSpells_rect, moving_ui_txt_SelectSpells_rect = self._moving_button_helper(
             self.ui_btn_SelectSpells_rect,
             self.ui_txt_SelectSpells_rect,
             (moving_ui_btn_PersonalityNTraits_rect.x, moving_ui_btn_PersonalityNTraits_rect.bottom + 8),)
@@ -1081,7 +1079,7 @@ class Character_Creation_Screen:
 
 
         # Drawing the Stat Generation button
-        self.button_helper(
+        self._button_helper(
             self.trans_panel_surf,
             moving_ui_btn_StatGen_rect,
             fill_colour=self._button_flash_fill_colour(
@@ -1090,12 +1088,13 @@ class Character_Creation_Screen:
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_StatGen, # Surface youre bliting
-            moving_ui_txt_StatGen_rect) # target position
+            (moving_ui_txt_StatGen_rect.x,
+             moving_ui_txt_StatGen_rect.y + 2)) # target position
 
         # If statGen open is True
         if self.statGen_open:
             # For the Standard button
-            self.button_helper(
+            self._button_helper(
                 self.trans_panel_surf, # Apply the button to the transparency panel
                 moving_ui_btn_StdArray_rect, # Apply to the Standard button rect 
                 fill_colour=self._button_flash_fill_colour( # Using the fill colour set by the helper
@@ -1103,10 +1102,11 @@ class Character_Creation_Screen:
 
             self.trans_panel_surf.blit(  # Applying the txt to the surface
                 self.ui_txt_StdArray,
-                moving_ui_txt_StdArray_rect)
+                (moving_ui_txt_StdArray_rect.x,
+                moving_ui_txt_StdArray_rect.y + 2))
 
             # Doing the same above for the Point Buy button
-            self.button_helper(
+            self._button_helper(
                 self.trans_panel_surf,
                 moving_ui_btn_PntBy_rect,
                 fill_colour=self._button_flash_fill_colour(
@@ -1114,12 +1114,13 @@ class Character_Creation_Screen:
             # Applying its txt
             self.trans_panel_surf.blit(
                 self.ui_txt_PntBy,
-                moving_ui_txt_PntBy_rect
-            )
+                (moving_ui_txt_PntBy_rect.x,
+                moving_ui_txt_PntBy_rect.y + 2))
+
 
 
         # Drawing the Pick Race button
-        self.button_helper(
+        self._button_helper(
             self.trans_panel_surf, # Surface you're drawing too
             moving_ui_btn_PkRace_rect, # position on screen
             fill_colour=self._button_flash_fill_colour(
@@ -1127,63 +1128,72 @@ class Character_Creation_Screen:
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_PkRace, # Surface youre bliting
-            moving_ui_txt_PkRace_rect) # target position
+            (moving_ui_txt_PkRace_rect.x, # target position
+            moving_ui_txt_PkRace_rect.y + 2)) # target position
 
 
 
 
         # Drawing the Choose a Class button
-        self.button_helper(self.trans_panel_surf, 
+        self._button_helper(self.trans_panel_surf, 
                             moving_ui_btn_ChsClss_rect,
                             fill_colour=self._button_flash_fill_colour(
                                 moving_ui_btn_ChsClss_rect))      
         # Applying the ui txt
         self.trans_panel_surf.blit(
             self.ui_txt_ChsClss, # Surface youre bliting
-            moving_ui_txt_ChsClss_rect) # target position
+            (moving_ui_txt_ChsClss_rect.x,
+            moving_ui_txt_ChsClss_rect.y + 2)) # target position
 
 
 
 
         # Drawing the Spend SP button
-        self.button_helper(self.trans_panel_surf, 
+        self._button_helper(self.trans_panel_surf, 
                            moving_ui_btn_SpendSP_rect,
                            fill_colour=self._button_flash_fill_colour(
                                 moving_ui_btn_SpendSP_rect))
         self.trans_panel_surf.blit(
             self.ui_txt_SpendSP,
-            moving_ui_txt_SpendSP_rect)
+            (moving_ui_txt_SpendSP_rect.x,
+            moving_ui_txt_SpendSP_rect.y + 2 ))
 
 
 
 
         # Drawing the Starting Feats button
-        self.button_helper(self.trans_panel_surf,
+        self._button_helper(self.trans_panel_surf,
                            moving_ui_btn_StartingFeats_rect,
                            fill_colour=self._button_flash_fill_colour(
                                 moving_ui_btn_StartingFeats_rect))
-        self.trans_panel_surf.blit(self.ui_txt_StartingFeats, moving_ui_txt_StartingFeats_rect)
+        self.trans_panel_surf.blit(self.ui_txt_StartingFeats, 
+                                   (moving_ui_txt_StartingFeats_rect.x,
+                                    moving_ui_txt_StartingFeats_rect.y + 2))
 
 
 
 
         # Drawing the Personality and Traits button
-        self.button_helper(
+        self._button_helper(
             self.trans_panel_surf,
             moving_ui_btn_PersonalityNTraits_rect,
             fill_colour=self._button_flash_fill_colour(
                 moving_ui_btn_PersonalityNTraits_rect))
-        self.trans_panel_surf.blit(self.ui_txt_PersonalityNTraits, moving_ui_txt_PersonalityNTraits_rect)
+        self.trans_panel_surf.blit(self.ui_txt_PersonalityNTraits, 
+                                   (moving_ui_txt_PersonalityNTraits_rect.x,
+                                    moving_ui_txt_PersonalityNTraits_rect.y + 2))
 
 
 
 
         # Drawing the Select Spells button
-        self.button_helper(self.trans_panel_surf,
+        self._button_helper(self.trans_panel_surf,
                            moving_ui_btn_SelectSpells_rect,
                            fill_colour=self._button_flash_fill_colour(
                                moving_ui_btn_SelectSpells_rect))
-        self.trans_panel_surf.blit(self.ui_txt_SelectSpells, moving_ui_txt_SelectSpells_rect)
+        self.trans_panel_surf.blit(self.ui_txt_SelectSpells, 
+                                   (moving_ui_txt_SelectSpells_rect.x,
+                                   moving_ui_txt_SelectSpells_rect.y + 2))
 
 
             
