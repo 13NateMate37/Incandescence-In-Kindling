@@ -44,6 +44,7 @@ class Character_Creation_Screen:
         self._setup_PersonalityNTraits_button()
         self._setup_SelectSpells_button()
         self._setup_return_button()
+        self._setup_generate_standard_array()
         self._setup_character_sheet()
 
 
@@ -65,8 +66,10 @@ class Character_Creation_Screen:
         self.name_entry_progress = 0.0
         # Snapshot the last tiome time stamp
         self.last_ms_stamp_name_entry = pygame.time.get_ticks()
-        # Initalise the stat generation closed
+        # Initalise the stat generation button closed
         self.statGen_open = False
+        # Initialse the Standard array generation
+        self.standard_array_open = False
 
 
 
@@ -140,6 +143,59 @@ class Character_Creation_Screen:
         text_rect = text_surface.get_rect(center=button_rect.center)
         return text_surface, button_rect, text_rect
 
+    
+    
+    
+    def _button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
+
+            # Makes the button body
+            pygame.draw.rect(
+                surf, # Surface you're drawing too
+                fill_colour, # Its colour
+                rect, # position on screen
+                border_radius=8)
+            
+        
+                    
+            pygame.draw.rect(
+                surf, # Surface you're drawing too
+                Colours.BROWN, # Its colour
+                rect, # position on screen
+                width=2, # Making it just an outline
+                border_radius=8)
+           
+
+
+
+    def _moving_button_helper(self, button_rect, text_rect, topleft):
+        moving_button_rect = button_rect.copy()
+        moving_button_rect.topleft = topleft
+
+        moving_text_rect = text_rect.copy()
+        moving_text_rect.center = moving_button_rect.center
+
+        return moving_button_rect, moving_text_rect
+
+
+
+
+    def _button_flash_on_click(self, button_rect):
+        self.flash_button_rect = button_rect.copy()
+        self.flash_started_at = pygame.time.get_ticks()
+
+
+
+
+    def _button_flash_fill_colour(self, button_rect):
+        if (self.flash_button_rect == button_rect
+            and pygame.time.get_ticks() - self.flash_started_at
+            < self.button_flash_duration):
+            
+            return Colours.WHITE
+        return Colours.PARCHMENT
+
+
+
 
     def _setup_name_entry_button(self):
         (
@@ -193,6 +249,8 @@ class Character_Creation_Screen:
         )
 
 
+
+
     def _setup_PickYourRace_button(self):
         (
             self.ui_txt_PkRace,
@@ -217,6 +275,7 @@ class Character_Creation_Screen:
             (self.ui_btn_EntCharName_rect.x, self.ui_btn_PkRace_rect.bottom + 8),
             self.ui_btn_EntCharName_rect.size,
         )
+
 
 
 
@@ -247,6 +306,7 @@ class Character_Creation_Screen:
 
 
 
+
     def _setup_PersonalityNTraits_button(self):
         (
             self.ui_txt_PersonalityNTraits,
@@ -257,6 +317,7 @@ class Character_Creation_Screen:
             (self.ui_btn_EntCharName_rect.x, self.ui_btn_StartingFeats_rect.bottom + 8),
             self.ui_btn_EntCharName_rect.size,
         )
+
 
 
 
@@ -375,6 +436,49 @@ class Character_Creation_Screen:
                 Colours.WHITE),}
 
         self.central_msg_key = "welcome"
+
+
+
+
+
+    def _setup_generate_standard_array(self):
+
+        self.standard_ready_msg = self.ui_font.render(
+            "Ready to roll?",
+            True,
+            Colours.WHITE
+        )
+        self.standard_ready_msg_rect = self.standard_ready_msg.get_rect(
+            topleft=(self.center_panel_rect.x + 10,self.center_panel_rect.y + 30))
+
+        (self.standard_roll_label,
+        self.standard_roll_button_rect,
+        self.standard_roll_label_rect,
+        ) = self._make_ui_button(
+            "Roll",
+            (self.center_panel_rect.x + 20, self.center_panel_rect.y + 80),
+            (140, 35),)
+        
+    
+
+    def _draw_standard_array_section(self):
+        self.trans_panel_surf.blit(
+        self.standard_ready_msg,
+        self.standard_ready_msg_rect,
+        )
+        self._button_helper(
+            self.trans_panel_surf,
+            self.standard_roll_button_rect,
+        )
+        self.trans_panel_surf.blit(
+            self.standard_roll_label,
+            self.standard_roll_label_rect,
+        )
+
+
+
+
+
 
 
 
@@ -540,51 +644,7 @@ class Character_Creation_Screen:
 
 
 
-    def _button_helper(self, surf, rect, fill_colour=Colours.PARCHMENT):
-
-        # Makes the button body
-        pygame.draw.rect(
-            surf, # Surface you're drawing too
-            fill_colour, # Its colour
-            rect, # position on screen
-            border_radius=8)
-        
-     
-                
-        pygame.draw.rect(
-            surf, # Surface you're drawing too
-            Colours.BROWN, # Its colour
-            rect, # position on screen
-            width=2, # Making it just an outline
-            border_radius=8)
-           
-
-
-
-    def _moving_button_helper(self, button_rect, text_rect, topleft):
-        moving_button_rect = button_rect.copy()
-        moving_button_rect.topleft = topleft
-
-        moving_text_rect = text_rect.copy()
-        moving_text_rect.center = moving_button_rect.center
-
-        return moving_button_rect, moving_text_rect
-
-
-
-
-    def _button_flash_on_click(self, button_rect):
-        self.flash_button_rect = button_rect.copy()
-        self.flash_started_at = pygame.time.get_ticks()
-
-    def _button_flash_fill_colour(self, button_rect):
-        if (self.flash_button_rect == button_rect
-            and pygame.time.get_ticks() - self.flash_started_at
-            < self.button_flash_duration):
-            
-            return Colours.WHITE
-        return Colours.PARCHMENT
-
+    
 
 
 
