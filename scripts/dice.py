@@ -77,5 +77,10 @@ def roll_4d6d1():
     result = sum(sorted(dice)[1:])
     return dice, result
 
-# test rint
+
+# print(roll_4d6d1())
+# print(roll_4d6d1())
+# print(roll_4d6d1())
+# print(roll_4d6d1())
+# print(roll_4d6d1())
 # print(roll_4d6d1())
