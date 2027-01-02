@@ -293,3 +293,42 @@ positions/angles; after the animation duration, call it with the saved values
 from self.final_rolls and an angle of 0. Temporary values are only visual.
 Calculate and assign character scores from the saved final results, never from
 the changing animation values.
+
+
+Q: Please explain to me how this type of assignment works:
+
+    (
+        self.standard_roll_label,
+        self.standard_roll_button_rect,
+        self.standard_roll_label_rect,
+    ) = self._make_ui_button(...)
+
+A: This is tuple unpacking. The _make_ui_button() method returns three values:
+the rendered text surface, the button rectangle, and the text rectangle.
+Python assigns those values in order to the three names on the left:
+
+    self.standard_roll_label = text_surface
+    self.standard_roll_button_rect = button_rect
+    self.standard_roll_label_rect = text_rect
+
+It is equivalent to storing the returned tuple and assigning each item
+separately:
+
+    result = self._make_ui_button(...)
+    self.standard_roll_label = result[0]
+    self.standard_roll_button_rect = result[1]
+    self.standard_roll_label_rect = result[2]
+
+The arguments passed to _make_ui_button() specify the label, the button's
+top-left position, and its size. The order of the returned values matters:
+each value is assigned to the matching position on the left.
+
+
+Q: Does the indexing in that example refer to the text surface, button
+rectangle, and text rectangle position?
+
+A: Yes. In the returned tuple, result[0] is the text surface, result[1] is
+the button rectangle, and result[2] is the text rectangle. These indexes
+refer to each item's position in the tuple, not to coordinates inside a
+rectangle. Rectangle coordinates are accessed separately, for example with
+.x, .y, or .center.
